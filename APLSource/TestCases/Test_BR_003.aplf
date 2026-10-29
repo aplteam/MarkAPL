@@ -1,0 +1,18 @@
+ R←Test_BR_003(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ A "\" at the very end of a list item is dropped: a line break makes no sense there, no matter
+⍝ whether another list item follows or the list ends.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'+ First\'
+ md,←⊂'+ Second\'
+ md,←⊂''
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ expected←'<ul>' '<li>First</li>' '<li>Second</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ R←T._OK

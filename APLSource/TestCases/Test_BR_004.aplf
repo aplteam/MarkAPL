@@ -1,0 +1,18 @@
+ R←Test_BR_004(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ A "\" at the end of the last line of a paragraph is dropped: a line break makes no sense there.
+⍝ A "\" at the end of any other line still results in a line break.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'This\'
+ md,←⊂'spans two lines\'
+ md,←⊂''
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ expected←'<p>This<br> spans two lines</p>'
+ →T.PassesIf expected≡⊃,/ns.html
+
+ R←T._OK

@@ -12,6 +12,8 @@
  '      `aria-label`, so screen readers announced "[title]" rather than, say, "Warning".'
  '    * `Matrix2MarkdownTable`: a column header with just a leading ":" (like ":Name") made the'
  '      column right-aligned rather than left-aligned.'
+ '    * A "\" at the end of the last line of a paragraph or a list item injected a pointless `<br>`;'
+ '      it is now dropped.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

@@ -6,7 +6,8 @@
 ⍝ * Lists may contain independent paragrahs; their level is defined by indenting.
 ⍝ * MarkAPL allows lazy indenting: if a list item spans over several lines only the first
 ⍝   line must be indented properly. All other lines may or may not be indented.
-⍝ * A single backslash at the end of an item are interpreted as "inject <br> here".
+⍝ * A single backslash at the end of a line is interpreted as "inject <br> here", except at the
+⍝   end of an item, where it is dropped.
  :If 0=ns.noOf←IdentifyListItems ns
      r←0
  :Else
@@ -78,9 +79,7 @@
                  :EndIf
                  i←i+drop-1
                  item←ns CheckOddNumberOfDoubleQuotes item'list item'
-                 :If '\'=¯1↑item
-                     item,←'<br>'
-                 :EndIf
+                 item←DropTrailingLineBreak item
                  buff←⊃¯1↑html
                  :If ~(⊂{' '~⍨{⍵↑⍨⌊/⍵⍳' >'}{⌽⍵↑⍨⍵⍳'<'}⌽⍵}buff)∊'</ul>' '</ol>' '</li>' '<ul' '<ol' '<ul>' '<ol>'
                      (¯1↑html)←⊂buff,'</li>'
@@ -172,7 +171,7 @@
                          :Else
                              sa←GetSpecialAttributes para
                          :EndIf
-                         para←A.DTB sa DropSpecialAttributes para
+                         para←DropTrailingLineBreak A.DTB sa DropSpecialAttributes para
                          buff←⊃¯1↑html
                          :If '</li>'≡({{⌽⍵↑⍨⍵⍳'<'}⌽⍵}buff)
                              buff←(-≢'</li>')↓buff
@@ -182,7 +181,7 @@
                          html,←⊂'<p',sa,'>',(A.DLB buff3),'</p></li>'
                      :EndIf
                  :Else
-                     html,←⊂'<p>',(⊃bl),'</p>'
+                     html,←⊂'<p>',(DropTrailingLineBreak⊃bl),'</p>'
                  :EndIf
                  lastWasEmpty←0
              :EndIf

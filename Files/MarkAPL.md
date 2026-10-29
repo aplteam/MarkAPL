@@ -1156,6 +1156,8 @@ Note that to the right of any opening `~~` and to the left of any closing `~~` t
 There are two different ways to enforce a line break (= inserting a `<br>` tag) within paragraphs, lists, footnotes and table cells:
 
 * Have a backslash character (`\`) at the end of a line. This has the disadvantage that you cannot use it in table cells - there is no "end of line" in those.
+
+  A backslash at the end of the **last** line of a paragraph or a list item is simply dropped: nothing follows that could be broken onto a new line.
 * Insert `<br>`. This is the recommended way: it is readable and can be used in table cells as well.
 
 Having two spaces at the end of a paragraph or list item is according to the Markdown implementation --- and also the early versions of `MarkAPL` --- designed to inject a line break. This caused bug reports by people who accidentally added two spaces to the end of a line without realizing and then started to wonder where exactly the line break was coming from. It seemed to be a bad idea from the start; therefore this feature was removed from `MarkAPL` in version 1.3.0.

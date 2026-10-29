@@ -1,0 +1,20 @@
+ R←Test_BR_005(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A "\" at the end of the last line of a paragraph inside a list item is dropped:
+⍝ a line break makes no sense there.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'- An item'
+ md,←⊂''
+ md,←⊂'  A paragraph inside the item\'
+ md,←⊂''
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p>A paragraph inside the item</p></li>'⍷html
+ →T.PassesIf~∨/'<br>'⍷html
+
+ R←T._OK
