@@ -1,0 +1,17 @@
+ R←Test_Table_031(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ A table that cannot be processed must be reported rather than dropped silently,
+⍝ and must not leave an unclosed <table> behind. `debug` is 0 so the trap in `ProcessTable_` is active.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'| a | b |{#a #b}' '|---|---|' '| 1 | 2 |'
+ parms←MarkAPL.CreateParms
+ parms.debug←0
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf 0<≢ns.report
+ →T.PassesIf(+/'<table'⍷html)=+/'</table>'⍷html
+
+ R←T._OK

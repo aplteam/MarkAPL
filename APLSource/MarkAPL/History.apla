@@ -25,6 +25,7 @@
  '    * An embedded parameter with an invalid name crashed MarkAPL. Invalid names are now reported'
  '      and never executed.'
  '    * Header numbering crashed when a deeper header came before the first header of the top numbered level.'
+ '    * A table that could not be processed vanished silently; it is now reported.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
