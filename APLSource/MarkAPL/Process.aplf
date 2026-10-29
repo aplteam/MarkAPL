@@ -10,7 +10,6 @@
  ns←ScanMarkdown ns
  ns←NumberHeaders ns
  ns.toc←CollectToc ns
- ns←SetTitle ns
  ns←InjectTOC ns
  ns←InjectSubTOCs ns
  ns←ReplaceLinkIDs ns
