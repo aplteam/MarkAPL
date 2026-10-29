@@ -963,7 +963,7 @@ Notes:
 1. Because `**foo**` is an ordinary paragraph located **between** two HTML
    blocks it will be converted into `<strong>foo</strong>`.
 
-   Without the two empty lines around the paragraph it would be just **one** HTML block. As a side effect the paragraph would show "\*\*foo\*\*" rather than "**foo**" because within an HTML block no inline Markdown is processed.
+   Without an empty line above and below the paragraph, the three lines would form a single HTML block, and any Markdown in the middle line would be passed through unprocessed.
 
 The `<pre>` blocks are different in so far as there is no Markdown processing done to anything between `<pre>` and `</pre>` anyway; therefore you can have just one block without any disadvantages.
 
@@ -2706,6 +2706,7 @@ Kai Jaeger ⋄ 2026-07-18
 [git]: https://help.github.com/articles/working-with-advanced-formatting/ "GIT's formatting rules"{target="_blank"}
 [markdown_extra]: https://www.wikiwand.com/en/Markdown_Extra{target="_blank"}
 [pandoc]: http://pandoc.org/README.html{target="_blank"}
+
 
 
 
