@@ -17,6 +17,9 @@
  expected,←⊂'<tr>'
  expected,←'<td>Card reader</td>' '<td style="text-align: right;">1</td>' '<td style="text-align: right;">62.00</td>' '<td style="text-align: right;">62.00</td>'
  expected,←⊂'</tr>'
+ expected,←⊂'<tr>'                                      ⍝ The lone "|" is a row of empty cells, an ordinary row (15.0.1)
+ expected,←'<td></td>' '<td style="text-align: right;"></td>' '<td style="text-align: right;"></td>' '<td style="text-align: right;"></td>'
+ expected,←⊂'</tr>'
  expected,←'</tbody>' '</table>'
  →T.PassesIf expected≡ns.html
 

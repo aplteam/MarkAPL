@@ -1816,6 +1816,7 @@ Second |
 
 Notes:
 * Leading and trailing spaces are removed from all cells.
+* A row of empty cells (like `|  |  |`) is an ordinary row: it shows up as an empty row in the table.
 * Automated alignment detection based on the data type of a column can be slow
   with very large tables (at least several thousands of lines). You are advised to specify the alignment yourself for such tables to avoid a performance penalty.
 

@@ -26,6 +26,7 @@
  expected,←⊂'</code></pre>'
  expected,←⊂'<table>'
  expected,←⊂'<tbody>'
+ expected,←'<tr>' '<td></td>' '<td></td>' '<td></td>' '</tr>'   ⍝ A row of empty cells is an ordinary row (15.0.1)
  expected,←⊂'<tr>'
  expected,←⊂'<td>a</td>'
  expected,←⊂'<td>bc</td>'
@@ -34,7 +35,7 @@
  expected,←⊂'<tr>'
  expected,←⊂'<td></td>'
  expected,←⊂'<td></td>'
- expected,←⊂'<td> </td>'
+ expected,←⊂'<td></td>'
  expected,←⊂'</tr>'
  expected,←⊂'</tbody>'
  expected,←⊂'</table>'

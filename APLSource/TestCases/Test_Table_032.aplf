@@ -1,0 +1,21 @@
+ R←Test_Table_032(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A row of empty cells is an ordinary row, as written by the author: it is neither a footer separator
+⍝ nor a header separator, and it does not disappear.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'|a|b|' '|---|---|' '|1|2|' '|  |  |' '|3|4|'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf~∨/'<tfoot>'⍷html
+ →T.PassesIf 4=+/'<tr>'⍷html
+
+ md←'|a|b|' '|  |  |' '|1|2|'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf~∨/'<thead>'⍷html
+ →T.PassesIf 3=+/'<tr>'⍷html
+
+ R←T._OK

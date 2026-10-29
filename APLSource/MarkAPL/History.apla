@@ -58,6 +58,8 @@
  '    * "__" inside a URL (like Pythons "__init__") was taken as markup.'
  '    * "![" that was not followed by "](" (like "![x] foo") was taken as an image and swallowed text.'
  '    * The link report showed a "%" in a link text as "&".'
+ '    * Tables: a row of empty cells was taken as the footer separator (all rows after it ended up in the'
+ '      footer) or as the header separator, or it disappeared. It is now an ordinary row.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
