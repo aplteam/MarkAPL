@@ -1,0 +1,20 @@
+ R←Test_Images_16(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ "![" that is not followed by "](" is not an image: the text must survive, and a real image
+⍝ later in the same paragraph must still be found.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'See ![x] foo'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf'<p>See ![x] foo</p>'≡html
+
+ md←,⊂'See ![x and ![y](pic.png) here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'See ![x and <img src="'⍷html
+ →T.PassesIf∨/'> here</p>'⍷html
+
+ R←T._OK
