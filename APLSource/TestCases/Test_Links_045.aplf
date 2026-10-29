@@ -1,0 +1,14 @@
+ R←Test_Links_045(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A "<" inside a code span before a real automatic link must not turn the code into a link.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'Code: `<https://x.org>` and <https://y.org>'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'<code>&lt;https://x.org&gt;</code>'⍷html
+ →T.PassesIf∨/'<a href="https://y.org" class="external_link">https://y.org</a>'⍷html
+
+ R←T._OK
