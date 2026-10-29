@@ -1,0 +1,17 @@
+ R←Test_InLine_032(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Bold-italic with three asterisks must produce balanced tags.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'Some ***x*** here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf 1=+/'<strong>'⍷html
+ →T.PassesIf 1=+/'</strong>'⍷html
+ →T.PassesIf 1=+/'<em>'⍷html
+ →T.PassesIf 1=+/'</em>'⍷html
+ →T.PassesIf~∨/'*'∊html
+
+ R←T._OK

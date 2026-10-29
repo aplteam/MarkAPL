@@ -1,0 +1,13 @@
+ R←Test_InLine_037(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A `_` surrounded by white space is not markup, and it must not upset the pairing of the other markers.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'a _ b and _this_ matters'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf'<p>a _ b and <em>this</em> matters</p>'≡html
+
+ R←T._OK

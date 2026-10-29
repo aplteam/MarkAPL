@@ -7,8 +7,8 @@
 ⍝          txt2[,⍉0 1∘.+⍸ bool]←(2×+/bool)⍴'' '_'
      txt2←'\\_'⎕R'aa'⊣txt2
  :EndIf
- :If 0<+/bool←'__'⍷txt2
- :AndIf 0<+/bool∧bool\~∧/⍉txt2[¯1 2∘.+⍸bool]∊AllWhiteSpaceChars
+ :If 0<+/bool←txt2 KeepOneDoubleMarkerPerRun'__'⍷txt2
+ :AndIf 0<+/bool←bool∧bool\~∧/⍉txt2[¯1 2∘.+⍸bool]∊AllWhiteSpaceChars   ⍝ Drop markers surrounded by white space
  :AndIf 0≠≢ind←⍸bool
  :AndIf 0≠≢ind←((txt 2∘NotWithinWord¨ind))/ind
      ind←{⍵↑⍨(≢⍵)-2|≢⍵}ind
