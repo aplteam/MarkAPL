@@ -1,0 +1,15 @@
+ R←Test_EmbeddedParms_27(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ An embedded parameter with an invalid name must be reported, not crash
+⍝ (and its name must never be executed).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'[parm]:number-headers=1' '' 'Text'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf 0<≢ns.report
+ →T.PassesIf∨/'<p>Text</p>'⍷html
+
+ R←T._OK

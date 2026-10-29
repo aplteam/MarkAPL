@@ -22,6 +22,8 @@
  '      an empty id ("[^]:") is rejected and reported.'
  '    * Abbreviations: a colon in the explanation crashed MarkAPL, and abbreviations with "&" or "+"'
  '      (like "R&D" or "C++") were mangled.'
+ '    * An embedded parameter with an invalid name crashed MarkAPL. Invalid names are now reported'
+ '      and never executed.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
