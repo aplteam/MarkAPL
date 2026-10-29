@@ -1,0 +1,27 @@
+ R←Test_TOC_015(stopFlag batchFlag);⎕TRAP;md;ns;html;parms;toc
+⍝ The TOC must be properly nested when levels are skipped (h1 → h3 → h1) and when the first entry is
+⍝ not the shallowest one: every <ul> is closed exactly once, and nothing comes after the end of #toc-list.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.toc←1 3
+ md←'# A' '' '### A1' '' '# B' '' 'Text'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ toc←{⍵↑⍨¯1+⊃⍸'</nav>'⍷⍵}{⍵↓⍨¯1+⊃⍸'<ul id="toc-list"'⍷⍵}html
+ →T.PassesIf(+/'<ul'⍷toc)=+/'</ul>'⍷toc
+ →T.PassesIf'</ul></div>'≡{(-≢'</ul></div>')↑⍵}toc
+ →T.PassesIf 1=+/'</ul></li>'⍷toc
+
+ md←'### Pre' '' '# A' '' '### A1'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ toc←{⍵↑⍨¯1+⊃⍸'</nav>'⍷⍵}{⍵↓⍨¯1+⊃⍸'<ul id="toc-list"'⍷⍵}html
+ →T.PassesIf(+/'<ul'⍷toc)=+/'</ul>'⍷toc
+ →T.PassesIf'</ul></div>'≡{(-≢'</ul></div>')↑⍵}toc
+ →T.PassesIf 1=+/'<li class="toc-entry toc-h1">'⍷toc
+
+ R←T._OK

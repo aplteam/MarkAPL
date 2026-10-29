@@ -41,6 +41,8 @@
  '    * RunTestsInBatchMode asked about code coverage, so it could not run unattended.'
  '    * Nested conversions (tables in lists, blockquotes, collapsibles, asides, sub-TOCs) ignored settings'
  '      like `syntaxSugar`, and a blockquote switched `lowercaseID` back on, breaking TOC links.'
+ '    * The TOC was badly nested when header levels were skipped (h1 → h3 → h1) or when the first header'
+ '      was not the shallowest one: the TOC list got closed too early.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
