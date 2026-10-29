@@ -50,7 +50,7 @@
  expected,←⊂'</tbody>'
  expected,←⊂'</table>'
  expected,←⊂'<p>Paragraph -a- after a table</p>'
- expected,←⊂'<ol start="* Second list item">'
+ expected,←⊂'<ul>'                         ⍝ Was <ol start="* Second list item"> - a bug, fixed in 15.0.1
  expected,←⊂'<li>Second list item'
  expected,←⊂'<table>'
  expected,←⊂'<thead>'
@@ -71,7 +71,7 @@
  expected,←⊂'</tbody>'
  expected,←⊂'</table>'
  expected,←⊂'<p>Paragraph -b- after a table</p></li>'
- expected,←⊂'</ol></li>'
+ expected,←⊂'</ul></li>'                   ⍝ Was </ol></li>, see above
  expected,←⊂'</ul>'
  →T.FailsIf expected≢ns.html
 

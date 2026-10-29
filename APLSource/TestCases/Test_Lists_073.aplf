@@ -1,0 +1,37 @@
+ R←Test_Lists_073(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Nesting of lists: type switches, closing order, wrongly indented paragraphs, and a nested list after a table.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'* a' '1) b'                                   ⍝ Switching to an ordered list that uses ")"
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<ol start="1">'⍷html
+
+ md←'- a' '  * b' '  1. c' '- d' '- e'             ⍝ Type switch on a nested level must not split the outer list
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 2=+/'<ul>'⍷html
+ →T.PassesIf∨/'<li>d</li><li>e</li>'⍷html
+
+ md←'* a' '  1. b' '     * c' '' '  para for a'    ⍝ Lists of different types closed in the right order
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<li>c</li></ul></li></ol>'⍷html
+
+ md←'* a' '  * b' '' '      para (6 blanks)'      ⍝ Indented deeper than any item: belongs to the deepest one
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<li>b<p>para (6 blanks)</p></li>'⍷html
+
+ md←'* one' '' '  | a | b |' '  |---|---|' '  | 1 | 2 |' '' '  - nested'   ⍝ Nested list after a table
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<ul><li>nested</li>'⍷html
+
+ R←T._OK

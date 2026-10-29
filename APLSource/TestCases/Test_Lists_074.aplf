@@ -1,0 +1,25 @@
+ R←Test_Lists_074(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Contents of list items: a line straight after a code block, special attributes on an item that does
+⍝ not open a list (they remain text, but the list marker must go), and a lazy continuation line of a blockquote.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'* item' '' '  ~~~' '  code' '  ~~~' '  More **text** with a<b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p>More <strong>text</strong> with a&lt;b</p></li></ul>'⍷html
+
+ md←'* a' '  * b' '  * c {.x}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<li>c {.x}</li>'⍷html                       ⍝ Like on the top level (Test_Lists_017): text, but no list marker
+
+ md←'* item' '' '  > quote line' 'continues lazily'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'continues lazily'⍷html
+
+ R←T._OK

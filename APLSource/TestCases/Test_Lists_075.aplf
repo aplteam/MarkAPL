@@ -1,0 +1,13 @@
+ R←Test_Lists_075(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ Messages about a table (or blockquote) inside a list item must make it into the report.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.debug←0
+ md←'* item' '' '  | a | b |{#a #b}' '  |---|---|' '  | 1 | 2 |'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'could not be processed'⍷⊃,/ns.report
+
+ R←T._OK
