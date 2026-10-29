@@ -1,0 +1,33 @@
+ R←Test_SubToc_012(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ A SubTOC must be found for a header with inline markup and for a header whose caption occurs twice,
+⍝ and a SubTOC that cannot be injected must not prevent the following ones.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.subTocs←1
+ parms.toc←1
+ parms.verbose←0
+ md←'# One `code`' '' '<<SubTOC>>' '' '## Sub 1' '' '## Sub 2' '' '# Two' '' '<<SubTOC>>' '' '## Sub 3' '' '## Sub 4'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 2=+/'class="sub-toc"'⍷html
+ →T.PassesIf∨/'href="#sub-1"'⍷html
+ →T.PassesIf~∨/'subtoc>>'⍷html
+
+ md←'# Details' '' '<<SubTOC>>' '' '## A' '' '## B' '' '# Details' '' '<<SubTOC>>' '' '## C' '' '## D'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 2=+/'class="sub-toc"'⍷html
+ →T.PassesIf 1=+/'class="bookmark_link">C</a>'⍷html
+
+ md←'# Lonely' '' '<<SubTOC>>' '' 'Text' '' '# Two' '' '<<SubTOC>>' '' '## Sub 3' '' '## Sub 4'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'class="sub-toc"'⍷html
+ →T.PassesIf~∨/'subtoc>>'⍷html
+
+ R←T._OK
