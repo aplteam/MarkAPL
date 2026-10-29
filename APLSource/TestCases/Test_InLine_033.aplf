@@ -1,0 +1,29 @@
+ R←Test_InLine_033(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Unpaired `==` and `~~` must not open a <mark> or <del> that is never closed,
+⍝ and `==` inside a URL (base64 padding) must not be touched.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'if a == b then'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf~∨/'<mark>'⍷html
+
+ md←,⊂'A ~~1 0 B'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf~∨/'<del>'⍷html
+
+ md←,⊂'[doc](https://example.com/?id=dGVzdA==) end'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'href="https://example.com/?id=dGVzdA=="'⍷html
+ →T.PassesIf~∨/'<mark>'⍷html
+
+ R←T._OK
