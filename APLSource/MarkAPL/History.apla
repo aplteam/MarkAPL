@@ -28,6 +28,7 @@
  '    * A table that could not be processed vanished silently; it is now reported.'
  '    * A code span holding something like "<https://…>" ahead of a real automatic link was turned into a link.'
  '    * Curly braces in the text of a link (like "[dfns {⍵}](…)") destroyed the URL.'
+ '    * Smart typography changed URLs: "..." in a link became "…", "--" became "–".'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

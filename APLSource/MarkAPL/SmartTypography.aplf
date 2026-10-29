@@ -1,9 +1,11 @@
- html_←SmartTypography html;cb;bbt;ignore
+ html_←SmartTypography html;cb;bbt;ignore;lt;tags
 ⍝ Does all the smart stuff except double + single quote handling; see `SmartQuotes` for that.
 ⍝ This function does not check ns.syntaxSugar: that's up to the caller.
  cb←'(^ {0,3}[~`]{3,}).*\1'                                                         ⍝ Code blocks (anything between `~~~` and three back ticks.
  bbt←'`[^`].*?`'                                                                    ⍝ Between back-ticks (= code)
- ignore←'<!--[^-]+-->'cb bbt
+ lt←'\]\([^)]*\)'                                                                    ⍝ Link targets: URLs must not be touched
+ tags←'<[a-zA-Z][^>]*>'                                                              ⍝ Tags, including the href of automatic links
+ ignore←'<!--[^-]+-->'cb bbt lt tags
  html_←(ignore,⊂'---')⎕R(,¨((≢ignore)⍴⊂'\0'),'—')⍠('Mode' 'D')('DotAll' 1)⊣html     ⍝ em dash
  html_←(ignore,⊂'--')⎕R(,¨((≢ignore)⍴⊂'\0'),'–')⍠('Mode' 'D')('DotAll' 1)⊣html_     ⍝ en dash
  html_←(ignore,⊂'\.\.\.')⎕R(,¨((≢ignore)⍴'&'),'…')⍠('Mode' 'D')('DotAll' 1)⊣html_   ⍝ Ellipses

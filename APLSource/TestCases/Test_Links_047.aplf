@@ -1,0 +1,13 @@
+ R←Test_Links_047(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Smart typography must not change URLs: "..." in a link must stay as it is.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'[changes](https://github.com/aplteam/MarkAPL/compare/v15.0.0...v15.0.1)'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'href="https://github.com/aplteam/MarkAPL/compare/v15.0.0...v15.0.1"'⍷html
+
+ R←T._OK
