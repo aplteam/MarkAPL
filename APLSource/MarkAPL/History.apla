@@ -39,6 +39,8 @@
  '    * A "<" that did not start a tag was not escaped when an automatic link followed later on.'
  '    * Two opening backticks were closed by a single one, making the rest of the paragraph code.'
  '    * RunTestsInBatchMode asked about code coverage, so it could not run unattended.'
+ '    * Nested conversions (tables in lists, blockquotes, collapsibles, asides, sub-TOCs) ignored settings'
+ '      like `syntaxSugar`, and a blockquote switched `lowercaseID` back on, breaking TOC links.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

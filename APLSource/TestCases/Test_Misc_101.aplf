@@ -1,0 +1,32 @@
+ R←Test_Misc_101(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ Nested conversions (table inside a list, blockquote, collapsible) must render with the settings of the
+⍝ document: `syntaxSugar←0` must be honoured, and `lowercaseID←0` must not be switched on by a blockquote.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.syntaxSugar←0
+ md←'* item' '' '  | a | b |' '  |---|---|' '  | "x" | 2 |'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'<td>"x"</td>'⍷⊃,/ns.html
+
+ parms←MarkAPL.CreateParms
+ parms.syntaxSugar←0
+ md←'!> Question' '=> A "quoted" answer'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'A "quoted" answer'⍷⊃,/ns.html
+
+ parms←MarkAPL.CreateParms
+ parms.lowercaseID←0
+ parms.toc←1 2
+ md←'# Main' '' '> quote' '' '## Second' '' 'See [here](#Second)'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<a href="#Main">Main</a>'⍷html
+ →T.PassesIf∨/'id="Second"'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK

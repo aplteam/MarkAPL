@@ -3,14 +3,12 @@
  r←0
  :If '> '≡2↑⊃ns.leadingChars
      ns.noOf←ScanForBlockQuotes ns
-     parms←CreateParms
+     parms←ns.parms InheritParms CreateParms
      parms.bookmarkLink←0
-     parms.markdownStrict←ns.parms.markdownStrict
      parms.verbose←0
      parms.checkLinks←0
      parms.checkFootnotes←0
      parms.subTocs←0
-     parms.syntaxSugar←ns.parms.syntaxSugar
      parms.lineNumberOffset←⊃ns.lineNumbers
      md←ns.noOf↑ns.markdown
      (1⊃md)←2↓1⊃md

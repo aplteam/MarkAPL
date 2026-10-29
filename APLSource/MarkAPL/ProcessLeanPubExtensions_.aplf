@@ -13,7 +13,7 @@
                  :If 0=≢after⊃ns.markdown      ⍝ The line after must be empty
                      openDiv←⊂'<div class="leanpub',((extension≡'A')/'_A'),'">'
                      body←3↓¨ns.markdown[ind+⍳lengths[i]]
-                     (html report)←ConvertMarkdown2HTML body
+                     (html report)←parms ConvertMarkdown2HTML body
                      :If extension≠'A'  ⍝ Not an Aside?
                          fn←('EDIWQTX'⍳extension)⊃'Error' 'Discussion' 'Information' 'Warning' 'Question' 'Tip' 'Exercise'
                          img←⊃,/LeanPubIcons.⍎fn,' ''',(LeanPubAltTextFor extension),''''

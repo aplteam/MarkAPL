@@ -129,7 +129,7 @@
                          drop←+/∧\'|'=,1↑[2]A.DLB↑bl
                          buff←drop↑bl
                          parms←CreateParms
-                         parms←ns.parms CopyTo parms
+                         parms←ns.parms InheritParms parms
                          parms.lineNumberOffset←⊃ns.lineNumbers
                          ns2←Init parms(A.DLB buff)
                          ns2←Process ns2
@@ -141,14 +141,12 @@
                          ns3←⎕NS''
                          ns3.(markdown markdownLC leadingChars emptyLines withoutBlanks lineNumbers)←(ns.noOf-≢bl)↓¨ns.noOf↑¨ns.(markdown markdownLC leadingChars emptyLines withoutBlanks lineNumbers)
                          drop←ScanForBlockQuotes ns3
-                         parms←CreateParms
+                         parms←ns.parms InheritParms CreateParms
                          parms.bookmarkLink←0
-                         parms.markdownStrict←ns.parms.markdownStrict
                          parms.verbose←0
                          parms.checkLinks←0
                          parms.checkFootnotes←0
                          parms.subTocs←0
-                         parms.syntaxSugar←ns.parms.syntaxSugar
                          parms.lineNumberOffset←⊃ns.lineNumbers
                          md←noOfBlanks↓¨drop↑ns3.markdown
                          ns2←Init parms md

@@ -31,7 +31,7 @@
          html,←⊂'</summary>'
          html,←⊂'<div class="collapsible-content">'
          html,←⊂'<hr>'
-         html,←1⊃ConvertMarkdown2HTML list2
+         html,←1⊃ns.parms ConvertMarkdown2HTML list2
          html,←⊂'</div>'
          html,←⊂'</details>'
          html,←⊂'</div>'
@@ -60,7 +60,7 @@
              html,←⊂'</summary>'
              html,←⊂'<div class="accordion-content">'
              html,←⊂'<hr>'
-             html,←1⊃ConvertMarkdown2HTML list2
+             html,←1⊃ns.parms ConvertMarkdown2HTML list2
              html,←⊂'</div>'
              html,←⊂'</details>'
              html,←⊂'</div>'

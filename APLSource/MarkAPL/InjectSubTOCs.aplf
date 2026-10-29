@@ -19,8 +19,7 @@
          :Else
              drop←⌊/toc[;1]
              md←{(' '⍴⍨(1⊃⍵)-drop),'* [',(2⊃⍵),'](#',(3⊃⍵),')'}¨↓toc
-             parms←CreateParms
-             parms.markdownStrict←ns.parms.markdownStrict
+             parms←ns.parms InheritParms CreateParms
              parms.verbose←0
              parms.checkLinks←0
              parms.checkFootnotes←0
