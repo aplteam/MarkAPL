@@ -105,6 +105,8 @@ Takes a two-item-vector as right argument:
 
 Returns [the "ns" namespace](#).  
 
+`Init` works on a copy of the parameter namespace: the namespace you pass is left untouched, so you can use it again for another document. The parameters actually used --- including any embedded parameters found in the Markdown --- are available as `ns.parms`. Pass `ns.parms` on to `MakeHTML_Doc`. (Before version 16.0 `Init` changed the namespace passed to it.)
+
 Note that after executing `Init` [`ns.report`](#report) might well carry warnings that are misleading. An example for this are links inside a LeanPub block: because the LeanPub stuff is already converted in `Init`, `MarkAPL` cannot (yet) judge whether the links are okay or not.
 
 Therefore at the end of converting the full document the warnings are investigated again, and any warnigns that are now obsolete are removed.
@@ -113,6 +115,16 @@ Therefore at the end of converting the full document the warnings are investigat
 ### `MakeHTML_Doc`
 
 Takes HTML, typically created by calling `Process`, and makes it a fully fledged HTML document by adding `<body>`, `<head>` --- with `<title>` --- and `<html>` with the DocType.
+
+The left argument is a parameter namespace. If the HTML was created by `Init` and `Process`, pass `ns.parms`, otherwise any embedded parameters (like a `title`) are not taken into account:
+
+~~~
+ns←MarkAPL.Init parms markdown
+ns←MarkAPL.Process ns
+html←ns.parms MarkAPL.MakeHTML_Doc ns.html
+~~~
+
+Like `Init`, `MakeHTML_Doc` leaves the namespace passed to it untouched.
  
     
 ### `MarkDown2HTML`

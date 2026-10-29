@@ -1,0 +1,27 @@
+ R←Test_Misc_102(stopFlag batchFlag);⎕TRAP;md;ns;html;parms;names;values;h1;h2
+⍝ Since 16.0 `Init`, `MakeHTML_Doc` and friends work on a copy of the parameters: the caller's namespace
+⍝ stays untouched, so it can be reused for another document. Embedded parameters end up on `ns.parms`.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ names←parms.⎕NL ¯2
+ values←parms{⍺⍎⍵}¨names
+ md←'[parm]:title=''Embedded''' '' '# Header' '' 'Text'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←ns.parms MarkAPL.MakeHTML_Doc ns.html
+ →T.PassesIf names≡parms.⎕NL ¯2
+ →T.PassesIf values≡parms{⍺⍎⍵}¨names
+ →T.PassesIf(⊂'<title>Embedded</title>')∊html
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ parms.createFullHtmlPage←1
+ h1←⊃parms MarkAPL.Markdown2HTML'# One' '' 'Text'
+ h2←⊃parms MarkAPL.Markdown2HTML'# Two' '' 'Text'
+ →T.PassesIf(⊂'<title>One</title>')∊h1
+ →T.PassesIf(⊂'<title>Two</title>')∊h2
+
+ R←T._OK

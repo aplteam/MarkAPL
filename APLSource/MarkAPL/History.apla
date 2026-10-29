@@ -1,5 +1,8 @@
 (
- '* 15.0.1 ⋄ 2026-10-29'
+ '* 16.0.0 ⋄ 2026-10-29'
+ '  * Breaking change: `Init`, `MakeHTML_Doc` and `ConvertMarkdownFile` no longer change the parameter'
+ '    namespace passed to them, so it can be reused for another document. Parameters established by'
+ '    `Init` (including embedded ones) are available on `ns.parms`: pass that to `MakeHTML_Doc`.'
  '  * TOCs are now narrower in order to emphasize the fact that they might hide parts of the '
  '    document, something that for performance reasons happens after "Hide" and then "Show" again.'
  '    They occupy 75% of the document width, centered.'

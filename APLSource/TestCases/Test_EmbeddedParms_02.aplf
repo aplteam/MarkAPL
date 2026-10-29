@@ -11,8 +11,8 @@
 
  ns←MarkAPL.Init parms md
  ns←MarkAPL.Process ns
- parms.createFullHtmlPage←1
- html←parms MarkAPL.MakeHTML_Doc ns.html
+ ns.parms.createFullHtmlPage←1
+ html←ns.parms MarkAPL.MakeHTML_Doc ns.html     ⍝ Since 16.0 `Init` works on a copy: embedded parms are on `ns.parms`
 
  →T.PassesIf(⊂'<title>123</title>')∊html
  →T.PassesIf ns.embeddedParms≡2 2⍴'title' '123' 'subTocs' 0
