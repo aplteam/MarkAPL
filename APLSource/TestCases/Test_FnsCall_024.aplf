@@ -1,0 +1,23 @@
+ R←Test_FnsCall_024(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Underscores inside an embedded function call must not be taken as markup: inline markup is processed
+⍝ before the function calls are executed, so the call must be masked.
+⍝ `_Fn_` is chosen because its underscores sit at word boundaries; without the masking they would make `Fn` bold.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP._Fn_←{
+     'Hello'
+ }
+
+ md←,⊂'Before ⍎⍎#.TEMP._Fn_⍎⍎ after'
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf∨/'Before Hello after'⍷html
+ →T.PassesIf~∨/'<strong>'⍷html
+
+ R←T._OK

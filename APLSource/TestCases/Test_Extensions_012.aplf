@@ -1,0 +1,22 @@
+ R←Test_Extensions_012(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ An accordion (several collapsibles) whose summary line is a header: the header becomes an HTML header,
+⍝ and <h1>/<h2> are converted to <h3> (screen readers). A summary without "#" stays as it is.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'!> ## First'
+ md,←⊂'=> Content one'
+ md,←⊂'!> Second'
+ md,←⊂'=> Content two'
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<div class="accordion">'⍷html
+ →T.PassesIf∨/'<summary><h3>First</h3></summary>'⍷html
+ →T.PassesIf∨/'<summary>Second</summary>'⍷html
+ →T.PassesIf~∨/'<h2>'⍷html
+
+ R←T._OK

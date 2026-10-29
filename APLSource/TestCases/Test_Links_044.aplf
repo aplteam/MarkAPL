@@ -1,0 +1,18 @@
+ R←Test_Links_044(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A bookmark link that is assigned a class via special attributes keeps that class,
+⍝ and gets the class "bookmark_link" added.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'# My anchor'
+ md,←⊂''
+ md,←⊂'See [here](#my-anchor{.mine}).'
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf∨/'class="bookmark_link mine"'⍷html
+
+ R←T._OK

@@ -1,0 +1,19 @@
+ R←Test_LeanPub_051(stopFlag batchFlag);⎕TRAP;ns;md;html
+⍝ A LeanPub encoding directive in the first line must not make it into the output, even when
+⍝ there are no `[parm]:` lines at all (which would otherwise remove it).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'{:: encoding="utf-8" /}'
+ md,←⊂''
+ md,←⊂'A para'
+
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p>A para</p>'⍷html
+ →T.PassesIf~∨/'encoding'⍷html
+
+ R←T._OK
