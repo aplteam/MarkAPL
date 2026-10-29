@@ -1079,8 +1079,8 @@ pre button:hover {
    toggles don't re-composite the whole page (which janked large docs badly). */
 #toc-list.floating {
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 12.5%;   /* centred and narrower than the page, so it is obvious */
+    width: 75%;    /* that the TOC covers part of the document            */
     top: 100%;
     z-index: 100;
     max-height: 80vh;

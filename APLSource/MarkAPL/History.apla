@@ -1,5 +1,8 @@
 (
  '* 15.0.1 ⋄ 2026-10-29'
+ '  * TOCs are now narrower in order to emphasize the fact that they might hide parts of the '
+ '    document, something that for performance reasons happens after "Hide" and then "Show" again.'
+ '    They occupy 75% of the document width, centered.'
  '  * Bug fixes'
  '    * The "Classic" theme defined uppercase captions by accident'
  '* 15.0.0 ⋄ 2026-07-18'
