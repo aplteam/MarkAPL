@@ -1,0 +1,14 @@
+ R←Test_Blockquote_010(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Up to three blanks may precede the ">" of a blockquote: that must not create a nested blockquote,
+⍝ and indented continuation lines must lose their ">" as well.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'  > quoted' '  > more'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'<blockquote>'⍷html
+ →T.PassesIf∨/'<p>quoted more</p>'⍷html
+
+ R←T._OK

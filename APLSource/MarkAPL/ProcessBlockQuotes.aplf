@@ -11,8 +11,7 @@
      parms.subTocs←0
      parms.lineNumberOffset←⊃ns.lineNumbers
      md←ns.noOf↑ns.markdown
-     (1⊃md)←2↓1⊃md
-     (1↓md)←(2×'> '∘≡¨2↑¨1↓md)↓¨1↓md
+     md←StripBlockquoteMarker¨md               ⍝ Up to three blanks may precede the ">"
      sa←GetSpecialAttributes⊃md
      (⊃md)←sa DropSpecialAttributes⊃md
      ns2←Init parms md

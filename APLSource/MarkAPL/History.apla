@@ -52,6 +52,7 @@
  '      tables or blockquotes inside a list got lost.'
  '    * Using a link reference twice: the text of the first link became the title of the second one.'
  '    * A "](" without a matching "[" mangled the paragraph.'
+ '    * A blockquote indented by up to three blanks became a nested blockquote.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
