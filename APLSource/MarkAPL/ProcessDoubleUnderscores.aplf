@@ -9,6 +9,7 @@
  :EndIf
  :If 0<+/bool←txt2 KeepOneDoubleMarkerPerRun'__'⍷txt2
  :AndIf 0<+/bool←bool∧bool\~∧/⍉txt2[¯1 2∘.+⍸bool]∊AllWhiteSpaceChars   ⍝ Drop markers surrounded by white space
+ :AndIf 0<+/bool←bool∧~MaskTagAttrs txt                                ⍝ Not inside a tag (like the href of a link)
  :AndIf 0≠≢ind←⍸bool
  :AndIf 0≠≢ind←((txt 2∘NotWithinWord¨ind))/ind
      ind←{⍵↑⍨(≢⍵)-2|≢⍵}ind

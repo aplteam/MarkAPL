@@ -1,0 +1,13 @@
+ R←Test_InLine_039(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ `__` inside a URL (like Python's `__init__`) must not be taken as markup.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'[init](https://x.org/a.html#object.__init__) and __bold__'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'href="https://x.org/a.html#object.__init__"'⍷html
+ →T.PassesIf∨/' and <strong>bold</strong>'⍷html
+
+ R←T._OK

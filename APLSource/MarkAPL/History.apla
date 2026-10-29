@@ -55,6 +55,7 @@
  '    * A blockquote indented by up to three blanks became a nested blockquote.'
  '    * LeanPub extensions: k warnings were reported k² times, and a block on line 1 upset the following'
  '      blocks of the same kind.'
+ '    * "__" inside a URL (like Pythons "__init__") was taken as markup.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
