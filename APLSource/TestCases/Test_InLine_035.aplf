@@ -1,0 +1,13 @@
+ R←Test_InLine_035(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A "<" that does not start a tag must be escaped, even when an automatic link follows.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'if a<b then see <https://x.com>'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'if a&lt;b then see'⍷html
+
+ R←T._OK
