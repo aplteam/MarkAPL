@@ -1,0 +1,15 @@
+ R←Test_Links_050(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ The link report must show "%" and "&" in link texts as they are.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.reportLinks←1
+ md←,⊂'Read [100% pure](https://x.org) and [R&D](https://y.org) now'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<li>100% pure:<br>https://x.org</li>'⍷html
+ →T.PassesIf∨/'<li>R&amp;D:<br>https://y.org</li>'⍷html
+
+ R←T._OK

@@ -57,6 +57,7 @@
  '      blocks of the same kind.'
  '    * "__" inside a URL (like Pythons "__init__") was taken as markup.'
  '    * "![" that was not followed by "](" (like "![x] foo") was taken as an image and swallowed text.'
+ '    * The link report showed a "%" in a link text as "&".'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
