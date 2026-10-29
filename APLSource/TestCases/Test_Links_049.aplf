@@ -1,0 +1,19 @@
+ R←Test_Links_049(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A "](" without a matching "[" is not a link: the text must survive unchanged, and a real link
+⍝ later in the same paragraph must still be found.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'See foo](bar) now.'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf'<p>See foo](bar) now.</p>'≡html
+
+ md←,⊂'See foo](bar) and [this](https://x.org).'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'See foo](bar) and <a href="https://x.org" class="external_link">this</a>.'⍷html
+
+ R←T._OK

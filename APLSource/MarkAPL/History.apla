@@ -51,6 +51,7 @@
  '      and a list marker left on items with special attributes were all handled wrongly. Warnings about'
  '      tables or blockquotes inside a list got lost.'
  '    * Using a link reference twice: the text of the first link became the title of the second one.'
+ '    * A "](" without a matching "[" mangled the paragraph.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
