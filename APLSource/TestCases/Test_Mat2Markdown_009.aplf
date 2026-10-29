@@ -1,0 +1,16 @@
+ R←Test_Mat2Markdown_009(stopFlag batchFlag);⎕TRAP;m;md;ch
+⍝ Column headers define the alignment via a leading and/or trailing `:` as in Markdown:
+⍝ leading = left, trailing = right, both = centred, none = default (numeric right, others left).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ m←↑('Kai' 1000 'Remark' 'x')('Max' 20 'Foo' 'y')
+ ch←':Name' 'Points:' ':Comment:' 'Plain'
+
+ md←ch MarkAPL.Matrix2MarkdownTable m
+
+ →T.PassesIf 4=≢md
+ →T.PassesIf'Name|Points|Comment|Plain'≡1⊃md
+ →T.PassesIf':-|-:|:-:|:-'≡2⊃md
+
+ R←T._OK
