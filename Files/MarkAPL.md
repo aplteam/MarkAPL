@@ -815,6 +815,7 @@ The names of the bookmarks are constructed automatically according to this set o
 * Remove all formatting, links, etc.
 * Remove everything between `<>`, `()` and `[]`, including the brackets.
 * Remove all punctuation, except underscores, hyphens and periods.
+* Keep the APL characters `∆`, `⍙` and `⎕`; the latter ensures that a header `⎕SE` gets a bookmark different from a header `SE`.
 * Remove backticks around code.
 * Remove HTML entities; those might have been injected into the document by recursive calls to `MarkAPL`, for example in order to process a blockquote.
 * Replace all spaces and newlines with hyphens.
@@ -822,7 +823,7 @@ The names of the bookmarks are constructed automatically according to this set o
 
   With version 3.9 this was changed. The reason is that although CSS selectors are case insensitive, HTML attributes **are not**!
 * Remove everything from the left until the first digit or ASCII letter or `∆`
-  or `⍙` is found (identifiers may not begin with a hyphen).
+  or `⍙` or `⎕` is found (identifiers may not begin with a hyphen).
 * If nothing is left by then, use the identifier `section`.
 
 If you need to link to such headers from within the document it is probably best to assign an ID (via [Special attributes](#)) and to use that ID in the link.
@@ -1312,7 +1313,7 @@ creates this HTML:
 
 Bookmark links are defined by a leading `#`. This character tells that the link points to somewhere in the same document.
 
-The text of a bookmark link must be compiled of one or more of `⎕D,⎕A,⎕C ⎕A`: All digits and all letters of the ASCII characters set, lowercase or uppercase.
+The text of a bookmark link must be compiled of one or more of `⎕D,⎕A,⎕C ⎕A`: All digits and all letters of the ASCII characters set, lowercase or uppercase. The APL characters `∆`, `⍙` and `⎕` are allowed as well, so `[⎕SE](#)` and `[SE](#)` point to different headers.
 
 Notes:
 

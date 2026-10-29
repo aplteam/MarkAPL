@@ -1,0 +1,25 @@
+ R←Test_Header_042(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ Headers that differ only by a leading `⎕` (⎕SE versus SE) must get different bookmark names,
+⍝ and bookmark links to both must point to the right header.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'## ⎕SE'
+ md,←⊂''
+ md,←⊂'See [⎕SE](#) and [SE](#).'
+ md,←⊂''
+ md,←⊂'## SE'
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ parms.checkLinks←1
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+
+ →T.PassesIf'⎕se' 'se'≡ns.headers[;2]
+ →T.PassesIf 0=≢ns.report
+ →T.PassesIf∨/'href="#⎕se"'⍷⊃,/ns.html
+ →T.PassesIf∨/'href="#se"'⍷⊃,/ns.html
+
+ R←T._OK
