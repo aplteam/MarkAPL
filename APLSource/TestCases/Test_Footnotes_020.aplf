@@ -1,0 +1,27 @@
+ R←Test_Footnotes_020(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Footnote ids may consist of letters, digits, `_`, `∆` and `⍙` in any order.
+⍝ An empty id (`[^]:`) is rejected and reported; a footnote reference with such an id in a header is reported.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'A para[^∆x]' '' '[^∆x]: An APL footnote'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'class="footnote_link"'⍷html
+ →T.PassesIf∨/'An APL footnote'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ md←'A para' '' '[^]: Empty id'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf~∨/'footnotes_div'⍷html
+ →T.PassesIf∨/'the id is empty'⍷⊃,/ns.report
+
+ md←'## Intro[^∆x]' '' 'Text' '' '[^∆x]: A note'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'Invalid footnote'⍷⊃,/ns.report
+
+ R←T._OK

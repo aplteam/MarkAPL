@@ -1,4 +1,4 @@
- R←Test_Header_006(stopFlag batchFlag);⎕TRAP;md;ns;parms
+ R←Test_Header_006(stopFlag batchFlag);⎕TRAP;md;ns;parms;warnings
 ⍝ Test auto-headers (bookmarks)
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -39,7 +39,9 @@
 
  →T.PassesIf 18=≢ns.headers
  →T.PassesIf{(≢∪⍵)=⍴⍵}ns.headers[;2]
- →T.PassesIf 0=≢{⍵/⍨~∨/¨'Warning'∘⍷¨⍵}ns.report
- →T.PassesIf 17 18 19 21≡∆GetLineNumber¨ns.report
+ warnings←{⍵/⍨∨/¨'Warning'∘⍷¨⍵}ns.report
+ →T.PassesIf 17 18 19 21≡∆GetLineNumber¨warnings
+ ⍝ The footnote reference in the header on line 7 ends up nested in the header's link, so it must be reported:
+ →T.PassesIf(,⊂'Invalid footnote definition in auto-link headers: line(s) 7')≡ns.report~warnings
 
  R←T._OK

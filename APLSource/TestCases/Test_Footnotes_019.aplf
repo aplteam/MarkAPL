@@ -1,0 +1,21 @@
+ R←Test_Footnotes_019(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A footnote reference in a header that becomes a bookmark link must be reported, and must not crash
+⍝ when that header is the last one. Footnote ids made of digits must be caught as well.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'## Intro[^note]' '' 'Text' '' '[^note]: A note'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'Invalid footnote'⍷⊃,/ns.report
+
+ md←'## Intro[^1]' '' 'Text' '' '[^1]: A note'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'Invalid footnote'⍷⊃,/ns.report
+
+ R←T._OK

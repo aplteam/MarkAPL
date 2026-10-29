@@ -705,8 +705,9 @@ Notes:
 
 * A footnote definition ends at the first line that is not indented by two spaces.
 * Single empty lines between indented paragraphs do not end it; two consecutive empty lines do. You only need those when the next thing is itself indented.
-* The footnote identifiers must start with an upper case or lower case ASCII character or a digit and may contain
-  any upper case and lower case characters, digits and the underscore (`_`) but nothing else.
+* A footnote identifier consists of one or more of these characters, in any order: upper case and lower case
+  ASCII characters, digits, the underscore (`_`) and the APL characters `∆` and `⍙` --- but nothing else.
+  An empty identifier (`[^]:`) is rejected and reported.
 * The footnotes (= the ordered list) are wrapped in a
   `<div id="footnotes_div">` tag to make them styleable with CSS.
 * Footnotes always go to the very end of the HTML document.
