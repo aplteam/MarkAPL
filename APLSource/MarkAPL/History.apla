@@ -32,6 +32,7 @@
  '    * Emphasis: a "*", "_" or "__" surrounded by blanks upset the pairing of the other markers,'
  '      and "***x***" and "___x___" produced unclosed tags.'
  '    * Unpaired "==" and "~~" left an unclosed <mark> or <del>, and "==" inside a URL became markup.'
+ '    * A "\&" inside code was escaped twice and showed up as "&amp;".'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

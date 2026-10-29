@@ -1,0 +1,14 @@
+ R←Test_InLine_034(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ `\&` inside a code span is code: it must not be converted into an ampersand entity
+⍝ and then escaped a second time.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'Use `''\&''⎕R''x''` here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'<code>''\&amp;''⎕R''x''</code>'⍷html
+
+ R←T._OK
