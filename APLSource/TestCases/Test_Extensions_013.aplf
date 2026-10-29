@@ -1,0 +1,16 @@
+ R←Test_Extensions_013(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A paragraph with a line that starts with "=> " but no "!> " line is not a collapsible
+⍝ and must not be deleted.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'The result is:' '=> 42'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'The result is:'⍷html
+ →T.PassesIf∨/'42'⍷html
+ →T.PassesIf~∨/'accordion'⍷html
+
+ R←T._OK

@@ -16,6 +16,7 @@
  '      it is now dropped.'
  '    * Abbreviations caused a VALUE ERROR when `syntaxSugar` was 0.'
  '    * Lines starting with "⍝" were removed from code blocks whose fence carried an info string like "~~~ apl".'
+ '    * A paragraph with a line starting with "=> " but no "!> " line (so no collapsible) was deleted.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
