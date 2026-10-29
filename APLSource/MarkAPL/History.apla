@@ -55,7 +55,7 @@
  '    * A blockquote indented by up to three blanks became a nested blockquote.'
  '    * LeanPub extensions: k warnings were reported k² times, and a block on line 1 upset the following'
  '      blocks of the same kind.'
- '    * "__" inside a URL (like Pythons "__init__") was taken as markup.'
+ '    * "__" inside a URL (like Python''s "__init__") was taken as markup.'
  '    * "![" that was not followed by "](" (like "![x] foo") was taken as an image and swallowed text.'
  '    * The link report showed a "%" in a link text as "&".'
  '    * Tables: a row of empty cells was taken as the footer separator (all rows after it ended up in the'
