@@ -1,0 +1,22 @@
+ R←Test_LeanPub_052(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ Each warning from inside a LeanPub extension must be reported exactly once, and a block at the very
+⍝ top of the document (which is not converted) must not upset the following blocks of the same kind.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.leanpubExtensions←1
+ parms.verbose←0
+ md←'Para' '' 'W> A "b' 'W>' 'W> C "d' '' 'Text'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 2=≢ns.report
+
+ md←'W> First' 'W> more' '' 'Para' '' 'W> Second' '' 'End'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'<div class="leanpub">'⍷html
+ →T.PassesIf∨/'<div><p>Second</p></div>'⍷html
+
+ R←T._OK

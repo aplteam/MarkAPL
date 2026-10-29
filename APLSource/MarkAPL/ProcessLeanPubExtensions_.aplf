@@ -5,6 +5,7 @@
      :If 0<+/bool←isNotCodeBlock\(3↑¨isNotCodeBlock/ns.markdown)≡¨⊂extension,'> '
      :AndIf 0≠≢start←⍸0 1⍷bool
          lengths←,+/¨bool{⎕ML←3 ⋄ ⍺⊂⍵}bool
+         lengths←(⊃bool)↓lengths                 ⍝ `start` ignores a block on line 1, so `lengths` must as well
          :For i :In ⍳≢start
              ind←i⊃start
              :If 0=≢ind⊃ns.markdown            ⍝ The line before must be empty
@@ -26,9 +27,9 @@
                      :If 0≠≢report
                          :For this :In report
                              :If ∨/'(line'⍷this
-                                 ns.report,←((ind+1)⊃ns.lineNumbers)∘{i←-(⌽⍵)⍳' ' ⋄ (i↓⍵),' ',({1=≢⍵:⍕⍵ ⋄ ⊃{⍺,'-',⍵}/⍕¨⍵}⍺),')'}¨report
+                                 ns.report,←⊂((ind+1)⊃ns.lineNumbers){i←-(⌽⍵)⍳' ' ⋄ (i↓⍵),' ',({1=≢⍵:⍕⍵ ⋄ ⊃{⍺,'-',⍵}/⍕¨⍵}⍺),')'}this
                              :Else
-                                 ns.report,←((ind+1)⊃ns.lineNumbers)∘{i←-(⌽⍵)⍳' ' ⋄ ⍵,' (lines ',({1=≢⍵:⍕⍵ ⋄ ⊃{⍺,'-',⍵}/⍕¨⍵}⍺),')'}¨report
+                                 ns.report,←⊂((ind+1)⊃ns.lineNumbers){i←-(⌽⍵)⍳' ' ⋄ ⍵,' (lines ',({1=≢⍵:⍕⍵ ⋄ ⊃{⍺,'-',⍵}/⍕¨⍵}⍺),')'}this
                              :EndIf
                          :EndFor
                      :EndIf
