@@ -1,0 +1,14 @@
+ R←Test_Abbr_017(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ The explanation of an abbreviation may contain colons.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'An URL here.' '' '*[URL]: Uniform Resource Locator, e.g. https://x.org'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf 1=+/'<abbr title="'⍷html
+ →T.PassesIf∨/'Uniform Resource Locator, e.g. https://x.org'⍷html
+
+ R←T._OK

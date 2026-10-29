@@ -20,6 +20,8 @@
  '    * A footnote reference in the last header crashed MarkAPL, and references with digits, "_", "∆" or "⍙"'
  '      in auto-link headers went unreported. Footnote ids may contain "∆" and "⍙" (now documented);'
  '      an empty id ("[^]:") is rejected and reported.'
+ '    * Abbreviations: a colon in the explanation crashed MarkAPL, and abbreviations with "&" or "+"'
+ '      (like "R&D" or "C++") were mangled.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
