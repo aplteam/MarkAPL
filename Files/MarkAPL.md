@@ -703,8 +703,8 @@ The format of the definition `[^footnote]`:
 
 Notes:
 
-* Two empty lines end a footnote.
-* As soon as something is not indented by two spaces a footnote definition ends.
+* A footnote definition ends at the first line that is not indented by two spaces.
+* Single empty lines between indented paragraphs do not end it; two consecutive empty lines do. You only need those when the next thing is itself indented.
 * The footnote identifiers must start with an upper case or lower case ASCII character or a digit and may contain
   any upper case and lower case characters, digits and the underscore (`_`) but nothing else.
 * The footnotes (= the ordered list) are wrapped in a
