@@ -8,6 +8,8 @@
  '    * The "Classic" theme defined uppercase captions by accident.'
  '    * A "⎕" was not considered part of a name, so "SE" nd "⎕SE" ended up to be the same.'
  '      Now anything that starts with a "⎕" is considered. Can be important for "⎕SE" in captions'
+ '    * The SVG icons of the LeanPub extensions carried the literal text "[title]" as their'
+ '      `aria-label`, so screen readers announced "[title]" rather than, say, "Warning".'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
