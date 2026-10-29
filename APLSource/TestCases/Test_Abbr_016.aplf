@@ -1,0 +1,20 @@
+ R←Test_Abbr_016(stopFlag batchFlag);⎕TRAP;md;ns;parms;html
+⍝ Abbreviations must work with `syntaxSugar` switched off, including an "&" in the comment.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←''
+ md,←⊂'We keep talking about HTML.'
+ md,←⊂''
+ md,←⊂'*[HTML]:Hyper Text Markup Language & more'
+
+ parms←MarkAPL.CreateParms
+ parms.syntaxSugar←0
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'<abbr title="'⍷html
+ →T.PassesIf∨/'Hyper Text Markup Language &amp; more'⍷html
+
+ R←T._OK

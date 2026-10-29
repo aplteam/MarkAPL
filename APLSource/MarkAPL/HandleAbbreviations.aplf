@@ -7,7 +7,7 @@
              comment←ns.parms SmartStuff comment
              comment_←'&'⎕R'\\&'⊣comment         ⍝ & is a reserved character (Dyalog, not PCRE!)
          :Else
-             comment_←{b←'&'=w←⍵ ⋄ (b/w)←⊂'\&' ⋄ ⊃,/w}comment_      ⍝ Escape "&"
+             comment_←{b←'&'=w←⍵ ⋄ (b/w)←⊂'\&' ⋄ ⊃,/w}comment       ⍝ Escape "&"
          :EndIf
          tag1←'<abbr title="',comment_,'">\&ldquo;',abbr,'\&rdquo;</abbr>'   ⍝ &ldquo;=left double quote and &rdquo;=right double quote
          tag2←'<abbr title="',comment_,'">',abbr,'</abbr>'
