@@ -1,0 +1,22 @@
+ R←Test_CodeBlock_030(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Lines starting with `⍝` inside a code block whose fence carries an info string like `~~~ apl`
+⍝ must survive: only lamp lines outside code blocks are comments.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'~~~ apl' '⍝ A comment line' 'x←1' '~~~'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'⍝ A comment line'⍷html
+ →T.PassesIf∨/'x←1'⍷html
+
+ md←'~~~language-apl' '⍝ A comment line' 'x←1' '~~~'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'⍝ A comment line'⍷html
+
+ R←T._OK

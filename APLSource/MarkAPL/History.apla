@@ -15,6 +15,7 @@
  '    * A "\" at the end of the last line of a paragraph or a list item injected a pointless `<br>`;'
  '      it is now dropped.'
  '    * Abbreviations caused a VALUE ERROR when `syntaxSugar` was 0.'
+ '    * Lines starting with "⍝" were removed from code blocks whose fence carried an info string like "~~~ apl".'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
