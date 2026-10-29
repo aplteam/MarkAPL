@@ -1,0 +1,17 @@
+ R←Test_Header_044(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ Header numbering must not crash when a deeper header comes before the first header
+⍝ of the shallowest numbered level.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'### Sub' '' '## Main' '' '### Sub2'
+ parms←MarkAPL.CreateParms
+ parms.numberHeaders←2 3
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'Main'⍷html
+ →T.PassesIf∨/'Sub2'⍷html
+
+ R←T._OK
