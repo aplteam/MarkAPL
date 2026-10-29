@@ -1,0 +1,21 @@
+ R←Test_Links_048(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Using a link reference twice: the text of the first link must not become the title of the second one.
+⍝ Without link text, the title is used, or the URL if there is no title.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'[Foo][x] and [Bar][x]' '' '[x]: http://example.com'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf~∨/'title='⍷html
+ →T.PassesIf∨/'>Bar</a>'⍷html
+
+ md←'[][x] and [][y]' '' '[x]: http://example.com' '[y]: http://example.org "The title"'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'>http://example.com</a>'⍷html
+ →T.PassesIf∨/'title="The title">The title</a>'⍷html
+
+ R←T._OK
