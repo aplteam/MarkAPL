@@ -814,7 +814,7 @@ The names of the bookmarks are constructed automatically according to this set o
 
 * Remove all formatting, links, etc.
 * Remove everything between `<>`, `()` and `[]`, including the brackets.
-* Remove all punctuation, except underscores, hyphens and periods.
+* Remove all punctuation, except underscores and hyphens.
 * Keep the APL characters `∆`, `⍙` and `⎕`; the latter ensures that a header `⎕SE` gets a bookmark different from a header `SE`.
 * Remove backticks around code.
 * Remove HTML entities; those might have been injected into the document by recursive calls to `MarkAPL`, for example in order to process a blockquote.
