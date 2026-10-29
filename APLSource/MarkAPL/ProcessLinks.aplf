@@ -13,10 +13,12 @@
      linkDef←A.DMB ReplaceQTC_byBlank linkDef
      mask←~GetMaskForCode linkDef
      linkDef←ReplaceDoubleSmartQuotes linkDef mask
-     sa←GetSpecialAttributes⌽{'{'∊⍵:{⍵↑⍨⍵⍳'{'}{⍵↓⍨¯1+⍵⍳'}'}⍵ ⋄ ''}⌽mask/linkDef   ⍝ Because special attributes for a link follow straight after the link
+     body←¯1↓linkDef                                         ⍝ Without the closing ")"
+     open←1+(≢body)-(⌽body)⍳'{'                              ⍝ The last "{"
+     hasSA←('}'=¯1↑A.DTB body)∧open>(']('⍷linkDef)⍳1         ⍝ Special attributes must be the last thing in the link target
+     sa←GetSpecialAttributes A.DTB hasSA/(open-1)↓body
+     linkDef←(1+hasSA)⊃linkDef((A.DTB(open-1)↑body),')')         ⍝ Drop the special attributes
      txt←off↓txt
-     mask←⌽~GetMaskForCode linkDef
-     linkDef←⌽mask{'{'∊⍺/⍵:')',(⍵↓⍨(⍺\⍺/⍵)⍳'{') ⋄ ⍵}⌽linkDef                ⍝ Drop the special attribute but leave any code alone
      (url title)←GetUrlAndTitleFromLink linkDef
      poundFlag←⊃'#'=1⍴url
      mask←~GetMaskForCode linkDef

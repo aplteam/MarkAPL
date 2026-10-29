@@ -1,0 +1,13 @@
+ R←Test_Links_046(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Curly braces in the link text are not special attributes.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'[dfns {⍵}](https://dfns.dyalog.com)'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf∨/'<a href="https://dfns.dyalog.com" class="external_link">dfns {⍵}</a>'⍷html
+
+ R←T._OK
