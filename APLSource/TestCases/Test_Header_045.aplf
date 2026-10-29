@@ -1,0 +1,16 @@
+ R←Test_Header_045(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ Headers with the same caption (like "Examples" in several chapters) must be numbered as well.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.numberHeaders←1 2
+ parms.verbose←0
+ md←'# Book' '' '## Examples' '' '# Book 2' '' '## Examples'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'>1.1. Examples</h2>'⍷html
+ →T.PassesIf∨/'>2.1. Examples</h2>'⍷html
+
+ R←T._OK

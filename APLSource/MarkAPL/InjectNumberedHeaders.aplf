@@ -7,7 +7,7 @@
          (level header no)←ns.headers[i;1 3 4]
          :If level∊levelsToBeNumbered
              searchFor←A.DMB'>',header,'</h',(⍕level),'>'
-         :AndIf 1=+/bool←searchFor⍷html
+         :AndIf 0<+/bool←searchFor⍷html                ⍝ Duplicates: earlier ones are numbered by now, so the first match is the right one
              ind←bool⍳1
              length←¯1+1⍳⍨'</h'⍷{m←~GetMaskForCodeTags ⍵ ⋄ m\m/⍵}ind↓html
              new←no,((0<≢no)/' '),header

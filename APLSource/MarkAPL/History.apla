@@ -45,6 +45,7 @@
  '      was not the shallowest one: the TOC list got closed too early.'
  '    * SubTOCs were not created for headers with inline markup, picked the wrong chapter for duplicate'
  '      captions, and one SubTOC that could not be created prevented all following ones.'
+ '    * Headers with the same caption (like "Examples" in several chapters) were not numbered.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
