@@ -1,4 +1,4 @@
- R←Test_Extensions_003(stopFlag batchFlag);⎕TRAP;ns;md;parms;expected
+ R←Test_Extensions_003(stopFlag batchFlag);⎕TRAP;ns;md;expected
 ⍝ Test a Collapsible (MarkAPL extension) with a complex body with lists, code blocks sub-header etc.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -33,15 +33,6 @@
 
  ns←MarkAPL.Init''md
  ns←MarkAPL.Process ns
-
- parms←MarkAPL.CreateParms
- parms.linkToCSS←1
- parms.cssURL←'C:\T\Projects\APLTree\MarkAPL\Files'
- parms.cssURL←'C:\T\Projects\APLTree\MarkAPL\Files\MoreCSS'
- parms.screenCSS←'Dark_screen.css'
- parms.printCSS←'Dark_print.css'
-
- parms ##.v ns.html
 
  expected←'<details>' '<summary>' '<div class="collapsible">'
  →T.PassesIf∧/∨/¨expected⍷¨⊂∊ns.html

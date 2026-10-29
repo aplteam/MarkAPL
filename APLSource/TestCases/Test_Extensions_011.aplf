@@ -1,4 +1,4 @@
- R←Test_Extensions_011(stopFlag batchFlag);⎕TRAP;ns;md;parms;expected
+ R←Test_Extensions_011(stopFlag batchFlag);⎕TRAP;ns;md;expected
 ⍝ Test a simple accordion: two or more consecutive collapsibles (MarkAPL extension)
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
@@ -37,14 +37,6 @@
 
  ns←MarkAPL.Init''md
  ns←MarkAPL.Process ns
-
- parms←MarkAPL.CreateParms
- parms.linkToCSS←1
- parms.cssURL←'C:\T\Projects\APLTree\MarkAPL\Files'
- parms.screenCSS←'Modern_screen.css'
- parms.printCSS←'Modern_print.css'
-
- parms ##.v ns.html
 
  expected←'<details>' '<summary>'
  →T.PassesIf 6=+/+/¨expected⍷¨⊂∊ns.html
