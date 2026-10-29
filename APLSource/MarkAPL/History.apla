@@ -1,5 +1,8 @@
 (
- '* 15.0.0 ⋄ 2026-07-18     '
+ '* 15.0.1 ⋄ 2026-10-29'
+ '  * Bug fixes'
+ '    * The "Classic" theme defined uppercase captions by accident'
+ '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
  '  * The "Dark_screen" style sheet got improved.             '

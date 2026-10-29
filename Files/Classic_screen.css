@@ -362,7 +362,7 @@ template {
 
 /* MarkAPL: "Classic" screen style sheet                                        */
 /* A timeless, book-like look: warm ivory paper, elegant serif typography,      */
-/* small-caps headings with traditional rules, and scholarly maroon links.      */
+/* Palatino headings with traditional rules, and scholarly maroon links.        */
 
 body  {
     margin: 0;
@@ -395,13 +395,6 @@ h6 {
 
 h1,
 h2,
-h3 {
-    font-variant: small-caps;
-    letter-spacing: 0.02em;
-}
-
-h1,
-h2,
 h3,
 h4,
 p {
@@ -415,7 +408,6 @@ h1 {
     margin: 0.4em 0 0.9em 0;
     padding-bottom: 0.35em;
     border-bottom: 3px double #b08d57;
-    letter-spacing: 0.04em;
 }
 
 h1 > code,
@@ -770,7 +762,6 @@ dt {
 
 nav h2 {
     font-size: 1.4em;
-    font-variant: small-caps;
     margin: 0.27em 1em 0.27em 1em;
     border-bottom: none;
 }
@@ -1042,7 +1033,6 @@ pre button:hover {
 
 #main_nav h2 {
     font-size: 1.4em;
-    font-variant: small-caps;
     margin: 0;
     padding: 0.5em;
     border-bottom: 1px solid #b08d57;
