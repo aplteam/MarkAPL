@@ -1,0 +1,14 @@
+ R←Test_InLine_036(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ An opening run of two backticks without a matching closing run of two is not code.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'Some ``x` y'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf~∨/'<code>'⍷html
+ →T.PassesIf∨/'``x` y'⍷html
+
+ R←T._OK
