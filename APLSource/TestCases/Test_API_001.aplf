@@ -1,0 +1,40 @@
+ R←Test_API_001(stopFlag batchFlag);⎕TRAP;api;names;fns;md;ns1;ns2;css;m;ch;list
+⍝ Checks the API against `Public`, which is what generates the API when a new version is built:
+⍝ * The API must offer exactly the functions listed by `Public`.
+⍝ * Every cover must forward to the function of the same name.
+⍝ * Calling a cover must give the same result as calling the function directly.
+⍝ Not called: `ConvertMarkdownFile` (writes a file), `Execute` (development only),
+⍝ `Help` and `Reference` (both open a window).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ api←MarkAPL.API
+ names←MarkAPL.Public
+ fns←api.⎕NL ¯3
+ →T.PassesIf(names[⍋names])≡fns[⍋fns]
+ →T.PassesIf∧/api{∨/('##.',⍵)⍷⊃,/⍺.⎕NR ⍵}¨names
+
+ →T.PassesIf api.Version≡MarkAPL.Version
+ →T.PassesIf api.History≡MarkAPL.History
+ →T.PassesIf((api.CreateParms).⎕NL ¯2)≡(MarkAPL.CreateParms).⎕NL ¯2
+ →T.PassesIf((api.CreateHelpParms).⎕NL ¯2)≡(MarkAPL.CreateHelpParms).⎕NL ¯2
+
+ md←'# A header' '' 'A paragraph'
+ ns1←api.Process api.Init(api.CreateParms)md
+ ns2←MarkAPL.Process MarkAPL.Init(MarkAPL.CreateParms)md
+ →T.PassesIf ns1.html≡ns2.html
+ →T.PassesIf(ns1.parms api.MakeHTML_Doc ns1.html)≡ns2.parms MarkAPL.MakeHTML_Doc ns2.html
+ →T.PassesIf(⊃api.Markdown2HTML md)≡⊃MarkAPL.Markdown2HTML md
+
+ css←'p {' '  font-size : 19pt;' '}'
+ →T.PassesIf(api.CompressCSS css)≡MarkAPL.CompressCSS css
+
+ m←↑('APL' 99)('Python' 70)
+ ch←'Lang' 'Rank'
+ →T.PassesIf(api.Matrix2MarkdownTable m)≡MarkAPL.Matrix2MarkdownTable m
+ →T.PassesIf(ch api.Matrix2MarkdownTable m)≡ch MarkAPL.Matrix2MarkdownTable m
+
+ list←↑(0 0 'Item 1')(0 1 'Item 1.1')
+ →T.PassesIf(api.Matrix2MarkdownList list)≡MarkAPL.Matrix2MarkdownList list
+
+ R←T._OK
