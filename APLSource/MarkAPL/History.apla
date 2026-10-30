@@ -7,6 +7,8 @@
  '    document, something that for performance reasons happens after "Hide" and then "Show" again.'
  '    They occupy 75% of the document width, centered.'
  '  * Documentation clarified regarding markdown in HTML blocks.'
+ '  * Performance: code-block fences are found with a single search over the whole document instead of'
+ '    two regular-expression calls per line, and LeanPub extensions look for code blocks only after a change.'
  '  * Bug fixes'
  '    * The "Classic" theme defined uppercase captions by accident.'
  '    * A "⎕" was not considered part of a name, so "SE" nd "⎕SE" ended up to be the same.'
