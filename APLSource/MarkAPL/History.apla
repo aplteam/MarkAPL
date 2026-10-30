@@ -13,6 +13,7 @@
  '    the document.'
  '  * Performance: smart typography needs two instead of nine regular-expression calls per paragraph, and'
  '    none at all when there is nothing to replace.'
+ '  * Performance: emphasis, images and links are not looked for when their markers do not occur.'
  '  * Bug fixes'
  '    * The "Classic" theme defined uppercase captions by accident.'
  '    * A "⎕" was not considered part of a name, so "SE" nd "⎕SE" ended up to be the same.'

@@ -1,6 +1,8 @@
  txt←ProcessDoubleUnderscores txt_;noOf;bool;ind;start;end;txt2
 ⍝ Takes a string and marks up everything between __ and __ as <strong>
 ⍝ except when it occurs within a word or within APL code or as part of a function call.
+ txt←txt_
+ →(~'_'∊txt_)/0                         ⍝ Nothing to do (the common case): spare the code mask
  txt2←txt←'  ',txt_,'  '
  ((GetMaskForCode txt2)/txt2)←' '
  :If ∨/bool←'\_'⍷txt2

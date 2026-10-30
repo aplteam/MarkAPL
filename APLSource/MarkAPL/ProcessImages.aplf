@@ -1,5 +1,6 @@
  ProcessImages←{
      txt←⍵
+     ~∨/'!['⍷txt:txt                        ⍝ Nothing to do (the common case): spare the code mask
      mask←~GetMaskForCode txt
      0=≢i1←¯1+⍸mask∧'!['⍷txt:txt
      i1←⊃i1

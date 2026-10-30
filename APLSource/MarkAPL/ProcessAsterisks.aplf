@@ -6,6 +6,8 @@
 ⍝ * has a white-space char to the right of any opening marker
 ⍝ * has a white-space char to the left of any closing marker
 ⍝ Call this **after** having called ProcessDoubleAsterisks
+ txt←txt_
+ →(~'*'∊txt_)/0                         ⍝ Nothing to do (the common case): spare the code mask
  txt2←txt←'  ',txt_,'  '
  txt2←'\\\*'⎕R'⌹⌹'⍠('Mode' 'D')⊣txt2
  ((GetMaskForCode txt2)/txt2)←' '
