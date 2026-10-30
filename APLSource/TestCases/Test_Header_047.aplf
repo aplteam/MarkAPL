@@ -1,0 +1,19 @@
+ R←Test_Header_047(stopFlag batchFlag);⎕TRAP;md;ns;parms;expected
+⍝ Closing sequences of ATX headers follow CommonMark: any number of `#`, preceded by a space; an escaped `\#`
+⍝ and a `#` straight after the caption are part of the caption.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.bookmarkLink←0
+ md←'## x #' '' '## y ###' '' '### z #######' '' '   ## w ##' '' '## A ##   ' '' '## Root \#' ''
+ md,←'## foo#' '' '### foo ### b' '' '## Use `x #`' '' 'Escaped \# and c:\temp'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+
+ expected←'<h2>x</h2>' '<h2>y</h2>' '<h3>z</h3>' '<h2>w</h2>' '<h2>A</h2>' '<h2>Root #</h2>'
+ expected,←'<h2>foo#</h2>' '<h3>foo ### b</h3>' '<h2>Use <code>x #</code></h2>' '<p>Escaped # and c:\temp</p>'
+ →T.PassesIf∧/expected∊ns.html
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK

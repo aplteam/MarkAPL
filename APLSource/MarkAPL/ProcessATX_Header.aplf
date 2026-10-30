@@ -9,9 +9,7 @@
      txt←sa DropSpecialAttributes txt
  :AndIf '#'∨.≠txt~' '
      (level c)←txt{(⍵↑⍺)((1+⍵)↓⍺)}⊃⍸'# '⍷txt   ⍝ c=Caption; first eliminate leading `#`
-     :If (' ',level)≡(-1+≢level)↑c             ⍝ Does it have a closing tag?
-         c←(-1+≢level)↓c                       ⍝ Remove closing tag
-     :EndIf
+     c←'\s+#+\s*$'⎕R''⊢c                       ⍝ Remove a closing sequence of any length (CommonMark); "\#" stays
      c←ns CheckOddNumberOfDoubleQuotes c'header'
      c2←⊃ns ProcessInlineMarkUp c
      bookmarkName←ns GetBookMarkNameFromCaption txt((l≤ns.parms.bookmarkLink)/sa)

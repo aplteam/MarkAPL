@@ -790,7 +790,7 @@ Many Markdown implementations do not require a space between the last `#` and th
 
 For that reason `MarkAPL` requires a space between the `#` and the header as such.
 
-Note that you may have trailing `#` characters as well, but they are simply ignored.
+Note that you may have trailing `#` characters as well, but they are simply ignored. Their number does not need to match the number of leading `#` characters, but they must be separated from the caption by at least one space. Therefore in `## foo#` the trailing `#` is part of the caption; if you want a caption to end with a `#` preceded by a space, escape it: `## The root namespace \#`.
 
 
 ##### ATX versus SeText syntax
@@ -1986,7 +1986,7 @@ This is the result:
 
 #### Escaping
 
-These characters can, depending on the context, have a special meaning in Markdown: `"_*|<~{}(```. They can be escaped with a `\` character which takes the special meaning away from that character.
+These characters can, depending on the context, have a special meaning in Markdown: `"_*|<~{}(#```. They can be escaped with a `\` character which takes the special meaning away from that character.
 
 It means that these characters can be escaped but at the same time `C:\Temp\MyFoo.txt` becomes just C:\Temp\MyFoo.txt: there is no need to double the backslashes.
 
