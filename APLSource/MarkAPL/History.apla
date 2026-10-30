@@ -15,6 +15,8 @@
  '    none at all when there is nothing to replace.'
  '  * Performance: emphasis, images and links are not looked for when their markers do not occur.'
  '  * Performance: header numbers are injected in a single pass over the HTML.'
+ '  * Performance: footnotes, link references, definition lists, HTML blocks and paragraphs no longer'
+ '    copy or scan the whole document (or the whole HTML) over and over again.'
  '  * Bug fixes'
  '    * The "Classic" theme defined uppercase captions by accident.'
  '    * A "⎕" was not considered part of a name, so "SE" nd "⎕SE" ended up to be the same.'

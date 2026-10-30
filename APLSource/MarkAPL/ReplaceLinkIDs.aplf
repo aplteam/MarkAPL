@@ -3,5 +3,5 @@
  :If 0≠≢ns.linkRefs
  :AndIf 0<+/mask←∨/¨~GetMaskForCodeTags¨ns.html
  :AndIf 0≠≢∊linkRefs←GetAllLinkRefs mask/ns.html
-     ns ReplaceLinkID¨linkRefs
+     ns ReplaceLinkID¨∪linkRefs                ⍝ Each one once: ⎕R replaces all occurrences anyway
  :EndIf
