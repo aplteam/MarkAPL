@@ -9,6 +9,8 @@
  '  * Documentation clarified regarding markdown in HTML blocks.'
  '  * Performance: code-block fences are found with a single search over the whole document instead of'
  '    two regular-expression calls per line, and LeanPub extensions look for code blocks only after a change.'
+ '  * Performance: finding the end of a code block and the extent of a table no longer scans the rest of'
+ '    the document.'
  '  * Bug fixes'
  '    * The "Classic" theme defined uppercase captions by accident.'
  '    * A "⎕" was not considered part of a name, so "SE" nd "⎕SE" ended up to be the same.'

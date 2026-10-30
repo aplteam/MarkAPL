@@ -1,7 +1,7 @@
  r←ProcessTable ns;b;max
  r←0
  :If IsTableRow⊃ns.markdown
-     max←+/∧\∨/'|'=↑ns.withoutBlanks
+     max←+/∧\'|'∊¨ns.withoutBlanks              ⍝ No matrix of the whole remaining document
      ns.noOf←+/∧\IsTableRow¨max↑ns.markdown
      :If 1<ns.noOf
      :AndIf ∨/IsAlignmentRow¨{⍵↑⍨¯1+⍵⍳'{'}¨2↑ns.markdown
