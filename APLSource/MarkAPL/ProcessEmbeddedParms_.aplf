@@ -23,6 +23,10 @@
              (b v)←⎕VFI value
              :If ∧/b
                  value←{1=≢⍵:⍬⍴⍵ ⋄ ⍵}v
+             :ElseIf (⊂key)∊allowed
+             :AndIf 2|⎕DR CreateParms⍎key                           ⍝ Odd ⎕DR: the default is numeric, so the value must be too
+                 ns.report,←⊂'Parameter value definition for line ',(⍕⊃i),' is invalid',('⍝'∊value)/' (comments are not allowed)'
+                 :Return
              :EndIf
          :EndIf
      :EndIf
