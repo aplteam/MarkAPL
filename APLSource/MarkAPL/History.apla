@@ -71,6 +71,8 @@
  '    * The link report showed a "%" in a link text as "&".'
  '    * Tables: a row of empty cells was taken as the footer separator (all rows after it ended up in the'
  '      footer) or as the header separator, or it disappeared. It is now an ordinary row.'
+ '    * Embedded function calls: a call on a line of its own was executed twice when it returned an empty'
+ '      result; several calls in one paragraph garbled the paragraph; an empty result scrambled the text.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

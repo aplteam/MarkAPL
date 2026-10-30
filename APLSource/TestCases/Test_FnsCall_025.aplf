@@ -1,0 +1,26 @@
+ R←Test_FnsCall_025(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ An embedded function must be executed exactly once, also when it returns an empty result
+⍝ (it used to be executed a second time when the call stood on a line of its own).
+⍝ An empty result inside a paragraph must leave the rest of the paragraph alone.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP.⎕FX'r←Empty ns' '#.TEMP.count+←1' 'r←'''''
+
+ #.TEMP.count←0
+ md←,⊂'⍎⍎#.TEMP.Empty⍎⍎'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=#.TEMP.count
+
+ #.TEMP.count←0
+ md←,⊂'Text ⍎⍎#.TEMP.Empty⍎⍎ more'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=#.TEMP.count
+ →T.PassesIf∨/'<p>Text  more</p>'⍷html
+
+ R←T._OK

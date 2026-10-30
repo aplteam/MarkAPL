@@ -1,0 +1,30 @@
+ R←Test_FnsCall_026(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Several embedded function calls in one paragraph, with results of different lengths (including an
+⍝ empty one) and with inline code before the calls: every call is executed once, in place.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP.⎕FX'r←Hello ns' '#.TEMP.count+←1' 'r←''Hello'''
+ #.TEMP.⎕FX'r←Long ns' '#.TEMP.count+←1' 'r←''A much longer result'''
+ #.TEMP.⎕FX'r←Empty ns' '#.TEMP.count+←1' 'r←'''''
+
+ #.TEMP.count←0
+ md←,⊂'A ⍎⍎#.TEMP.Long⍎⍎ B ⍎⍎#.TEMP.Hello⍎⍎ C ⍎⍎#.TEMP.Empty⍎⍎ D'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 3=#.TEMP.count
+ →T.PassesIf'<p>A A much longer result B Hello C  D</p>'≡html
+ →T.PassesIf 0=≢ns.report
+
+ #.TEMP.count←0
+ md←,⊂'Code `x←1` then ⍎⍎#.TEMP.Hello⍎⍎ and ⍎⍎#.TEMP.Long⍎⍎ end'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 2=#.TEMP.count
+ →T.PassesIf'<p>Code <code>x←1</code> then Hello and A much longer result end</p>'≡html
+
+ R←T._OK
