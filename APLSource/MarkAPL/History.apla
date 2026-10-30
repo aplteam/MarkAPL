@@ -77,6 +77,7 @@
  '      first. Now it is called once; a dfn that needs a left argument but gets none is reported.'
  '    * An embedded parameter with a non-numeric value for a numeric parameter (like a trailing comment'
  '      in "[parm]:toc=2 ⍝ …") crashed MarkAPL. It is now reported and the default value is kept.'
+ '    * "[parm]:" was case sensitive, contrary to the documentation: "[PARM]:" was silently ignored.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

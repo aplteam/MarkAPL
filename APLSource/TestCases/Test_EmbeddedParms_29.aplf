@@ -1,0 +1,15 @@
+ R←Test_EmbeddedParms_29(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ The `[parm]:` part of an embedded parameter is case insensitive.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'[PARM]:toc=2' '[Parm]:title=''My title''' '' '## Header' '' 'Text'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 2≡ns.parms.toc
+ →T.PassesIf'My title'≡ns.parms.title
+ →T.PassesIf 2=≢ns.embeddedParms
+ →T.PassesIf~∨/'[PARM]'⍷html                            ⍝ The definitions must not show up in the HTML
+
+ R←T._OK
