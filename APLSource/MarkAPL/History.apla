@@ -78,6 +78,8 @@
  '    * An embedded parameter with a non-numeric value for a numeric parameter (like a trailing comment'
  '      in "[parm]:toc=2 ⍝ …") crashed MarkAPL. It is now reported and the default value is kept.'
  '    * "[parm]:" was case sensitive, contrary to the documentation: "[PARM]:" was silently ignored.'
+ '    * `bookmarkMayStartWithDigit←0` did not remove leading digits from header IDs, and in a paragraph'
+ '      with several links it applied only to the first one, so such links pointed nowhere.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

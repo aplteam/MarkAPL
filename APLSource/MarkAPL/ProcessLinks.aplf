@@ -34,5 +34,5 @@
      tag,←((~poundFlag)∧0≠≢title)/' title="',title,'"'
      insert←tag Tag linkText
      txt←(-on)⌽insert,txt
-     ∇ txt
+     bookmarkMayStartWithDigit ∇ txt                         ⍝ Pass it on: the default would apply to all but the first link
  }

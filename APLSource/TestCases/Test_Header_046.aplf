@@ -1,0 +1,27 @@
+ R←Test_Header_046(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ With `bookmarkMayStartWithDigit←0` leading digits are removed from header IDs as they are from links,
+⍝ for ATX as well as SeText headers.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.bookmarkMayStartWithDigit←0
+ md←'## 1abc' '' '2def' '---' '' '[x](#1abc) [y](#2def)'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'id="abc"'⍷html
+ →T.PassesIf∨/'id="def"'⍷html
+ →T.PassesIf∨/'href="#abc"'⍷html
+ →T.PassesIf∨/'href="#def"'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ parms.bookmarkMayStartWithDigit←1                      ⍝ The default keeps the digits
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'id="1abc"'⍷html
+ →T.PassesIf∨/'href="#1abc"'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK
