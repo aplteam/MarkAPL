@@ -5,6 +5,7 @@
      ⍺←'en'                             ⍝ Default language is English.
      lang←⍺
      html←⍵
+     (2>≡html)∧~'"'∊html:html           ⍝ Without any double quote there is nothing to do (and that's the common case)
      bbt←'`[^`].*?`'                    ⍝ Between back-ticks (= code)
      cdq←'"".+?""'                      ⍝ Catch what is enclosed between two pairs (that is four of them!) of double quotes
      cim←'!\[[^\)].*?\){.*?}'           ⍝ Catch image with special attributes

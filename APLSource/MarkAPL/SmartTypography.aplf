@@ -6,13 +6,14 @@
  lt←'\]\([^)]*\)'                                                                    ⍝ Link targets: URLs must not be touched
  tags←'<[a-zA-Z][^>]*>'                                                              ⍝ Tags, including the href of automatic links
  ignore←'<!--[^-]+-->'cb bbt lt tags
- html_←(ignore,⊂'---')⎕R(,¨((≢ignore)⍴⊂'\0'),'—')⍠('Mode' 'D')('DotAll' 1)⊣html     ⍝ em dash
- html_←(ignore,⊂'--')⎕R(,¨((≢ignore)⍴⊂'\0'),'–')⍠('Mode' 'D')('DotAll' 1)⊣html_     ⍝ en dash
- html_←(ignore,⊂'\.\.\.')⎕R(,¨((≢ignore)⍴'&'),'…')⍠('Mode' 'D')('DotAll' 1)⊣html_   ⍝ Ellipses
- html_←(ignore,⊂'<<')⎕R(,¨((≢ignore)⍴'&'),'«')⍠('Mode' 'D')('DotAll' 1)⊣html_       ⍝ Chevron
- html_←(ignore,⊂'>>')⎕R(,¨((≢ignore)⍴'&'),'»')⍠('Mode' 'D')('DotAll' 1)⊣html_       ⍝ Chevron
- html_←(ignore,'\B\(c\)\B' '\B\(tm\)\B' '\B\(C\)\B' '\B\(TM\)\B')⎕R(,¨((≢ignore)⍴'&'),'©' '™' '©' '™')⊣html_ ⍝ Copyright and Trademark
- html_←(ignore,⊂'\B\&lt;==&gt;\B')⎕R(,¨((≢ignore)⍴'&'),'↔')⊣html_                   ⍝ Left-and-right arrow
- html_←(ignore,⊂'\B\&lt;==\B')⎕R(,¨((≢ignore)⍴'&'),'←')⊣html_                       ⍝ Left arrow
- html_←(ignore,⊂'\B\==&gt;\B')⎕R(,¨((≢ignore)⍴'&'),'→')⊣html_                       ⍝ Right arrow
+⍝ One ⎕R per group of patterns sharing the same options. The order of the patterns matters: "---" must
+⍝ come before "--", and "&lt;==&gt;" before "&lt;==".
+⍝ Each ⎕R is skipped when the text holds nothing it could replace, which is the common case.
+ html_←html
+ :If (1<≡html)∨∨/∨/¨'--' '...' '<<' '>>'⍷¨⊂html
+     html_←(ignore,'---' '--' '\.\.\.' '<<' '>>')⎕R(,¨((≢ignore)⍴'&'),'—–…«»')⍠('Mode' 'D')('DotAll' 1)⊣html_   ⍝ em dash, en dash, ellipses, chevrons
+ :EndIf
+ :If (1<≡html_)∨('('∊html_)∨∨/'=='⍷html_
+     html_←(ignore,'\B\(c\)\B' '\B\(tm\)\B' '\B\(C\)\B' '\B\(TM\)\B' '\B\&lt;==&gt;\B' '\B\&lt;==\B' '\B\==&gt;\B')⎕R(,¨((≢ignore)⍴'&'),'©™©™↔←→')⊣html_   ⍝ Copyright, trademark, arrows
+ :EndIf
 ⍝Done
