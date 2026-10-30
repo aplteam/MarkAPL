@@ -267,6 +267,11 @@ This: ⍎⍎#.foo 1 2 'hello'⍎⍎ is the result.
 
 The array `1 2 'hello'` is however passed as **left** argument since `ns` is always passed as the right argument.
 
+Notes:
+
+* Each embedded function is executed exactly once, also when it returns an empty result, and a paragraph may contain any number of calls.
+* Without anything to the right of the name a function is called monadically --- except a dyadic tradfn, which gets `⍬` as left argument. A dfn that refers to `⍺` but gets no argument (and defines no default for it) is reported as "requires a left argument" rather than being called again.
+
 The result of such an embedded function must be one of:
 
 * An empty vector.

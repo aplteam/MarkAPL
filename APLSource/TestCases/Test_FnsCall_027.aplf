@@ -1,0 +1,42 @@
+ R←Test_FnsCall_027(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ An embedded function with an argument is called exactly once (it used to be tried monadically first).
+⍝ A dyadic tradfn without an argument gets ⍬ as left argument; a dfn that needs ⍺ but gets no argument
+⍝ is reported rather than called a second time.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP.Dfn←{#.TEMP.count+←1 ⋄ 'Got ',⍺}
+ #.TEMP.⎕FX'r←arg Tfn ns' '#.TEMP.count+←1' 'r←''Got '',⍕≢arg'
+ #.TEMP.Amb←{⍺←'default' ⋄ #.TEMP.count+←1 ⋄ 'Got ',⍺}
+
+ #.TEMP.count←0
+ md←,⊂'Call ⍎⍎#.TEMP.Dfn foo⍎⍎ here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=#.TEMP.count
+ →T.PassesIf∨/'Call Got foo here'⍷⊃,/ns.html
+
+ #.TEMP.count←0
+ md←,⊂'Call ⍎⍎#.TEMP.Tfn⍎⍎ here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=#.TEMP.count
+ →T.PassesIf∨/'Call Got 0 here'⍷⊃,/ns.html
+
+ #.TEMP.count←0
+ md←,⊂'Call ⍎⍎#.TEMP.Dfn⍎⍎ here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=#.TEMP.count
+ →T.PassesIf∨/'requires a left argument'⍷⊃,/ns.report
+
+ #.TEMP.count←0                                        ⍝ An ambivalent dfn without an argument uses its default
+ md←,⊂'Call ⍎⍎#.TEMP.Amb⍎⍎ here'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=#.TEMP.count
+ →T.PassesIf∨/'Call Got default here'⍷⊃,/ns.html
+
+ R←T._OK

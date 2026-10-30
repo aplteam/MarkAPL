@@ -73,6 +73,8 @@
  '      footer) or as the header separator, or it disappeared. It is now an ordinary row.'
  '    * Embedded function calls: a call on a line of its own was executed twice when it returned an empty'
  '      result; several calls in one paragraph garbled the paragraph; an empty result scrambled the text.'
+ '    * Embedded function calls with an argument executed a dfn twice: it was tried without the argument'
+ '      first. Now it is called once; a dfn that needs a left argument but gets none is reported.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
