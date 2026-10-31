@@ -1,0 +1,18 @@
+ R←Test_SubToc_014(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ A SubTOC with a user-defined class must carry a single "class" attribute that holds both class names.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.subTocs←1
+ parms.toc←1
+ parms.verbose←0
+ md←'# One' '' '<<SubTOC {.centering .wide #myid style="color:red;"}>>' '' '## Sub 1' '' '## Sub 2'
+ md,←'' '# Two' '' '<<SubTOC>>' '' '## Sub 3' '' '## Sub 4'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<nav class="sub-toc centering wide" id="myid" style="color:red;">')∊ns.html
+ →T.PassesIf(⊂'<nav class="sub-toc">')∊ns.html
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK

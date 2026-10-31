@@ -30,7 +30,7 @@
      linkText{0=≢⍺~' ':⍵ ⋄ ⍺}←poundFlag↓url
      tag←'a href="',({'#'=1⍴⍵:LowercaseID ⍵ ⋄ ⍵}url),'"'  ⍝ Make internal (bookmark) links lowercase unless supressed
      tag,←(~poundFlag)/' class="',((1+'mailto'{⍺≡(≢⍺)↑⍵}url)⊃'external_link' 'mailto_link'),'"'
-     tag,←AddBookmarkClassName⍣poundFlag⊣sa
+     tag,←'bookmark_link'∘AddClassName⍣poundFlag⊣sa
      tag,←((~poundFlag)∧0≠≢title)/' title="',title,'"'
      insert←tag Tag linkText
      txt←(-on)⌽insert,txt

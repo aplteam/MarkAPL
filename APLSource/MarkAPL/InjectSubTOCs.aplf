@@ -30,7 +30,7 @@
              :If (,0)≢,ns.parms.numberHeaders
                  ns2.html←'href="#\d{0,}-'⎕R'href="#'⍠('Greedy' 0)⊣ns2.html
              :EndIf
-             subToc←('<nav',specialAttrs,' class="sub-toc">')('<p>Topics:</p>'),ns2.html,⊂'</nav>'
+             subToc←('<nav',('sub-toc'AddClassName specialAttrs),'>')('<p>Topics:</p>'),ns2.html,⊂'</nav>'
              ns.html[i⊃where]←⊂subToc
          :EndIf
      :EndFor

@@ -32,7 +32,7 @@
  →T.PassesIf 7=+/'<p>'⍷∊ns.html                       ⍝ Caption of sub-toc is a para as well!
  →T.PassesIf 0=+/'<<SubTOC'⍷∊ns.html
  →T.PassesIf 2=⍴'<nav.*>'⎕S 0⍠('Greedy' 0)⊣ns.html
- →T.PassesIf 2=+/'bookmark_link'⍷⊃'<nav class="red" class="sub-toc">.*</nav>'⎕S{⍵.Match}⊣⊃,/ns.html
+ →T.PassesIf 2=+/'bookmark_link'⍷⊃'<nav class="sub-toc red">.*</nav>'⎕S{⍵.Match}⊣⊃,/ns.html
 
  R←T._OK
 ⍝Done
