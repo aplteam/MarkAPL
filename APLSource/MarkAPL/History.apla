@@ -84,6 +84,8 @@
  '    * "[parm]:" was case sensitive, contrary to the documentation: "[PARM]:" was silently ignored.'
  '    * `bookmarkMayStartWithDigit←0` did not remove leading digits from header IDs, and in a paragraph'
  '      with several links it applied only to the first one, so such links pointed nowhere.'
+ '    * Text after a SubTOC directive (like "<<SubTOC>> Some text") vanished without a word. It is now'
+ '      reported, and the line is treated as a paragraph.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '

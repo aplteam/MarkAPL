@@ -1,6 +1,10 @@
  r←ProcessSubTOC ns;row;level;specialAttrs;subToc;depth
  r←0
  :If 0<≢subToc←GetRegExPatternForSubToc ⎕S{⍵.Match}⍠('Greedy' 0)('IC' 1)⊣⊃ns.markdown
+     :If 0<≢((≢⊃subToc)↓⊃ns.markdown)~' '      ⍝ Anything but blanks after the directive?
+         ns.report,←⊂'Line ',(⍕ns.parms.lineNumberOffset+⊃ns.lineNumbers),': text after a SubTOC directive is invalid; the line is treated as a paragraph'
+         :Return                                   ⍝ r is 0: the line falls through to the paragraph
+     :EndIf
      :If (,0)≢,ns.parms.toc
      :AndIf ns.parms.subTocs
          subToc←⊃subToc
