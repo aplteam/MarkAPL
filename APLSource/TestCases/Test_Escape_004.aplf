@@ -1,0 +1,50 @@
+ R←Test_Escape_004(stopFlag batchFlag);⎕TRAP;ns;md;parms;sugar;expected
+⍝ An escaped double quote is shown without its "\" and without a warning, with and without syntax sugar.
+⍝ Without syntax sugar MarkAPL must not show a "\" the author has never typed.
+⍝ A "\"" with a preceding (opening) double quote is not an escape character.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+
+ :For sugar :In 0 1
+     parms.syntaxSugar←sugar
+
+     md←,⊂'a \"b'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf ns.html≡,⊂'<p>a "b</p>'
+     →T.PassesIf 0=≢ns.report
+
+     md←,⊂'a \"b\" c'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf ns.html≡,⊂'<p>a "b" c</p>'
+     →T.PassesIf 0=≢ns.report
+
+     md←,⊂'`"` \"b'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf ns.html≡,⊂'<p><code>"</code> "b</p>'
+     →T.PassesIf 0=≢ns.report
+
+     md←,⊂'`a \"b` c'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf ns.html≡,⊂'<p><code>a \"b</code> c</p>'
+     →T.PassesIf 0=≢ns.report
+
+     md←,⊂'[a \"b](https://foo.com)'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf∨/'>a "b</a>'⍷∊ns.html
+
+     md←,⊂'a "b c'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     →T.PassesIf ns.html≡,⊂'<p>a "b c</p>'
+     →T.PassesIf 1=≢ns.report
+
+     md←,⊂'"C:\Temp\"'
+     ns←MarkAPL.Process MarkAPL.Init parms md
+     expected←(1+sugar)⊃'"C:\Temp\"' '“C:\Temp\”'
+     →T.PassesIf ns.html≡,⊂'<p>',expected,'</p>'
+     →T.PassesIf 0=≢ns.report
+ :EndFor
+
+ R←T._OK
