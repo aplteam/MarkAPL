@@ -329,6 +329,10 @@ The namespace contains the following variables:
 
 A (possibly empty) vector of two-item-vectors. The first item holds the abbreviation, the second item the explanation or comment. 
        
+#### `data`
+
+A (possibly empty) vector of two-item vectors, one for each name defined with `[data]:`. The first item holds the name, the second item the value.
+
 #### `embeddedParms`
 
 A matrix with two columns and as many rows as there are embedded parameters.
@@ -597,15 +601,8 @@ This document refers to version 15.0 of `MarkAPL`.
 Kai Jaeger ⋄ Last update 2026-07-18
 
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>
-[^abandon]: Wikipedia definition of abandonware:<br><https://www.wikiwand.com/en/Abandonware>
-[^commonmark]: The CommonMark specification:<br><http://spec.commonmark.org/> 
 
 *[Abbreviations]: Text is marked up with the `<abbr>` tag
 
-[cheatsheet]: http://download.aplteam.com/MarkAPL_CheatSheet.htm "The MarkAPL cheatsheet"{target="_blank"}
-[commonmark_on_html_blocks]: http://spec.commonmark.org/0.24/#html-blocks "Common mark on HTML blocks"{target="_blank"}
-[git]: https://help.github.com/articles/working-with-advanced-formatting/ "GIT's formatting rules"{target="_blank"}
-[markdown_extra]: https://www.wikiwand.com/en/Markdown_Extra{target="_blank"}
-[pandoc]: http://pandoc.org/README.html{target="_blank"}
 
 

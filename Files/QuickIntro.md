@@ -16,7 +16,7 @@ By now you are likely aware that `MarkAPL` converts Markdown to HTML5.
 
 All you need is the [Tatin package](https://tatin.dev "Link to the principal Tatin registry") `MarkAPL`.
 
-I> Tatin comes with Dyalog 19.0 but needs to be activated with the `]activate` user command. In 18.2 it must be installed.
+I> Tatin comes with Dyalog 19.0, 20.0 and 21.0 but needs to be activated with the `]activate` user command. In 18.2 it must be installed.
 
 
 Quick start

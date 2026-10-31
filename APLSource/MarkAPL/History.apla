@@ -106,6 +106,7 @@
  '    * With `checkFootnotes` being 1 a footnote reference without an ID ("[^]") caused a warning with nothing'
  '      after the colon; it now says what is wrong. A "[^" without a closing "]" is no longer reported as a footnote:'
  '      the warning showed the HTML that followed it, like "</p>".'
+ '    * The documentation claimed that a header cannot contain an image, but it can.'
  '    * The "Dark" theme did not hide `.hide` when printing, unlike "Classic" and "Modern". The documentation'
  '      now says that `.hide` works on screen and in print; for "show in print only" use `.print_only`.'
  '    * An escaped double quote (`\"`) kept its `\` when it was the only double quote (plus a pointless warning),'

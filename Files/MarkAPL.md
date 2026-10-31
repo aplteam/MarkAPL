@@ -861,11 +861,13 @@ Note that assigning [Special attributes](#) has special rules:
 
 ##### Headers and links/images
 
-A Markdown header can only be simple text and/or code. In particular you cannot make an image or a link part of a header. A link in a header is reported on `ns.report` and shown as text.
+A Markdown header can contain text, code and images, but not a link. A link in a header is reported on `ns.report` and shown as text.
 
-Although it would be possible to implement this it would defeat the purpose of Markdown (keep the syntax simple, much simpler than HTML) because nesting those elements in Markdown would result in a different but still complex syntax.
+Although it would be possible to implement links in headers it would defeat the purpose of Markdown (keep the syntax simple, much simpler than HTML) because nesting a link in a header in Markdown would result in a different but still complex syntax.
 
-If you need a link or an image in a header specify an HTML block for it - see [HTML blocks](#).
+An image in a header also shows up in the header's entry in the table of contents, but it does not contribute to the bookmark name.
+
+If you need a link in a header specify an HTML block for it - see [HTML blocks](#).
 
 Note that `MarkAPL`'s ability to inject a table-of-contents is not harmed by an HTML block injecting a header. However, its ability to number headers **is** harmed.
 
@@ -1046,13 +1048,13 @@ Example:
 Note that you can use `<br>` between an image and some text and assign [Special attributes](#) to both, the image and the text. For example, this:
 
 ~~~
-![](MyPic.png){.Picture15em} <br> Figure 3. Random {.caption .right}
+![](MyPic.png {.Picture15em}) <br> Figure 3. Random {.caption .right}
 ~~~
 
 results in this HTML:
 
 ~~~
-<p class="caption right"><img src="MyPic.png" class="Picture15em"/><br> Figure 3. Random</p>
+<p class="caption right"><img src="MyPic.png" class="Picture15em" alt=""> <br> Figure 3. Random</p>
 ~~~
 
 
@@ -2135,13 +2137,13 @@ Example:
 [data]:company=Dyalog Ltd
 ~~~
 
-This establishes the key-value pairs as ordinary variables in the namespace
+This establishes the key-value pairs as a vector of two-item vectors in
 `ns.data` (APL Programmers only).
 
 The statements shown will create this:
 
 ~~~
-      Display ⊃ns.data
+      Display ↑ns.data
 ┌→────────────────────────┐
 ↓ ┌→─────┐   ┌→─────────┐ │
 │ │author│   │Kai Jaeger│ │
@@ -2304,12 +2306,6 @@ Text vector that defaults to the check mark ✓ (`⎕UCS 10003`). Shown briefly 
 #### `copy2ClipboardBtn`
 
 Boolean that defaults to 1. Set this to 0 if you don't want to have "Copy" buttons in every code block.
-
-
-#### `data`{#parameter_data}
-
-Contains all embedded data as a matrix with two columns: "name" and "value".
-
 
 
 #### createFullHtmlPage
