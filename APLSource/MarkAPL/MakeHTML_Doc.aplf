@@ -22,7 +22,6 @@
      :EndIf
  :EndIf
  r,←⊂'<title>',parms.title,'</title>'
- parms←EstablishDefaultHomeFolder parms
  :If 0=parms.noCSS
      :If ⎕NULL≡parms.cssURL
          parms.cssURL←({0=≢⍵:'.',⍵ ⋄ ⍵}parms.homeFolder),'/Files/'
