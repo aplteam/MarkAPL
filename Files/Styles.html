@@ -32,28 +32,27 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li class="toc-entry toc-h3"><a href="#general-suggestions">1.3.1. General suggestions</a></li>
 <li class="toc-entry toc-h3"><a href="#print-style-sheets">1.3.2. “Print” style sheets</a></li>
 </ul></li>
-<li class="toc-entry toc-h2"><a href="#helpers">1.4. Helpers</a></li>
-<li class="toc-entry toc-h2"><a href="#styling">1.5. Styling</a>
+<li class="toc-entry toc-h2"><a href="#styling">1.4. Styling</a>
 <ul>
-<li class="toc-entry toc-h3"><a href="#s-injected-into-the-html-by-markapl">1.5.1. <code>&lt;div&gt;</code>s injected into the HTML by MarkAPL</a>
+<li class="toc-entry toc-h3"><a href="#s-injected-into-the-html-by-markapl">1.4.1. <code>&lt;div&gt;</code>s injected into the HTML by MarkAPL</a>
 <ul>
-<li class="toc-entry toc-h4"><a href="#footnotes">1.5.1.1. Footnotes</a></li>
-<li class="toc-entry toc-h4"><a href="#link-report">1.5.1.2. Link report</a></li>
+<li class="toc-entry toc-h4"><a href="#footnotes">1.4.1.1. Footnotes</a></li>
+<li class="toc-entry toc-h4"><a href="#link-report">1.4.1.2. Link report</a></li>
 </ul></li>
-<li class="toc-entry toc-h3"><a href="#class-names-and-ids-assigned-by-markapl">1.5.2. Class names and IDs assigned by <code>MarkAPL</code></a></li>
-<li class="toc-entry toc-h3"><a href="#collapsibles">1.5.3. Collapsibles</a></li>
-<li class="toc-entry toc-h3"><a href="#accordions">1.5.4. Accordions</a></li>
-<li class="toc-entry toc-h3"><a href="#css-styles-available-for-assigning-as-special-attributes">1.5.5. CSS styles available for assigning as special attributes</a></li>
-<li class="toc-entry toc-h3"><a href="#special-cases">1.5.6. Special cases</a>
+<li class="toc-entry toc-h3"><a href="#class-names-and-ids-assigned-by-markapl">1.4.2. Class names and IDs assigned by <code>MarkAPL</code></a></li>
+<li class="toc-entry toc-h3"><a href="#collapsibles">1.4.3. Collapsibles</a></li>
+<li class="toc-entry toc-h3"><a href="#accordions">1.4.4. Accordions</a></li>
+<li class="toc-entry toc-h3"><a href="#css-styles-available-for-assigning-as-special-attributes">1.4.5. CSS styles available for assigning as special attributes</a></li>
+<li class="toc-entry toc-h3"><a href="#special-cases">1.4.6. Special cases</a>
 <ul>
-<li class="toc-entry toc-h4"><a href="#collapsibles-1">1.5.6.1. Collapsibles</a></li>
-<li class="toc-entry toc-h4"><a href="#accordions-1">1.5.6.2. Accordions</a></li>
+<li class="toc-entry toc-h4"><a href="#structure-of-a-collapsible">1.4.6.1. Structure of a collapsible</a></li>
+<li class="toc-entry toc-h4"><a href="#structure-of-an-accordion">1.4.6.2. Structure of an accordion</a></li>
 </ul></li>
-<li class="toc-entry toc-h3"><a href="#examples">1.5.7. Examples</a></li>
+<li class="toc-entry toc-h3"><a href="#examples">1.4.7. Examples</a></li>
 </ul></li>
-<li class="toc-entry toc-h2"><a href="#assigned-classes">1.6. Assigned classes</a>
+<li class="toc-entry toc-h2"><a href="#assigned-classes">1.5. Assigned classes</a>
 <ul>
-<li class="toc-entry toc-h3"><a href="#in-the-first--of-a">1.6.1. <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code> of a <code>&lt;dll&gt;</code></a>
+<li class="toc-entry toc-h3"><a href="#in-the-first--of-a">1.5.1. <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code> of a <code>&lt;dl&gt;</code></a>
 </li></ul></li>
 </ul>
 </div>
@@ -65,13 +64,13 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </div>
 <p><code>MarkAPL</code> comes with several sets of style sheets:</p>
 <ul>
-<li>Dark_screen.css and Dark_print.css (default since 12.0)</li>
-<li>Classic_screen.css and Classic_print.css</li>
+<li>Classic_screen.css and Classic_print.css (default since 16.0)</li>
+<li>Dark_screen.css and Dark_print.css</li>
 <li>Modern_screen.css and Modern_print.css</li>
 </ul>
 <p>All sets include style definitions required by the LeanPub extensions.</p>
-<p>The screen style sheets have roughly 1000 lines, while the print style sheets contain have roughly 500 lines. The difference arises mainly from the inclusion of the “Normalize” project[<a href="#fnref1" class="footnote_link"><sup>1</sup></a>] in the screen definition, ensuring a consistent appearance across browsers.</p>
-<p>When embedding style definitions into the HTML, comments and white spaces are removed, resulting in two lines for each style sheet. Combined, both style definitions occupy less than 12KB.</p>
+<p>The screen style sheets have roughly 1000 lines, while the print style sheets contain roughly 500 lines. The difference arises mainly from the inclusion of the “Normalize” project[<a href="#fnref1" class="footnote_link"><sup>1</sup></a>] in the screen definition, ensuring a consistent appearance across browsers.</p>
+<p>When embedding style definitions into the HTML, comments and white spaces are removed, resulting in one line for each style sheet. Combined, both style definitions occupy roughly 16KB.</p>
 <div class="h_tag">
 <a href="#replace-the-markapl-style-sheets" id="replace-the-markapl-style-sheets" class="autoheader_anchor">
 <h2 data-id="Replace-the-MarkAPL-style-sheets">1.2. Replace the MarkAPL style sheets</h2>
@@ -80,7 +79,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <p>You have two options for using your own style sheets:</p>
 <ul>
 <li>Copy one of the provided style sheet sets and make necessary changes.</li>
-<li>Create a new style sheet, add your changes and additions, then add it to either <code>screenCSS</code> or <code>printCSS</code>: these parameters might point to a single file, but they can also  point to multiple, comma-separated files. Ensure your style sheet is the last one so that in wins in case of a conflict.</li>
+<li>Create a new style sheet, add your changes and additions, then add it to either <code>screenCSS</code> or <code>printCSS</code>: these parameters might point to a single file, but they can also  point to multiple, comma-separated files. Ensure your style sheet is the last one so that it wins in case of a conflict.</li>
 </ul>
 <p>For a completely different layout, choose the first option. For amendments or additions, use the second option.</p>
 <div class="h_tag">
@@ -106,14 +105,15 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 
 <p>Set the following parameters in the first lines of the HTML document you want to use for the development:</p>
 <pre tabindex="0"><code>[parm]:linkToCSS    = 1
-[parm]:screenCSS    = '/pathToMyStyleSheetFolder/MySyles_screen.css'
-[parm]:printCSS     = '/pathToMyStyleSheetFolder/MySyles_print.css'</code></pre>
-<p>Note that <code>cssURL</code> is not defined and therefor empty because a) that's the default and b) both <code>screenCSS</code> as well as <code>printCSS</code> carry a full path.</p>
+[parm]:cssURL       = ''
+[parm]:screenCSS    = '/pathToMyStyleSheetFolder/MyStyles_screen.css'
+[parm]:printCSS     = '/pathToMyStyleSheetFolder/MyStyles_print.css'</code></pre>
+<p>Note that <code>cssURL</code> is set to an empty vector because both <code>screenCSS</code> as well as <code>printCSS</code> carry a full path: by default <code>cssURL</code> points to the <code>Files/</code> folder in <code>homeFolder</code>.</p>
 <p>You can achieve the same <em>with</em> <code>cssURL</code>:</p>
 <pre tabindex="0"><code>[parm]:linkToCSS    = 1
 [parm]:cssURL       = 'file:///pathToMyStyleSheetFolder'
-[parm]:screenCSS    = 'MySyles_screen.css'
-[parm]:printCSS     = 'MySyles_print.css'</code></pre>
+[parm]:screenCSS    = 'MyStyles_screen.css'
+[parm]:printCSS     = 'MyStyles_print.css'</code></pre>
 <p>Don't forget that all <code>[parm]</code> lines must be defined at the top of the document in order to be recognized as a parameter definition. Lines starting with an APL lamp symbol (<code>⍝</code>) do not count.</p>
 <p>When you now make changes to the CSS file then — after pressing Ctrl+F5 — the changes are reflected in the “Preview” area of Meddy, Microsoft's WebBrowser control, which is used for the preview, but that comes with a number of limitations, most importantly it does not offer access to the developer tools all modern browsers are offering.</p>
 <ol start="1">
@@ -125,7 +125,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <div class="leanpub">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warning" width="20px" height="20px" viewBox="0 0 21 20" preserveAspectRatio="xMidYMid meet"><title>Warning</title><g transform="translate(0,20) scale(0.1,-0.1)" fill="#000000" stroke="none"><path d="M177 166 c-3 -8 -34 -18 -74 -25 -101 -17 -103 -19 -103 -52 0 -16 4 -29 9 -29 5 0 11 -10 13 -22 2 -19 10 -24 41 -26 28 -2 37 1 37 12 0 12 7 14 33 10 17 -4 37 -13 43 -20 21 -26 24 -15 24 76 0 82 -9 112 -23 76z m3 -80 l0 -44 -77 17 c-97 20 -104 40 -23 57 98 21 100 20 100 -30z m-105 -46 c3 -6 -3 -10 -14 -10 -12 0 -21 5 -21 10 0 6 6 10 14 10 8 0 18 -4 21 -10z"/></g></svg>
 <div>
-<p>Note that this will only work when the HTML is saved on disk with the Markdown</p>
+<p>Note that this will only work when the HTML is saved on disk.</p>
 </div>
 </div>
 
@@ -136,21 +136,14 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </div>
 <p>In case something is not going to your liking, the development tools all modern browsers come with are of great help, but when it comes to printing they are pretty useless: even Chrome, the only browser which offers a “Print Preview”, does not allow you to invoke them on the print preview, at least not in a useful way.</p>
 <p>Having two different files for the CSS allows you to use the print style sheet temporarily for display purposes (screen) as shown here:</p>
-<pre tabindex="0"><code>[parm]:linkToCSS
+<pre tabindex="0"><code>[parm]:linkToCSS=1
+[parm]:cssURL=''
 <span class="leanpub_code">[parm]:screenCSS='/pathToMyStyleSheetFolder/print.css'
 </span>[parm]:printCSS='/pathToMyStyleSheetFolder/print.css'</code></pre>
 <p>Now you can check the impact of your print style sheet, and you can also take advantage of the browser's development tools.</p>
 <div class="h_tag">
-<a href="#helpers" id="helpers" class="autoheader_anchor">
-<h2 data-id="Helpers">1.4. Helpers</h2>
-</a>
-</div>
-<p>There is a function <code>CreateDoc</code> available that is designed to help in the process of changing/debugging/creating a style sheet.</p>
-<p>It requires a right argument for quick access, but in case this is empty the user will be interrogated regarding which document to create and which style sheet set to use.</p>
-<p>It links the CSS style sheet to the HTML file, making debugging way easier.</p>
-<div class="h_tag">
 <a href="#styling" id="styling" class="autoheader_anchor">
-<h2 data-id="Styling">1.5. Styling</h2>
+<h2 data-id="Styling">1.4. Styling</h2>
 </a>
 </div>
 <p>There are a few <code>&lt;div&gt;</code>s injected into the HTML and CSS classes assigned to HTML tags which are not really necessary but make styling their contents much easier.</p>
@@ -158,13 +151,13 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <p>There are also some CSS classes available that can be used for common tasks by simply assigning them as special attributes in your Markdown.</p>
 <div class="h_tag">
 <a href="#s-injected-into-the-html-by-markapl" id="s-injected-into-the-html-by-markapl" class="autoheader_anchor">
-<h3 data-id="s-injected-into-the-HTML-by-MarkAPL">1.5.1. <code>&lt;div&gt;</code>s injected into the HTML by MarkAPL</h3>
+<h3 data-id="s-injected-into-the-HTML-by-MarkAPL">1.4.1. <code>&lt;div&gt;</code>s injected into the HTML by MarkAPL</h3>
 </a>
 </div>
 <p>Most <code>&lt;div&gt;</code>s that are injected into the HTML by <code>MarkAPL</code> get either a class name or an ID name assigned.</p>
 <div class="h_tag">
 <a href="#footnotes" id="footnotes" class="autoheader_anchor">
-<h4 data-id="Footnotes">1.5.1.1. Footnotes</h4>
+<h4 data-id="Footnotes">1.4.1.1. Footnotes</h4>
 </a>
 </div>
 <table>
@@ -183,19 +176,19 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </tbody>
 </table>
 <ul>
-<li>All external (=non-bookmark) links in a document are printed at the end of the document — but above any footnotes — as a list under the header “Link report”. They are embraced by a <code>&lt;div&gt;</code> with the class <code>external_link_report</code>.</li>
-<li>Footnotes go to the very end of a document. They are embraced by a <code>&lt;div&gt;</code> with the class <code>footnotes_div</code>.</li>
+<li>If <code>reportLinks</code> is 1, all external (=non-bookmark) links in a document are printed at the end of the document — but above any footnotes — as a list under the header “Link report”. They are embraced by a <code>&lt;div&gt;</code> with the ID <code>external_link_report</code>.</li>
+<li>Footnotes go to the very end of a document. They are embraced by a <code>&lt;div&gt;</code> with the ID <code>footnotes_div</code>.</li>
 </ul>
 <div class="h_tag">
 <a href="#link-report" id="link-report" class="autoheader_anchor">
-<h4 data-id="Link-report">1.5.1.2. Link report</h4>
+<h4 data-id="Link-report">1.4.1.2. Link report</h4>
 </a>
 </div>
-<p>If <code>reportLinks</code> is 1, all links are listed at the very end of the document (but before any footnotes) with their URLs and link text. These are embraced by a single <code>&lt;div&gt;</code> with the ID “external_link_collection”.</p>
-<p><code>MarkAPL</code>'s own style sheets define styles for the contents of those <code>&lt;div&gt;</code>s, but you might have different ideas.</p>
+<p>If <code>reportLinks</code> is 1, all external links are listed at the very end of the document (but before any footnotes) with their URLs and link text. These are embraced by a single <code>&lt;div&gt;</code> with the ID “external_link_report” and the class “print_only”, so the report shows only when the document is printed.</p>
+<p><code>MarkAPL</code>'s own style sheets define styles for the footnotes but not for the link report; you might have different ideas.</p>
 <div class="h_tag">
 <a href="#class-names-and-ids-assigned-by-markapl" id="class-names-and-ids-assigned-by-markapl" class="autoheader_anchor">
-<h3 data-id="Class-names-and-IDs-assigned-by-MarkAPL">1.5.2. Class names and IDs assigned by <code>MarkAPL</code></h3>
+<h3 data-id="Class-names-and-IDs-assigned-by-MarkAPL">1.4.2. Class names and IDs assigned by <code>MarkAPL</code></h3>
 </a>
 </div>
 <p>There are a few HTML elements that get a class name assigned by <code>MarkAPL</code> in order to make styling them easy:</p>
@@ -206,29 +199,29 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li>All bookmark links created by the user via the <code>[header](#)</code> syntax get a class name “bookmark_link” assigned.</li>
 <li>All external links get the class name “external_link” assigned.</li>
 <li>All “mailto” links get the class name “mailto_link” assigned.</li>
-<li>If <code>toc</code> is 1 then <code>MarkAPL</code> injects a table-of-contents into the HTML. The toc is embraced by a <code>&lt;nav&gt;</code> tag which, in order to make it styleable, and gets the id “main_nav” assigned.</li>
+<li>If <code>toc</code> is not 0 then <code>MarkAPL</code> injects a table-of-contents into the HTML. The toc is embraced by a <code>&lt;nav&gt;</code> tag with the ID “main_nav” and the class “toc” in order to make it styleable.</li>
 </ul>
 <p>Naturally you must not use these class names for different purposes when defining your own CSS.</p>
 <div class="h_tag">
 <a href="#collapsibles" id="collapsibles" class="autoheader_anchor">
-<h3 data-id="Collapsibles">1.5.3. Collapsibles</h3>
+<h3 data-id="Collapsibles">1.4.3. Collapsibles</h3>
 </a>
 </div>
-<p>Collapsibles have a <code>&lt;summary&gt;</code> and a <code>&lt;details&gt;</code> tags.</p>
-<p>Both are embraced by a <code>&lt;div class="collapsible"&gt;</code> tag.</p>
-<p>The <code>&lt;details&gt;</code> tag starts with an <code>&lt;hr&gt;</code> (inserted by <code>MarkAPL</code>) followed by whatever the user specified as details. All this (including the <code>&lt;hr&gt;</code>) is embraced by a <code>&lt;div class="collapsible-content"&gt;</code>.</p>
+<p>A collapsible is a <code>&lt;details&gt;</code> tag that starts with a <code>&lt;summary&gt;</code> tag.</p>
+<p>It is embraced by a <code>&lt;div class="collapsible"&gt;</code> tag.</p>
+<p>The <code>&lt;summary&gt;</code> tag is followed by a <code>&lt;div class="collapsible-content"&gt;</code>. That starts with an <code>&lt;hr&gt;</code> (inserted by <code>MarkAPL</code>) followed by whatever the user specified as details.</p>
 <div class="h_tag">
 <a href="#accordions" id="accordions" class="autoheader_anchor">
-<h3 data-id="Accordions">1.5.4. Accordions</h3>
+<h3 data-id="Accordions">1.4.4. Accordions</h3>
 </a>
 </div>
 <p>Accordions are a collection of at least two Collapsibles.</p>
 <p>The Collapsibles are embraced by a <code> &lt;div class="accordion"&gt;</code> tag.</p>
 <p>Every collapsible inside the accordion is embraced by a <code>&lt;div&gt;</code> without an assigned class.</p>
-<p>The <code>&lt;details&gt;</code> tags start with an <code>&lt;hr&gt;</code> (inserted by <code>MarkAPL</code>) followed by whatever the user specified as details. All this (including the <code>&lt;hr&gt;</code>) is embraced by a <code>&lt;div class="accordion-content"&gt;</code>.</p>
+<p>In every <code>&lt;details&gt;</code> tag the <code>&lt;summary&gt;</code> tag is followed by a <code>&lt;div class="accordion-content"&gt;</code>. That starts with an <code>&lt;hr&gt;</code> (inserted by <code>MarkAPL</code>) followed by whatever the user specified as details.</p>
 <div class="h_tag">
 <a href="#css-styles-available-for-assigning-as-special-attributes" id="css-styles-available-for-assigning-as-special-attributes" class="autoheader_anchor">
-<h3 data-id="CSS-styles-available-for-assigning-as-special-attributes">1.5.5. CSS styles available for assigning as special attributes</h3>
+<h3 data-id="CSS-styles-available-for-assigning-as-special-attributes">1.4.5. CSS styles available for assigning as special attributes</h3>
 </a>
 </div>
 <table>
@@ -257,8 +250,13 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </tr>
 <tr>
 <td><code>.hide</code></td>
-<td>screen</td>
+<td>both</td>
 <td>Prevent the element from showing.</td>
+</tr>
+<tr>
+<td><code>.print_only</code></td>
+<td>screen</td>
+<td>Show the element only when printing.</td>
 </tr>
 <tr>
 <td><code>.no_print</code></td>
@@ -293,13 +291,13 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 
 <div class="h_tag">
 <a href="#special-cases" id="special-cases" class="autoheader_anchor">
-<h3 data-id="Special-cases">1.5.6. Special cases</h3>
+<h3 data-id="Special-cases">1.4.6. Special cases</h3>
 </a>
 </div>
 <p>There are a number of special cases which usually means that <code>&lt;div&gt;</code>s are added for easier styling.</p>
 <div class="h_tag">
-<a href="#collapsibles-1" id="collapsibles-1" class="autoheader_anchor">
-<h4 data-id="collapsibles-1">1.5.6.1. Collapsibles</h4>
+<a href="#structure-of-a-collapsible" id="structure-of-a-collapsible" class="autoheader_anchor">
+<h4 data-id="Structure-of-a-collapsible">1.4.6.1. Structure of a collapsible</h4>
 </a>
 </div>
 <ul>
@@ -310,7 +308,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <pre tabindex="0"><code>&lt;div class="collapsible"&gt;
     &lt;details&gt;
         &lt;summary&gt;
-            &lt;p&gt;...&lt;/p&gt;
+            ...
         &lt;/summary&gt;
         &lt;div class="collapsible-content"&gt;
             &lt;hr&gt;
@@ -319,19 +317,20 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
     &lt;/details&gt;
 &lt;/div&gt;</code></pre>
 <div class="h_tag">
-<a href="#accordions-1" id="accordions-1" class="autoheader_anchor">
-<h4 data-id="accordions-1">1.5.6.2. Accordions</h4>
+<a href="#structure-of-an-accordion" id="structure-of-an-accordion" class="autoheader_anchor">
+<h4 data-id="Structure-of-an-accordion">1.4.6.2. Structure of an accordion</h4>
 </a>
 </div>
 <p>Accordions are collapsibles defined in succession.</p>
-<p>Examples:</p>
+<p>Example:</p>
 <pre tabindex="0"><code>&lt;div class="accordion"&gt;
     &lt;div&gt;
         &lt;details&gt;
             &lt;summary&gt;
-                &lt;p&gt;...&lt;/p&gt;
+                ...
             &lt;/summary&gt;
             &lt;div class="accordion-content"&gt;
+                &lt;hr&gt;
                 &lt;p&gt;...&lt;/p&gt;
             &lt;/div&gt;
         &lt;/details&gt;
@@ -339,9 +338,10 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
     &lt;div&gt;
         &lt;details&gt;
             &lt;summary&gt;
-                &lt;p&gt;...&lt;/p&gt;
+                ...
             &lt;/summary&gt;
             &lt;div class="accordion-content"&gt;
+                &lt;hr&gt;
                 &lt;p&gt;...&lt;/p&gt;
             &lt;/div&gt;
         &lt;/details&gt;
@@ -349,16 +349,16 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 &lt;/div&gt;</code></pre>
 <div class="h_tag">
 <a href="#examples" id="examples" class="autoheader_anchor">
-<h3 data-id="Examples">1.5.7. Examples</h3>
+<h3 data-id="Examples">1.4.7. Examples</h3>
 </a>
 </div>
 <p>Let's assume that there is a table in your Markdown that should not show on screen but rather be printed without a page break, and the table should be centered; this can be easily achieved:</p>
-<pre tabindex="0"><code>| Language | Comment |{.hide .avoid_page_break .center}
+<pre tabindex="0"><code>| Language | Comment |{.print_only .avoid_page_break .center}
 |----------|------------------|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |</code></pre>
 <p>This would do the trick.</p>
-<table class="avoid_page_break center">
+<table class="print_only avoid_page_break center">
 <thead>
 <tr>
 <th style="text-align: left;"> Language </th>
@@ -376,7 +376,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </tr>
 </tbody>
 </table>
-<table class="avoid_page_break center">
+<table class="print_only avoid_page_break center">
 <thead>
 <tr>
 <th style="text-align: left;"> Language </th>
@@ -395,28 +395,28 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </tbody>
 </table>
 <p>You cannot see the table on screen but when you select “View HTML in default browser” from Meddy's “Edit” menu (or just press F10) in order to view this page and then do a print preview (at the time of writing this is a Chrome-only feature) you will actually see this table making an appearance.</p>
-<p>Note that assigning <code>.center</code> to the table is inherited by the table cells, there cell content is centered as well. If you do not want this you need to specify it per column. Watch out for the <code>:</code> in the row after the column headers:</p>
-<pre tabindex="0"><code>| Language | Comment |{.no_display .avoid_page_break .center}
+<p>Note that assigning <code>.center</code> to the table is inherited by the table cells, so cell content is centered as well. If you do not want this you need to specify it per column. Watch out for the <code>:</code> in the row after the column headers:</p>
+<pre tabindex="0"><code>| Language | Comment |{.print_only .avoid_page_break .center}
 |:----------|:------------------|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |</code></pre>
 <div class="h_tag">
 <a href="#assigned-classes" id="assigned-classes" class="autoheader_anchor">
-<h2 data-id="Assigned-classes">1.6. Assigned classes</h2>
+<h2 data-id="Assigned-classes">1.5. Assigned classes</h2>
 </a>
 </div>
 <p>There are classes assigned automatically to some tags. This is caused by the fact that there is no selector available to catch them.</p>
 <div class="h_tag">
 <a href="#in-the-first--of-a" id="in-the-first--of-a" class="autoheader_anchor">
-<h3 data-id="in-the-first--of-a">1.6.1. <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code> of a <code>&lt;dll&gt;</code></h3>
+<h3 data-id="in-the-first--of-a">1.5.1. <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code> of a <code>&lt;dl&gt;</code></h3>
 </a>
 </div>
 <p>There is no selector available at the time of writing (2018-02) that allows one to style the <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code> child of a <code>&lt;dl&gt;</code> (definition list).</p>
 <p>For that reason the class “first_dd” is assigned.</p>
 <p>Example:</p>
 <pre tabindex="0"><code>&lt;dl&gt;
-    &lt;td&gt;Foo&lt;/dt&gt;
-    &lt;dd class="first_dd"&gt;&lt;p&gt;This&lt;/p&gt;&lt;/dd&gt;
+    &lt;dt&gt;Foo&lt;/dt&gt;
+    &lt;dd&gt;&lt;p class="first_dd"&gt;This&lt;/p&gt;&lt;/dd&gt;
     &lt;dd&gt;&lt;p&gt;This&lt;/p&gt;&lt;/dd&gt;
 &lt;/dl&gt;</code></pre>
 <div id="footnotes_div">

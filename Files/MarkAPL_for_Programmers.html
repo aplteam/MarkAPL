@@ -29,21 +29,23 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li class="toc-entry toc-h2"><a href="#how-to">2. How to</a></li>
 <li class="toc-entry toc-h2"><a href="#methods">3. Methods</a>
 <ul>
-<li class="toc-entry toc-h3"><a href="#convertmarkdownfile">3.1. <code>ConvertMarkdownFile</code></a></li>
-<li class="toc-entry toc-h3"><a href="#createparms">3.2. <code>CreateParms</code></a></li>
-<li class="toc-entry toc-h3"><a href="#createhelpparms">3.3. <code>CreateHelpParms</code></a></li>
-<li class="toc-entry toc-h3"><a href="#execute">3.4. <code>Execute</code></a></li>
-<li class="toc-entry toc-h3"><a href="#help">3.5. <code>Help</code></a></li>
-<li class="toc-entry toc-h3"><a href="#init">3.6. <code>Init</code></a></li>
-<li class="toc-entry toc-h3"><a href="#makehtml_doc">3.7. <code>MakeHTML_Doc</code></a></li>
-<li class="toc-entry toc-h3"><a href="#markdown2html">3.8. <code>MarkDown2HTML</code></a></li>
-<li class="toc-entry toc-h3"><a href="#process">3.9. <code>Process</code></a></li>
-<li class="toc-entry toc-h3"><a href="#ref_method">3.10. <code>Reference</code></a></li>
-<li class="toc-entry toc-h3"><a href="#version">3.11. <code>Version</code></a></li>
+<li class="toc-entry toc-h3"><a href="#compresscss">3.1. <code>CompressCSS</code></a></li>
+<li class="toc-entry toc-h3"><a href="#convertmarkdownfile">3.2. <code>ConvertMarkdownFile</code></a></li>
+<li class="toc-entry toc-h3"><a href="#createparms">3.3. <code>CreateParms</code></a></li>
+<li class="toc-entry toc-h3"><a href="#createhelpparms">3.4. <code>CreateHelpParms</code></a></li>
+<li class="toc-entry toc-h3"><a href="#execute">3.5. <code>Execute</code></a></li>
+<li class="toc-entry toc-h3"><a href="#help">3.6. <code>Help</code></a></li>
+<li class="toc-entry toc-h3"><a href="#history">3.7. <code>History</code></a></li>
+<li class="toc-entry toc-h3"><a href="#init">3.8. <code>Init</code></a></li>
+<li class="toc-entry toc-h3"><a href="#makehtml_doc">3.9. <code>MakeHTML_Doc</code></a></li>
+<li class="toc-entry toc-h3"><a href="#markdown2html">3.10. <code>Markdown2HTML</code></a></li>
+<li class="toc-entry toc-h3"><a href="#process">3.11. <code>Process</code></a></li>
+<li class="toc-entry toc-h3"><a href="#ref_method">3.12. <code>Reference</code></a></li>
+<li class="toc-entry toc-h3"><a href="#version">3.13. <code>Version</code></a></li>
 </ul></li>
 <li class="toc-entry toc-h2"><a href="#parameters">4. Parameters</a></li>
 <li class="toc-entry toc-h2"><a href="#function-calls">5. Function calls</a></li>
-<li class="toc-entry toc-h2"><a href="#the-ns-namespace">6. The <code>ns</code> namespace.</a>
+<li class="toc-entry toc-h2"><a href="#the-ns-namespace">6. The <code>ns</code> namespace</a>
 <ul>
 <li class="toc-entry toc-h3"><a href="#ov4">6.1. Overview</a></li>
 <li class="toc-entry toc-h3"><a href="#ns_details">6.2. The ns namespace in detail</a></li>
@@ -77,7 +79,8 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <h3>The MarkAPL project</h3>
 <p>Alternatively you can explore the test cases named <code>Test_Examples_01</code> etc. To do that you need to take a copy of the <a href="https://github.com/aplteam/MarkAPL" class="external_link"><code>MarkAPL</code> project on GitHub</a> and open it with the project manager <a href="https://github.com/aplteam/Cider" class="external_link" title="Link to Cider on GitHub">Cider</a> which is available as a <a href="https://tatin.dev" class="external_link" title="Link to the principal Tatin registry">Tatin package</a>.</p>
 <pre tabindex="0"><code>]Cider.OpenProject /path/2/MarkAPL-clone
-#.MarkAPL.TestCases.Prepare
+)CS #.MarkAPL.TestCases
+Prepare 1
 1 T.RunThese 'Examples'</code></pre>
 <p>The left argument makes sure that the test suite stops just before a particular test case is executed, allowing you to trace through the test cases.</p>
 </div>
@@ -89,8 +92,15 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </div>
 <p>Note that <a href="#helpers" class="bookmark_link">helpers</a> are discussed separately.</p>
 <div class="h_tag">
+<a href="#compresscss" id="compresscss" class="autoheader_anchor">
+<h3 data-id="CompressCSS">3.1. <code>CompressCSS</code></h3>
+</a>
+</div>
+<p>Takes CSS — either a text vector or a vector of text vectors — and compresses it to a single line: comments and spaces around <code>;:{}</code> are removed, TAB characters become spaces, and multiple spaces are reduced to a single one.</p>
+<p>Note that this can have disastrous results when performed on invalid CSS. An error is thrown in case the comment markers do not match.</p>
+<div class="h_tag">
 <a href="#convertmarkdownfile" id="convertmarkdownfile" class="autoheader_anchor">
-<h3 data-id="ConvertMarkdownFile">3.1. <code>ConvertMarkdownFile</code></h3>
+<h3 data-id="ConvertMarkdownFile">3.2. <code>ConvertMarkdownFile</code></h3>
 </a>
 </div>
 <p>This method takes a filename as right argument. It expects the file to contain Markdown content.</p>
@@ -98,45 +108,54 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <p>However, instead of accepting the default parameters one can create a parameter namespace with:</p>
 <pre tabindex="0"><code>parms←MarkAPL.CreateParms</code></pre>
 <p>and then amend parameters within <code>parms</code>. That parameter space <code>parms</code> then needs to be passed as left argument to the <code>ConvertMarkdownFile</code> method.</p>
-<p>Note that <code>inputFilename</code> <strong>must not</strong> be specified, otherwise an error is signalled. This is because the input file is already defined by the right argument.</p>
+<p>Note that when the right argument is not empty then <code>inputFilename</code> must either be empty or identical with it, otherwise an error is signalled. This is because the input file is already defined by the right argument. With an empty right argument the file <code>inputFilename</code> points to is converted.</p>
+<p>The shy result is <code>ns.report</code>: a possibly empty list of warnings and error messages.</p>
 <div class="h_tag">
 <a href="#createparms" id="createparms" class="autoheader_anchor">
-<h3 data-id="CreateParms">3.2. <code>CreateParms</code></h3>
+<h3 data-id="CreateParms">3.3. <code>CreateParms</code></h3>
 </a>
 </div>
 <p>This niladic function returns a namespace populated with parameters and their default values.</p>
-<p><code>CreateParms</code> tries to find for every parameter a value from the command line or environment variables. If it cannot find them it will establish a default value.</p>
+<p><code>CreateParms</code> tries to find for every parameter a value from the command line. If it cannot find them it will establish a default value.</p>
 <p>The namespace returned by the <code>CreateParms</code> method has a built-in method <code>∆List</code> which is niladic and will return a matrix with two columns, the parameter name in the first column and the default value in the second column.</p>
 <p>Note that a value of <code>¯1</code> means that there is not really a default available, but a reasonable value will be determined at a later stage, usually depending on the context.</p>
 <div class="h_tag">
 <a href="#createhelpparms" id="createhelpparms" class="autoheader_anchor">
-<h3 data-id="CreateHelpParms">3.3. <code>CreateHelpParms</code></h3>
+<h3 data-id="CreateHelpParms">3.4. <code>CreateHelpParms</code></h3>
 </a>
 </div>
 <p>This niladic function returns a namespace with parameters with default values. Internally it calls <code>CreateParms</code> and then adds some parameters that are required by the <a href="#help" class="bookmark_link"><code>Help</code></a> and <a href="#ref_method" class="bookmark_link"><code>Reference</code></a> methods.</p>
 <div class="h_tag">
 <a href="#execute" id="execute" class="autoheader_anchor">
-<h3 data-id="Execute">3.4. <code>Execute</code></h3>
+<h3 data-id="Execute">3.5. <code>Execute</code></h3>
 </a>
 </div>
 <p>This function is used exclusively by test cases.</p>
 <div class="h_tag">
 <a href="#help" id="help" class="autoheader_anchor">
-<h3 data-id="Help">3.5. <code>Help</code></h3>
+<h3 data-id="Help">3.6. <code>Help</code></h3>
 </a>
 </div>
-<p>The function takes a Boolean right argument:</p>
+<p>The function lists all HTML files in the folder holding the documentation — that includes “MarkAPL_CheatSheet.html” — and asks you to select one.</p>
+<p>It takes a Boolean right argument:</p>
 <ul>
-<li>0 displays “MarkAPL_CheatSheet.html” with your default browser</li>
-<li>1 forces <code>Help</code> to recompile the file “MarkAPL_CheatSheet.md” into “MarkAPL_CheatSheet.html” and displays it with your default browser</li>
+<li>0 displays the selected HTML file with your default browser</li>
+<li>1 forces <code>Help</code> to recompile the HTML file from the Markdown file of the same name and displays it with your default browser</li>
 </ul>
 <p>You might specify an optional left argument: a parameter space, typically created by calling the <code>CreateHelpParms</code> method. This allows creating a document with non-default parameters. Of course this has only an effect when the right argument is a 1.</p>
-<p>Note that the file “MarkAPL_CheatSheet.html” carries several embedded parameters — those cannot be overridden by a parameter namespace unless you assign a 1 to <code>ignoreEmbeddedParms</code>.</p>
-<p>In order to enable <code>Help</code> to find the file “Markdown_CheatSheet.html” (in case the defaults don't work) you must create a parameter space and then set <code>homeFolder</code> accordingly.</p>
+<p>Note that the Markdown files carry several embedded parameters — those cannot be overridden by a parameter namespace unless you assign a 1 to <code>ignoreEmbeddedParms</code>.</p>
+<p>In order to enable <code>Help</code> to find the files (in case the defaults don't work) you must create a parameter space and then set <code>homeFolder</code> accordingly.</p>
 <p>If you specify a 1 as right argument but <code>Help</code> can only find the HTML file but not the Markdown file it will ignore the right argument and just put the file on display with your default browser.</p>
+<p>The shy result is either <code>⍬</code> or the <code>ns</code> namespace created by <code>Init</code> and modified by <code>Process</code>.</p>
+<div class="h_tag">
+<a href="#history" id="history" class="autoheader_anchor">
+<h3 data-id="History">3.7. <code>History</code></h3>
+</a>
+</div>
+<p>A variable that holds the version history of <code>MarkAPL</code>: a vector of text vectors in Markdown format.</p>
 <div class="h_tag">
 <a href="#init" id="init" class="autoheader_anchor">
-<h3 data-id="Init">3.6. <code>Init</code></h3>
+<h3 data-id="Init">3.8. <code>Init</code></h3>
 </a>
 </div>
 <p>Takes a two-item-vector as right argument:</p>
@@ -147,10 +166,10 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <p>Returns <a href="#the-ns-namespace" class="bookmark_link">the “ns” namespace</a>.</p>
 <p><code>Init</code> works on a copy of the parameter namespace: the namespace you pass is left untouched, so you can use it again for another document. The parameters actually used — including any embedded parameters found in the Markdown — are available as <code>ns.parms</code>. Pass <code>ns.parms</code> on to <code>MakeHTML_Doc</code>. (Before version 16.0 <code>Init</code> changed the namespace passed to it.)</p>
 <p>Note that after executing <code>Init</code> <a href="#report" class="bookmark_link"><code>ns.report</code></a> might well carry warnings that are misleading. An example for this are links inside a LeanPub block: because the LeanPub stuff is already converted in <code>Init</code>, <code>MarkAPL</code> cannot (yet) judge whether the links are okay or not.</p>
-<p>Therefore at the end of converting the full document the warnings are investigated again, and any warnigns that are now obsolete are removed.</p>
+<p>Therefore at the end of converting the full document the warnings are investigated again, and any warnings that are now obsolete are removed.</p>
 <div class="h_tag">
 <a href="#makehtml_doc" id="makehtml_doc" class="autoheader_anchor">
-<h3 data-id="MakeHTML_Doc">3.7. <code>MakeHTML_Doc</code></h3>
+<h3 data-id="MakeHTML_Doc">3.9. <code>MakeHTML_Doc</code></h3>
 </a>
 </div>
 <p>Takes HTML, typically created by calling <code>Process</code>, and makes it a fully fledged HTML document by adding <code>&lt;body&gt;</code>, <code>&lt;head&gt;</code> — with <code>&lt;title&gt;</code> — and <code>&lt;html&gt;</code> with the DocType.</p>
@@ -161,7 +180,7 @@ html←ns.parms MarkAPL.MakeHTML_Doc ns.html</code></pre>
 <p>Like <code>Init</code>, <code>MakeHTML_Doc</code> leaves the namespace passed to it untouched.</p>
 <div class="h_tag">
 <a href="#markdown2html" id="markdown2html" class="autoheader_anchor">
-<h3 data-id="MarkDown2HTML">3.8. <code>MarkDown2HTML</code></h3>
+<h3 data-id="Markdown2HTML">3.10. <code>Markdown2HTML</code></h3>
 </a>
 </div>
 <p>This ambivalent function requires some Markdown as right argument.</p>
@@ -172,18 +191,18 @@ html←ns.parms MarkAPL.MakeHTML_Doc ns.html</code></pre>
 </ul>
 <p>Without an — optional — left argument it creates just the HTML from the Markdown.</p>
 <p>However, you can also create a parameter space by calling <code>CreateParms</code> and set <code>outputFilename</code>. In that case it will create a fully-fledged HTML page from the Markdown and write it to that file. The generated page is also returned as result.</p>
-<p>Finally one can also set the <code>inputFilename</code> parameter. This trumps the right argument: it reads the input file, expecting it to be Markdown, creates HTML5 from it and write it to the output file. Again the HTML is also returned as result.</p>
+<p>Finally one can also set the <code>inputFilename</code> parameter. This is taken into account only when the right argument is empty: it reads the input file, expecting it to be Markdown, creates HTML5 from it and writes it to the output file if there is one. Again the HTML is also returned as result.</p>
 <p>Internally it calls <code>Init</code> &amp; <code>Process</code> &amp; <code>MakeHTML_Doc</code>.</p>
-<p>Note that in case the parameter <code>createFullHtmlPage</code> is <code>¯1</code> (the default value which means “undefiend”) the default behaviour of <code>MarkDown2HTML</code> is defined by the setting of the parameter <code>outputFilename</code>: if <code>outputFilename</code> is not empty then <code>createFullHtmlPage</code> will default to 1, otherwise to 0, and that's what <code>Markdown2HTML</code> will take into account.</p>
+<p>Note that in case the parameter <code>createFullHtmlPage</code> is <code>¯1</code> (the default value which means “undefined”) the default behaviour of <code>Markdown2HTML</code> is defined by the setting of the parameter <code>outputFilename</code>: if <code>outputFilename</code> is not empty then <code>createFullHtmlPage</code> will default to 1, otherwise to 0, and that's what <code>Markdown2HTML</code> will take into account.</p>
 <div class="h_tag">
 <a href="#process" id="process" class="autoheader_anchor">
-<h3 data-id="Process">3.9. <code>Process</code></h3>
+<h3 data-id="Process">3.11. <code>Process</code></h3>
 </a>
 </div>
 <p>This function takes — and returns — an <code>ns</code> namespace which was typically created by calling <code>Init</code>.</p>
 <div class="h_tag">
 <a href="#ref_method" id="ref_method" class="autoheader_anchor">
-<h3 data-id="ref_method">3.10. <code>Reference</code></h3>
+<h3 data-id="ref_method">3.12. <code>Reference</code></h3>
 </a>
 </div>
 <p>The function takes a Boolean right argument:</p>
@@ -192,66 +211,72 @@ html←ns.parms MarkAPL.MakeHTML_Doc ns.html</code></pre>
 <li>A 1 forces it to recompile the file “MarkAPL.md” into “MarkAPL.html” and then puts it on display with your default browser.</li>
 </ul>
 <p>You might specify an optional left argument: a parameter space, typically created by calling the <code>CreateHelpParms</code> method. This allows creating a help file with non-default parameters. Of course this has only an effect when the right argument is a 1.</p>
-<p>Note that the file “MarkAPL.html” carries several embedded parameters — those cannot be overridden by a parameter namespace unless you assign a 1 to <code>ignoreEmbeddedParms</code>.</p>
+<p>Note that the file “MarkAPL.md” carries several embedded parameters — those cannot be overridden by a parameter namespace unless you assign a 1 to <code>ignoreEmbeddedParms</code>.</p>
 <p>In order to enable <code>Reference</code> to find the file “MarkAPL.html” (in case the defaults don't work) you must create a parameter space and then set <code>homeFolder</code>.</p>
 <p>If you specify a 1 as right argument but <code>Reference</code> can only find the HTML file but not the Markdown file it will ignore the right argument and just put the file on display with your default browser.</p>
+<p>The shy result is either <code>⍬</code> or the <code>ns</code> namespace created by <code>Init</code> and modified by <code>Process</code>.</p>
 <div class="h_tag">
 <a href="#version" id="version" class="autoheader_anchor">
-<h3 data-id="Version">3.11. <code>Version</code></h3>
+<h3 data-id="Version">3.13. <code>Version</code></h3>
 </a>
 </div>
-<p>Returns the name, the version number — including the build-ID — and the version date of <code>MarkAPL</code>.</p>
+<p>Returns the version number of <code>MarkAPL</code> including the build-ID, for example <code>16.0.0+376</code>, or an empty vector in case <code>MarkAPL</code> was not loaded by Tatin.</p>
 <div class="h_tag">
 <a href="#parameters" id="parameters" class="autoheader_anchor">
 <h2 data-id="Parameters">4. Parameters</h2>
 </a>
 </div>
 <p>In order to specify parameters execute this:</p>
-<pre tabindex="0"><code>      parms←MarkAPL.CreateParms''</code></pre>
-<p><code>parms</code> is a namespace that contains all variables that cen be used.</p>
+<pre tabindex="0"><code>      parms←MarkAPL.CreateParms</code></pre>
+<p><code>parms</code> is a namespace that contains all variables that can be used.</p>
 <p>You can list them with their default values:</p>
 <pre tabindex="0"><code>      parms.∆List
- bookmarkLink                                                    6
- bookmarkMayStartWithDigit                                       1
- charset                                                     utf-8
- checkFootnotes                              ⍝ defaults to "debug"
- checkLinks                                  ⍝ defaults to "debug"
- compressCSS                                                     1
- copy2ClipboardBtn                                               1
- createFullHtmlPage                                              0
- cssURL                                                         ¯1
- debug                                 ⍝ 0 in Runtime, 1 otherwise
- div_h_tag                                                       1
- enforceEdge                                                     1
- footnotesCaption                                      'Footnotes'
- head                                                           ''
- homefolder                                                     ¯1
- ignoreEmbeddedParms                                             0
- imageURL                                                       ''
+ bookmarkLink                                                     6
+ bookmarkMayStartWithDigit                                        1
+ charset                                                      utf-8
+ checkFootnotes                               ⍝ defaults to "debug"
+ checkLinks                                   ⍝ defaults to "debug"
+ compressCSS                                                      1
+ copiedCaption                                                    ✓
+ copy2ClipboardBtn                                                1
+ copyCaption                                              &lt;svg ...&gt;
+ createFullHtmlPage                                              ¯1
+ cssURL                                                      [Null]
+ debug                                  ⍝ 0 in Runtime, 1 otherwise
+ div_h_tag                                                        1
+ enforceEdge                                                      1
+ footnotesCaption                                         Footnotes
+ head
+ homeFolder                                  ⍝ '' or TatinVars.HOME
+ ignoreEmbeddedParms                                              0
+ imageURL
  inputFilename
- javaScript                                                      1
- lang                                                         "en"
- leanpubExtensions                                               0
- lineNumberOffset                                                0
- linkToCSS                                                       0
- lowercaseID                                                     1
- markdownStrict                                                  0
- noCSS                                                           0
- numberHeaders                                                   0
+ javaScript                                                       1
+ lang                                                            en
+ leanpubExtensions                                                0
+ lineNumberOffset                                                 0
+ linkToCSS                                                        0
+ lowercaseID                                                      1
+ markdownStrict                                                   0
+ noCSS                                                            0
+ numberHeaders                                                    0
  outputFilename
- printCSS                                           Dark_print.css
- reportLinks                                                     0
- reportLinksCaption                                  'Link report'
- saveHTML                                                       ¯1
- screenCSS                                         Dark_screen.css
- smoothScrolling                                                 1
- subTocs                                                         1
- syntaxSugar                                                     1
- title                                                     MarkAPL
- toc                                                             0
- tocCaption                                      Table of Contents
- verbose                                                         1
- width                                                         900</code></pre>
+ printCSS                                         Classic_print.css
+ reportLinks                                                      0
+ reportLinksCaption                                     Link report
+ saveHTML                                                        ¯1
+ screenCSS                                       Classic_screen.css
+ smoothScrolling                                                  1
+ startHeaderNoWith                                                1
+ subTocs                                                          1
+ syntaxSugar                                                      1
+ title                                                       [Null]
+ toc                                                              0
+ tocCaption                                       Table of contents
+ tocHideCaption                                                Hide
+ tocShowCaption                                                Show
+ verbose                                      ⍝ defaults to "debug"
+ width                                                          900</code></pre>
 <p>The function <code>∆List</code> lists all the variables in the parameter space with their corresponding values.</p>
 <p>After making amendments the parameter space can be passed as the first argument to the <code>MarkAPL.Init</code> function. See <a href="#how-to" class="bookmark_link">How-to</a> for details.</p>
 <p>The parameters themselves are discussed in the <code>MarkAPL</code> reference.</p>
@@ -267,13 +292,13 @@ html←ns.parms MarkAPL.MakeHTML_Doc ns.html</code></pre>
 <p>The purpose of this feature is to either inject simple text or one or more HTML blocks.</p>
 <p>Notes:</p>
 <ul>
-<li>You cannot inject Markdown block elements like lists, code blocks, block quotes, etc: it won't be processed anymore when the function is called. However, inline markup (<code>**</code>, <code>_</code>, <code>~~</code> etc) <strong>is</strong> recognized and processed, and so is typographical sugar.</li>
+<li>You cannot inject Markdown block elements like lists, code blocks, block quotes, etc: it won't be processed anymore when the function is called. However, inline markup (<code>**</code>, <code>_</code>, <code>~~</code> etc) <strong>is</strong> recognized and processed, and so is typographical sugar, but only if <code>syntaxSugar</code> is 1.</li>
 <li>The function name must always be fully qualified; that means the function cannot live in either a class instance or an unnamed namespace.</li>
 <li>The <code>ns</code> namespace is <strong>always</strong> provided as right argument to the function, therefore the function must be either monadic or dyadic.</li>
 </ul>
 <p>You may specify something to the right as in this example:</p>
 <pre tabindex="0"><code>This: ⍎⍎#.foo 1 2 'hello'⍎⍎ is the result.</code></pre>
-<p>The array <code>1 2 'hello'</code> is however passed as <strong>left</strong> argument since <code>ns</code> is always passed as the right argument.</p>
+<p>The array <code>1 2 'hello'</code> is however passed as <strong>left</strong> argument since <code>ns</code> is always passed as the right argument. The function must therefore accept a left argument: a monadic tradfn called that way is reported as “did crash”.</p>
 <p>Notes:</p>
 <ul>
 <li>Each embedded function is executed exactly once, also when it returns an empty result, and a paragraph may contain any number of calls.</li>
@@ -301,7 +326,7 @@ Last line
 </ul>
 <div class="h_tag">
 <a href="#the-ns-namespace" id="the-ns-namespace" class="autoheader_anchor">
-<h2 data-id="The-ns-namespace">6. The <code>ns</code> namespace.</h2>
+<h2 data-id="The-ns-namespace">6. The <code>ns</code> namespace</h2>
 </a>
 </div>
 <div class="h_tag">
@@ -312,8 +337,8 @@ Last line
 <p>The <code>ns</code> namespace is returned (created) by the <code>Init</code> method and modified by the <code>Process</code> method. It contains both input and output variables.</p>
 <p>Before <code>Process</code> is run the variables <code>emptyLines</code>, <code>leadingChars</code>, <code>markdown</code>, <code>markdownLC </code>and <code>withoutBlanks</code> hold data that is extracted from the Markdown.</p>
 <p><code>Process</code> then splits the Markdown into appropriate blocks, and processes them one after the other, and removes stuff accordingly from these variables.</p>
-<p>At the same time the variable <code>parms.html</code> is collecting the resulting html. Other variables (<code>abbreviations</code>, <code>data</code>, <code>footnoteDefs</code>, <code>headers</code>, <code>linkRefs</code>, <code>parms</code>, <code>subToc</code> and <code>toc</code>) may or may not collect data in the process as well.</p>
-<p>The two variables <code>report</code> and <code>lineNumber</code> are special, see there.</p>
+<p>At the same time the variable <code>ns.html</code> is collecting the resulting html. Other variables (<code>abbreviations</code>, <code>data</code>, <code>footnoteDefs</code>, <code>headers</code>, <code>linkRefs</code>, <code>parms</code>, <code>subToc</code> and <code>toc</code>) may or may not collect data in the process as well.</p>
+<p>The two variables <code>report</code> and <code>lineNumbers</code> are special, see there.</p>
 <div class="h_tag">
 <a href="#ns_details" id="ns_details" class="autoheader_anchor">
 <h3 data-id="ns_details">6.2. The ns namespace in detail</h3>
@@ -323,24 +348,25 @@ Last line
 <p>Topics:</p>
 <ul>
 <li><a href="#abbreviations" class="bookmark_link">6.2.1. <code>abbreviations</code></a></li>
-<li><a href="#embeddedparms" class="bookmark_link">6.2.2. <code>embeddedParms</code></a></li>
-<li><a href="#emptylines" class="bookmark_link">6.2.3. <code>emptyLines</code></a></li>
-<li><a href="#footnotedefs" class="bookmark_link">6.2.4. <code>footnoteDefs</code></a></li>
-<li><a href="#headerlinenos" class="bookmark_link">6.2.5. <code>headerLineNos</code></a></li>
-<li><a href="#headers" class="bookmark_link">6.2.6. <code>headers</code></a></li>
-<li><a href="#html" class="bookmark_link">6.2.7. <code>html</code></a></li>
-<li><a href="#leadingchars" class="bookmark_link">6.2.8. <code>leadingChars</code></a></li>
-<li><a href="#linenumbers" class="bookmark_link">6.2.9. <code>lineNumbers</code></a></li>
-<li><a href="#linkrefs" class="bookmark_link">6.2.10. <code>linkRefs</code></a></li>
-<li><a href="#markdown" class="bookmark_link">6.2.11. <code>markdown</code></a></li>
-<li><a href="#markdownlc" class="bookmark_link">6.2.12. <code>markdownLC</code></a></li>
-<li><a href="#noof" class="bookmark_link">6.2.13. <code>noOf</code></a></li>
-<li><a href="#parms" class="bookmark_link">6.2.14. <code>parms</code></a></li>
-<li><a href="#report" class="bookmark_link">6.2.15. <code>report</code></a></li>
-<li><a href="#subtoc" class="bookmark_link">6.2.16. <code>subToc</code></a></li>
-<li><a href="#ns_toc" class="bookmark_link">6.2.17. <code>toc</code></a></li>
-<li><a href="#topofdocument" class="bookmark_link">6.2.18. <code>topOfDocument</code></a></li>
-<li><a href="#withoutblanks" class="bookmark_link">6.2.19. <code>withoutBlanks</code></a></li>
+<li><a href="#data" class="bookmark_link">6.2.2. <code>data</code></a></li>
+<li><a href="#embeddedparms" class="bookmark_link">6.2.3. <code>embeddedParms</code></a></li>
+<li><a href="#emptylines" class="bookmark_link">6.2.4. <code>emptyLines</code></a></li>
+<li><a href="#footnotedefs" class="bookmark_link">6.2.5. <code>footnoteDefs</code></a></li>
+<li><a href="#headerlinenos" class="bookmark_link">6.2.6. <code>headerLineNos</code></a></li>
+<li><a href="#headers" class="bookmark_link">6.2.7. <code>headers</code></a></li>
+<li><a href="#html" class="bookmark_link">6.2.8. <code>html</code></a></li>
+<li><a href="#leadingchars" class="bookmark_link">6.2.9. <code>leadingChars</code></a></li>
+<li><a href="#linenumbers" class="bookmark_link">6.2.10. <code>lineNumbers</code></a></li>
+<li><a href="#linkrefs" class="bookmark_link">6.2.11. <code>linkRefs</code></a></li>
+<li><a href="#markdown" class="bookmark_link">6.2.12. <code>markdown</code></a></li>
+<li><a href="#markdownlc" class="bookmark_link">6.2.13. <code>markdownLC</code></a></li>
+<li><a href="#noof" class="bookmark_link">6.2.14. <code>noOf</code></a></li>
+<li><a href="#parms" class="bookmark_link">6.2.15. <code>parms</code></a></li>
+<li><a href="#report" class="bookmark_link">6.2.16. <code>report</code></a></li>
+<li><a href="#subtoc" class="bookmark_link">6.2.17. <code>subToc</code></a></li>
+<li><a href="#ns_toc" class="bookmark_link">6.2.18. <code>toc</code></a></li>
+<li><a href="#topofdocument" class="bookmark_link">6.2.19. <code>topOfDocument</code></a></li>
+<li><a href="#withoutblanks" class="bookmark_link">6.2.20. <code>withoutBlanks</code></a></li>
 </ul>
 </nav>
 <p>The namespace contains the following variables:</p>
@@ -349,76 +375,81 @@ Last line
 <h4 data-id="abbreviations">6.2.1. <code>abbreviations</code></h4>
 </a>
 </div>
-<p>A (possibly empty) vector of two-item-vectors. The first item holds the abbreviation, the second item the explanation or comment.</p>
+<p>A (possibly empty) matrix with two columns: the first one holds the abbreviation, the second one the explanation or comment.</p>
+<div class="h_tag">
+<a href="#data" id="data" class="autoheader_anchor">
+<h4 data-id="data">6.2.2. <code>data</code></h4>
+</a>
+</div>
+<p>A (possibly empty) vector of two-item vectors, one for each name defined with <code>[data]:</code>. The first item holds the name, the second item the value.</p>
 <div class="h_tag">
 <a href="#embeddedparms" id="embeddedparms" class="autoheader_anchor">
-<h4 data-id="embeddedParms">6.2.2. <code>embeddedParms</code></h4>
+<h4 data-id="embeddedParms">6.2.3. <code>embeddedParms</code></h4>
 </a>
 </div>
 <p>A matrix with two columns and as many rows as there are embedded parameters.</p>
 <p>This document for example carries these embedded parameters:</p>
 <pre tabindex="0"><code>      ns.embeddedParms
- toc                                   2 3
- numberHeaders                   2 3 4 5 6
- bookmarkLink                            6
- smoothScrolling                         1
- saveHTML                                1
-leanPubExtensions                        1
- title             MarkAPL for Programmers
- width                                1000
- reportLinks                             1</code></pre>
+ toc                                    2 3
+ numberHeaders                    2 3 4 5 6
+ bookmarkLink                             6
+ title              MarkAPL for programmers
+ width                                 1000
+ reportLinks                              1
+ smoothScrolling                          1
+ saveHTML                                 1
+ leanpubExtensions                        1</code></pre>
 <div class="h_tag">
 <a href="#emptylines" id="emptylines" class="autoheader_anchor">
-<h4 data-id="emptyLines">6.2.3. <code>emptyLines</code></h4>
+<h4 data-id="emptyLines">6.2.4. <code>emptyLines</code></h4>
 </a>
 </div>
 <p>A vector of Booleans indicating which lines in <code>markdown</code> are empty. Lines consisting of white-space characters only are considered empty.</p>
 <div class="h_tag">
 <a href="#footnotedefs" id="footnotedefs" class="autoheader_anchor">
-<h4 data-id="footnoteDefs">6.2.4. <code>footnoteDefs</code></h4>
+<h4 data-id="footnoteDefs">6.2.5. <code>footnoteDefs</code></h4>
 </a>
 </div>
 <p>A matrix that carries all footnote definitions found in <code>markdown</code>. The matrix has these columns:</p>
 <ol start="1">
-<li>Running number, starting from 1.</li>
-<li>Bookmark name.</li>
-<li>Caption.</li>
+<li>The identifier of the footnote.</li>
+<li>The text of the footnote.</li>
 </ol>
 <div class="h_tag">
 <a href="#headerlinenos" id="headerlinenos" class="autoheader_anchor">
-<h4 data-id="headerLineNos">6.2.5. <code>headerLineNos</code></h4>
+<h4 data-id="headerLineNos">6.2.6. <code>headerLineNos</code></h4>
 </a>
 </div>
 <p>An integer vector that carries the line numbers of <code>headers</code>.</p>
 <div class="h_tag">
 <a href="#headers" id="headers" class="autoheader_anchor">
-<h4 data-id="headers">6.2.6. <code>headers</code></h4>
+<h4 data-id="headers">6.2.7. <code>headers</code></h4>
 </a>
 </div>
 <p>A matrix that carries all headers defined in <code>markdown</code>.</p>
-<p>The matrix has three or four columns:</p>
+<p>The matrix has four columns:</p>
 <ol start="1">
-<li>The level of the header, starting with 0.</li>
+<li>The level of the header, starting with 1.</li>
 <li>The anchor-ready version of the caption.</li>
 <li>The caption.</li>
 <li>The tiered number of the header.</li>
 </ol>
-<p>Naturally the last column does not exist in case <code>numberHeaders</code> is 0.</p>
+<p>Naturally the last column is empty for all headers that are not numbered.</p>
 <div class="h_tag">
 <a href="#html" id="html" class="autoheader_anchor">
-<h4 data-id="html">6.2.7. <code>html</code></h4>
+<h4 data-id="html">6.2.8. <code>html</code></h4>
 </a>
 </div>
 <p>After having created the <code>ns</code> namespace by calling <code>Init</code> this variable is empty. By running the <code>Process</code> method this variable will be filled up.</p>
 <div class="h_tag">
 <a href="#leadingchars" id="leadingchars" class="autoheader_anchor">
-<h4 data-id="leadingChars">6.2.8. <code>leadingChars</code></h4>
+<h4 data-id="leadingChars">6.2.9. <code>leadingChars</code></h4>
 </a>
 </div>
 <p>After having created the <code>ns</code> namespace by calling <code>Init</code> this variable contains a limited number of characters from <code>markdown</code>. Leading white-space is removed. This increases performance for many of the checks to be carried out by <code>Process</code>.</p>
 <div class="h_tag">
 <a href="#linenumbers" id="linenumbers" class="autoheader_anchor">
-<h4 data-id="lineNumbers">6.2.9. <code>lineNumbers</code></h4>
+<h4 data-id="lineNumbers">6.2.10. <code>lineNumbers</code></h4>
 </a>
 </div>
 <p>After having created the <code>ns</code> namespace by calling <code>Init</code> this variable contains a vector of integers representing line numbers in <code>markdown</code>. This allows the current line number to be reported in case there is a problem like odd number of double quotes, invalid internal links etc.</p>
@@ -430,7 +461,7 @@ leanPubExtensions                        1
 </ul>
 <div class="h_tag">
 <a href="#linkrefs" id="linkrefs" class="autoheader_anchor">
-<h4 data-id="linkRefs">6.2.10. <code>linkRefs</code></h4>
+<h4 data-id="linkRefs">6.2.11. <code>linkRefs</code></h4>
 </a>
 </div>
 <p>A vector of vectors holding information regarding all link references (see the <code>MarkAPL</code> reference for details regarding link references):</p>
@@ -442,66 +473,68 @@ leanPubExtensions                        1
 </ol>
 <div class="h_tag">
 <a href="#markdown" id="markdown" class="autoheader_anchor">
-<h4 data-id="markdown">6.2.11. <code>markdown</code></h4>
+<h4 data-id="markdown">6.2.12. <code>markdown</code></h4>
 </a>
 </div>
 <p>This variable holds the Markdown to be processed by <code>Process</code>.</p>
 <div class="h_tag">
 <a href="#markdownlc" id="markdownlc" class="autoheader_anchor">
-<h4 data-id="markdownLC">6.2.12. <code>markdownLC</code></h4>
+<h4 data-id="markdownLC">6.2.13. <code>markdownLC</code></h4>
 </a>
 </div>
 <p>Same as <code>markdown</code> but all in lower case. That speeds things up at the expense of memory.</p>
 <div class="h_tag">
 <a href="#noof" id="noof" class="autoheader_anchor">
-<h4 data-id="noOf">6.2.13. <code>noOf</code></h4>
+<h4 data-id="noOf">6.2.14. <code>noOf</code></h4>
 </a>
 </div>
 <p>The number of lines processed in the next (or current) step.</p>
 <div class="h_tag">
 <a href="#parms" id="parms" class="autoheader_anchor">
-<h4 data-id="parms">6.2.14. <code>parms</code></h4>
+<h4 data-id="parms">6.2.15. <code>parms</code></h4>
 </a>
 </div>
-<p>The parameters that were passed to <code>Init</code>.</p>
+<p>A copy of the parameters passed to <code>Init</code>, with any embedded parameters applied and adjustments made. Pass this to <code>MakeHTML_Doc</code>.</p>
 <div class="h_tag">
 <a href="#report" id="report" class="autoheader_anchor">
-<h4 data-id="report">6.2.15. <code>report</code></h4>
+<h4 data-id="report">6.2.16. <code>report</code></h4>
 </a>
 </div>
-<p>After having created the <code>ns</code> namespace by calling <code>CreateParms</code> this variable is empty. Both the <code>Init</code> and the <code>Process</code> method might add remarks to this variable in case it finds something to complain about or comment on. However, you are advised to ignore warnings after having executed just <code>Init</code>.</p>
+<p>After having created the <code>ns</code> namespace by calling <code>Init</code> this variable is either empty or carries remarks from <code>Init</code>. Both the <code>Init</code> and the <code>Process</code> method might add remarks to this variable in case it finds something to complain about or comment on. However, you are advised to ignore warnings after having executed just <code>Init</code>.</p>
 <p>Some methods print what they assign to <code>report</code> also to the session in case the parameter <code>verbose</code> is 1.</p>
 <div class="h_tag">
 <a href="#subtoc" id="subtoc" class="autoheader_anchor">
-<h4 data-id="subToc">6.2.16. <code>subToc</code></h4>
+<h4 data-id="subToc">6.2.17. <code>subToc</code></h4>
 </a>
 </div>
-<p>This is a vector of two-item vectors:</p>
+<p>This is a vector of four-item vectors, one for every <code>&lt;&lt;SubTOC&gt;&gt;</code> directive:</p>
 <ol start="1">
-<li>The level of the header, starting with 1.</li>
-<li>The caption of the header as displayed.</li>
+<li>The level of the header the directive belongs to.</li>
+<li>The row of that header in <code>headers</code>.</li>
+<li>The depth requested with <code>&lt;&lt;SubTOC-n&gt;&gt;</code>; 0 means “no limit”.</li>
+<li>Any special attributes.</li>
 </ol>
 <div class="h_tag">
 <a href="#ns_toc" id="ns_toc" class="autoheader_anchor">
-<h4 data-id="ns_toc">6.2.17. <code>toc</code></h4>
+<h4 data-id="ns_toc">6.2.18. <code>toc</code></h4>
 </a>
 </div>
-<p>This is a vector of <del>four</del> three-item vectors:</p>
+<p>This is a vector of four-item vectors:</p>
 <ol start="1">
 <li>The level of the header, starting with 1.</li>
 <li>The caption of the header as displayed.</li>
 <li>The internal link name.</li>
+<li>The line number of the header.</li>
 </ol>
-<p>Note that prior to version 2.8 there was a forth column (4. The type of the header: 1 = SeText, 2 = ATX.) which was removed then.</p>
 <div class="h_tag">
 <a href="#topofdocument" id="topofdocument" class="autoheader_anchor">
-<h4 data-id="topOfDocument">6.2.18. <code>topOfDocument</code></h4>
+<h4 data-id="topOfDocument">6.2.19. <code>topOfDocument</code></h4>
 </a>
 </div>
 <p>Used internally.</p>
 <div class="h_tag">
 <a href="#withoutblanks" id="withoutblanks" class="autoheader_anchor">
-<h4 data-id="withoutBlanks">6.2.19. <code>withoutBlanks</code></h4>
+<h4 data-id="withoutBlanks">6.2.20. <code>withoutBlanks</code></h4>
 </a>
 </div>
 <p>Same as <code>markdown</code> but without any blanks. This speeds things up at the expense of memory.</p>
@@ -536,7 +569,7 @@ leanPubExtensions                        1
  m,←⊂2 2 'Level 2 a num'
  m,←⊂2 2('Level 2 b num' '' 'Another para' '' '~~~' '{+⌿⍵}' '~~~')
  m,←⊂2 2 'Level 2 c num'
- md←MarkAPL.Matrix2MarkdownList⊃m
+ md←MarkAPL.Matrix2MarkdownList↑m
  ns←MarkAPL.Init''md
  ns←MarkAPL.Process ns</code></pre>
 <p>leads to this list:</p>
@@ -557,12 +590,12 @@ leanPubExtensions                        1
 </div>
 <p>Takes an APL matrix and converts it to a table definition in Markdown.</p>
 <p>Without a left argument there are no column headers, and alignment is ruled by data type: strictly numeric columns are right-aligned, everything else is left-aligned:</p>
-<pre tabindex="0"><code>      M←('APL' 99 'Really great')('Python' 70 'Nice')('Cobol' 1 'Oh dear')
-      ⎕←MarkAPL.Matrix2MarkdownTable M
-|-|--|-|
-| APL | 99 | Really great |
-| Python | 70 | Nice |
-| Cobol | 1 | Oh dear |</code></pre>
+<pre tabindex="0"><code>      M←↑('APL' 99 'Really great')('Python' 70 'Nice')('Cobol' 1 'Oh dear')
+      ⍪MarkAPL.Matrix2MarkdownTable M
+ :-|-:|:-
+ APL|99|Really great
+ Python|70|Nice
+ Cobol|1|Oh dear</code></pre>
 <p>This results in this:</p>
 <table>
 <tbody>
@@ -586,20 +619,20 @@ leanPubExtensions                        1
 <p>You can specify column headers via the left argument. Naturally the length of the left argument must match the number of columns in the matrix. You can use leading and trailing colons (<code>:</code>) in order to define column alignment.</p>
 <p>Note that any <code>|</code> in the matrix is automatically escaped except when it appears in code:</p>
 <pre tabindex="0"><code>      ch←'Lang' 'Prod:Rank' ':Comment:'
-      M←('APL' 99 'Really great')('Python' 70 'Nice')('Cobol' 1 'Oh|dear')
-      ⎕←MarkAPL.Matrix2MarkdownTable M
-| Lang | Prod:Rank | Comment |
-|-|-|:-:|
-| APL | 99 | Really great |
-| Python | 70 | Nice `|`|
-| Cobol | 1 | Oh\|dear |</code></pre>
+      M←↑('APL' 99 'Really great')('Python' 70 'Nice')('Cobol' 1 'Oh|dear')
+      ⍪ch MarkAPL.Matrix2MarkdownTable M
+ Lang|Prod:Rank|Comment
+ :-|-:|:-:
+ APL|99|Really great
+ Python|70|Nice
+ Cobol|1|Oh\|dear</code></pre>
 <p>This results in this:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;"> Lang </th>
-<th style="text-align: right;"> Prod:Rank </th>
-<th> Comment </th>
+<th style="text-align: left;">Lang</th>
+<th style="text-align: right;">Prod:Rank</th>
+<th>Comment</th>
 </tr>
 </thead>
 <tbody>
@@ -611,7 +644,7 @@ leanPubExtensions                        1
 <tr>
 <td>Python</td>
 <td style="text-align: right;">70</td>
-<td style="text-align: center;">Nice <code>|</code></td>
+<td style="text-align: center;">Nice</td>
 </tr>
 <tr>
 <td>Cobol</td>
@@ -653,8 +686,8 @@ leanPubExtensions                        1
 </div>
 <p>Before reporting a bug please check carefully your Markdown. More often than not mistakes in the Markdown are causing the problem.</p>
 <p>If you cannot work out why it goes wrong report it to me – see the previous topic for how to report a problem.</p>
-<p>This document refers to version 15.0 of <code>MarkAPL</code>.</p>
-<p>Kai Jaeger ⋄ Last update 2026-07-18</p>
+<p>This document refers to version 16.0 of <code>MarkAPL</code>.</p>
+<p>Kai Jaeger ⋄ Last update 2026-10-31</p>
 <div id="external_link_report" class="print_only">
 <hr>
 <p><strong>Link report</strong></p>
@@ -669,8 +702,6 @@ leanPubExtensions                        1
 <p><strong>Footnotes</strong></p>
 <ol>
 <li id="fnref1"><p>The Markdown editor Meddy on GitHub:<br><a href="https://github.com/aplteam/Meddy" class="external_link">https://github.com/aplteam/Meddy</a></p><a href="#fnref1" class="footnote_anchor"></a>
-<li id="fnref2"><p>Wikipedia definition of abandonware:<br><a href="https://www.wikiwand.com/en/Abandonware" class="external_link">https://www.wikiwand.com/en/Abandonware</a></p><a href="#fnref2" class="footnote_anchor"></a>
-<li id="fnref3"><p>The CommonMark specification:<br><a href="http://spec.commonmark.org/" class="external_link">http://spec.commonmark.org/</a></p><a href="#fnref3" class="footnote_anchor"></a>
 </ol>
 </div>
 

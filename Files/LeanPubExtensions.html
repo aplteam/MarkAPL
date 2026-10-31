@@ -59,23 +59,24 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </dl>
 <p>Starting from version 3.6, <code>MarkAPL</code> has incorporated support for LeanPub extensions, enhancing Markdown with proper markup in all <code>MarkAPL</code> style sheets.</p>
 <p>Let's explore these extensions in detail.</p>
+<p>A LeanPub extension on the very first line of a document is not recognised.</p>
 <div class="h_tag">
 <a href="#1-highlighting-code" id="1-highlighting-code" class="autoheader_anchor">
 <h2 data-id="1-Highlighting-Code">1. Highlighting Code</h2>
 </a>
 </div>
 <p>Code highlighting involves using leanpub-start-insert and leanpub-end-insert tags as illustrated here:</p>
-<pre tabindex="0"><code>life←{↑1 ⍵∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂⍵)
+<pre tabindex="0"><code>life←{↑1 ⍵∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂⍵}
 leanpub-start-insert
 primeNumbers←{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}100
 leanpub-end-insert
 dropLeadingBlanks←{(∨\' '≠⍵)/⍵}</code></pre>
 <p>Note that the leanpub-*-insert strings in the code block above are visible but have no effect due to an escape character (\) before them in the document itself.</p>
 <p>Without the escape character, the result would be:</p>
-<pre tabindex="0"><code>life←{↑1 ⍵∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂⍵)
+<pre tabindex="0"><code>life←{↑1 ⍵∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂⍵}
 <span class="leanpub_code">primeNumbers←{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}100
 </span>dropLeadingBlanks←{(∨\' '≠⍵)/⍵}</code></pre>
-<p>On the screen the line in question is highlighted by colour; when printed it is bold.</p>
+<p>On the screen the line in question is highlighted by colour; when printed it is bold, except with the “Dark” theme, where it gets a border instead.</p>
 <div class="h_tag">
 <a href="#2-asides-or-text-boxes" id="2-asides-or-text-boxes" class="autoheader_anchor">
 <h2 data-id="2-Asides-or-Text-Boxes">2. Asides or Text Boxes</h2>
@@ -99,7 +100,7 @@ A&gt;
 A&gt; #### Examples:
 A&gt;
 A&gt; ~~~
-A&gt; {(+⌿⍵}÷≢⍵}
+A&gt; {(+⌿⍵)÷≢⍵}
 A&gt; ~~~
 A&gt;
 A&gt; * List item 1
@@ -113,7 +114,7 @@ A&gt; Inline markup is available, too: **bold**, _italic_, `code`, whatever.</co
 <h3>This offers information about asides</h3>
 <p>Asides can hold everything that's available in Markdown.</p>
 <h4>Examples:</h4>
-<pre tabindex="0"><code>{(+⌿⍵}÷≢⍵}</code></pre>
+<pre tabindex="0"><code>{(+⌿⍵)÷≢⍵}</code></pre>
 <ul>
 <li>List item 1</li>
 <li>List item 2</li>
@@ -126,8 +127,8 @@ A&gt; Inline markup is available, too: **bold**, _italic_, `code`, whatever.</co
 
 <p>Notes:</p>
 <ul>
-<li>In case you specify a level-1 (<code>&lt;h1&gt;</code>) or a level-2 (<code>&lt;h2&gt;</code>) header in an Aside on the first line it will be converted to a level-3 header (<code>&lt;h3&gt;</code>) anyway. The reason is that many screenreaders read out all <code>&lt;h1&gt;</code> and all <code>&lt;h2&gt;</code> tags. Therefore the W3C recommends to not use headers of the levels 1 and 2 except they really are such headers.
-<p>However, later headers are not changed, so you are in charge to give them the correct level.</p></li>
+<li>Any level-1 (<code>&lt;h1&gt;</code>) or level-2 (<code>&lt;h2&gt;</code>) header in an Aside will be converted to a level-3 header (<code>&lt;h3&gt;</code>), wherever it appears in the Aside. The reason is that many screenreaders read out all <code>&lt;h1&gt;</code> and all <code>&lt;h2&gt;</code> tags. Therefore the W3C recommends not using headers of the levels 1 and 2 unless they really are such headers.
+<p>Headers of the levels 3 to 6 are not changed, so you are in charge to give them the correct level.</p></li>
 <li>Headers defined in an Aside do not make it into the table-of-contents, and therefore they don't show in Meddy's tree view — representing the TOC — either.</li>
 </ul>
 <div class="h_tag">
@@ -143,9 +144,9 @@ A&gt; Inline markup is available, too: **bold**, _italic_, `code`, whatever.</co
 <li>Errors</li>
 <li>Warnings</li>
 <li>Questions</li>
+<li>Tips</li>
 </ul>
 <p>Detailed examples of each specialty are provided in the text.</p>
-<p><del>A word of warning: making use of the specialties prevents any HTML document created by <code>MarkAPL</code> from being truly stand-alone; the icons have to come from somewhere. However, by default they are referred to as a URL pointing to a web address (see <code>MarkAPL</code>'s <code>leanpubIconsUrl</code> parameter), so when you have an Internet connection it will work fine.</del></p>
 <p>With version 12.0 the PNGs used as icons were converted into SVGs; they will be injected into the document if required, so the document is truly stand-alone even when LeanPub icons are used.</p>
 <div class="h_tag">
 <a href="#information" id="information" class="autoheader_anchor">
@@ -239,7 +240,7 @@ I&gt; They can have headers and multiple paragraphs, but they can also have all 
 <p>Do this!</p>
 <h4>Second</h4>
 <p>Do that! Random text with a couple of words. Random text with a couple of words. Random text with a couple of words. Random text with a couple of words. Random text with a couple of words.</p>
-<pre tabindex="0"><code>{(+⌿⍵}÷≢⍵}</code></pre>
+<pre tabindex="0"><code>{(+⌿⍵)÷≢⍵}</code></pre>
 </div>
 </div>
 
@@ -249,12 +250,12 @@ I&gt; They can have headers and multiple paragraphs, but they can also have all 
 </a>
 </div>
 <p>This:</p>
-<pre tabindex="0"><code>E&gt; Errors exists only to be made. Off we go!</code></pre>
+<pre tabindex="0"><code>E&gt; Errors exist only to be made. Off we go!</code></pre>
 <p>results in:</p>
 <div class="leanpub">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Error" width="20px" height="20px" viewBox="0 0 21 20" preserveAspectRatio="xMidYMid meet"><title>Error</title><g transform="translate(0,20) scale(0.1,-0.1)"fill="#000000" stroke="none"><path d="M0 180 c0 -11 9 -25 20 -32 26 -16 26 -28 0 -28 -11 0 -20 -4 -20 -10 0 -5 8 -10 18 -10 29 0 34 -12 9 -24 -12 -6 -23 -22 -25 -34 -4 -27 14 -29 21 -2 8 32 45 26 49 -7 2 -22 8 -28 28 -28 20 0 26 6 28 28 4 33 41 39 49 7 7 -27 25 -25 21 2 -2 12 -13 28 -25 34 -25 12 -20 24 9 24 10 0 18 5 18 10 0 6 -9 10 -20 10 -11 0 -20 3 -20 8 0 4 9 13 20 20 20 12 28 52 10 52 -5 0 -10 -6 -10 -14 0 -26 -21 -29 -44 -7 -12 12 -28 21 -36 21 -8 0 -24 -9 -36 -21 -23 -22 -44 -19 -44 7 0 8 -4 14 -10 14 -5 0 -10 -9 -10 -20z m124 -16 c29 -28 11 -104 -24 -104 -35 0 -53 76 -24 104 19 20 29 20 48 0z m-14 -134 c0 -5 -4 -10 -10 -10 -5 0 -10 5 -10 10 0 6 5 10 10 10 6 0 10 -4 10 -10z"/></g> </svg>
 <div>
-<p>Errors exists only to be made. Off we go!</p>
+<p>Errors exist only to be made. Off we go!</p>
 </div>
 </div>
 
@@ -287,7 +288,7 @@ I&gt; They can have headers and multiple paragraphs, but they can also have all 
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warning" width="20px" height="20px" viewBox="0 0 21 20" preserveAspectRatio="xMidYMid meet"><title>Warning</title><g transform="translate(0,20) scale(0.1,-0.1)" fill="#000000" stroke="none"><path d="M177 166 c-3 -8 -34 -18 -74 -25 -101 -17 -103 -19 -103 -52 0 -16 4 -29 9 -29 5 0 11 -10 13 -22 2 -19 10 -24 41 -26 28 -2 37 1 37 12 0 12 7 14 33 10 17 -4 37 -13 43 -20 21 -26 24 -15 24 76 0 82 -9 112 -23 76z m3 -80 l0 -44 -77 17 c-97 20 -104 40 -23 57 98 21 100 20 100 -30z m-105 -46 c3 -6 -3 -10 -14 -10 -12 0 -21 5 -21 10 0 6 6 10 14 10 8 0 18 -4 21 -10z"/></g></svg>
 <div>
 <h3>A word of warning</h3>
-<p>Using the LeanPub extensions heavily it unlikely to be a good idea.</p>
+<p>Using the LeanPub extensions heavily is unlikely to be a good idea.</p>
 </div>
 </div>
 
@@ -344,12 +345,12 @@ I&gt; They can have headers and multiple paragraphs, but they can also have all 
 <h2 data-id="Behind-the-scenes">Behind the scenes</h2>
 </a>
 </div>
-<p>All Leanpub extensions are converted into HTML independently from processing the main document. The HTML then replaces the Markdown as a one-line HTML block. If necessary additional empty lines are inserted in order to keep the rows in line with the original ones.</p>
+<p>All Leanpub extensions are converted into HTML independently from processing the main document. The HTML then replaces the Markdown as an HTML block. If necessary additional empty lines are inserted in order to keep the rows in line with the original ones.</p>
 <p>Because HTML blocks are left alone when the actual Markdown is processed that works pretty well. There is one downside however: since empty lines define the end of an HTML block, any empty lines within a LeanPub extension are converted into <code>&amp;nbsp;</code> which in HTML speak is a non-breakable space.</p>
-<p>As a side effect, multi-line code blocks loose their newline characters because the HTML is converted into a single line. For that reason <code>&lt;br&gt;</code> tags are inserted to preserve those newlines.</p>
-<p>This document refers to version 15.0 of <code>MarkAPL</code>.</p>
+<p>That includes empty lines in a code block within a LeanPub extension; all its other lines stay as they are.</p>
+<p>This document refers to version 16.0 of <code>MarkAPL</code>.</p>
 <p>Kai Jaeger ⋄ 2020-10-31</p>
-<p>Last Update: 2026-07-18</p>
+<p>Last Update: 2026-10-31</p>
 <div id="footnotes_div">
 <hr>
 <p><strong>Footnotes</strong></p>

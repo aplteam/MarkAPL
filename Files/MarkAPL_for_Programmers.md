@@ -622,9 +622,9 @@ Before reporting a bug please check carefully your Markdown. More often than not
 
 If you cannot work out why it goes wrong report it to me -- see the previous topic for how to report a problem.
 
-This document refers to version 15.0 of `MarkAPL`.
+This document refers to version 16.0 of `MarkAPL`.
 
-Kai Jaeger ⋄ Last update 2026-07-18
+Kai Jaeger ⋄ Last update 2026-10-31
 
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>
 

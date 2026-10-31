@@ -119,7 +119,7 @@ window.matchMedia("print").addEventListener("change", evt => {
 #### Level 4
 ##### Level 5
 ###### Level 6</code></pre>
-<p>Note that headers may contain only text and code but nothing else.</p>
+<p>Note that headers may contain text, code and images, but not links.</p>
 <p>Headers of level 1 and 2 can also be produced with <code>=</code> and <code>-</code>:</p>
 <pre tabindex="0"><code>This is a level 1 header
 ========================
@@ -193,7 +193,7 @@ This is a level 2 header
 </tr>
 </tfoot>
 </table>
-<p>Simplest possible table: one column, no header, no alignment, no footer:</p>
+<p>Simplest possible table: one column, no header, no alignment specified, no footer (cells holding just a number are right-aligned anyway):</p>
 <pre tabindex="0"><code>--|
 10|
 20|
@@ -223,7 +223,7 @@ This is a level 2 header
 <h2 data-id="Lists">4. Lists</h2>
 </a>
 </div>
-<p>List may start right after a paragraph. They break at two empty lines.</p>
+<p>Lists may start right after a paragraph. They break at two empty lines.</p>
 <div class="h_tag">
 <a href="#ordered-lists" id="ordered-lists" class="autoheader_anchor">
 <h3 data-id="Ordered-lists">4.1. Ordered lists</h3>
@@ -345,7 +345,7 @@ This is a level 2 header
 <pre tabindex="0"><code>- [X] APL
 - [ ] Cobol
 - [ ] Rust
-  - [ ] Go</code></pre>
+- [ ] Go</code></pre>
 <p>leads to this:</p>
 <ul class="checkboxes">
 <li class="checked">APL</li>
@@ -441,7 +441,7 @@ COBOL
   formatting **is** of course supported.</code></pre>
 <p>Notes:</p>
 <ul>
-<li>The footnote identifiers must be ASCII characters.</li>
+<li>A footnote identifier consists of upper case and lower case ASCII characters, digits, the underscore (<code>_</code>) and the APL characters <code>∆</code> and <code>⍙</code>. An empty identifier (<code>[^]:</code>) is rejected and reported.</li>
 <li>You can refer to this footnote with <code>[^footnote]</code> in your document.</li>
 </ul>
 <div class="h_tag">
@@ -468,11 +468,11 @@ COBOL
 <h3 data-id="Bold-and-italic">13.1. Bold and italic</h3>
 </a>
 </div>
-<p>The examples use the terms “bold” and “italic” though strictly speaking this is about getting <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> into the HTML. How <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> are actually displayed depends on the CSS styling, though the default styles of all browser make <code>&lt;em&gt;</code> look <em>italic</em> and <code>&lt;strong&gt;</code> <strong>bold</strong>, but you might well change this.</p>
+<p>The examples use the terms “bold” and “italic” though strictly speaking this is about getting <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> into the HTML. How <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> are actually displayed depends on the CSS styling, though the default styles of all browsers make <code>&lt;em&gt;</code> look <em>italic</em> and <code>&lt;strong&gt;</code> <strong>bold</strong>, but you might well change this.</p>
 <p>Examples</p>
 <p>This:</p>
 <pre tabindex="0"><code>A para can contain **bold**, *italic* and **_bold and italic_**.</code></pre>
-<p>result in this:</p>
+<p>results in this:</p>
 <p>A para can contain <strong>bold</strong>, <em>italic</em> and <strong><em>bold and italic</em></strong>.</p>
 <p><code>**</code> and <code>__</code> are interchangeable, and so are <code>*</code> and <code>_</code> with the exception that <code>*</code> and <code>**</code> can be used to highlight letters within a word while <code>_</code> and <code>__</code> cannot:</p>
 <ul>
@@ -488,9 +488,9 @@ COBOL
 <pre tabindex="0"><code>This `{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}` is an example.</code></pre>
 <p>Result:</p>
 <p>This <code>{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}</code> is an example.</p>
-<p>However, there is much more to this than that once you need to include one or more backticks <em>inside</em> the code; in short you have to enclose any code block between one more backticks then you want to show. For example, if you want to show two backticks:</p>
-<pre tabindex="0"><code>``` These are two (``) backticks```</code></pre>
-<p>This results in <code> These are two (``) backticks</code></p>
+<p>However, there is much more to this than that once you need to include one or more backticks <em>inside</em> the code; in short you have to enclose any code span between one more backticks than you want to show. For example, if you want to show two backticks:</p>
+<pre tabindex="0"><code>```These are two (``) backticks```</code></pre>
+<p>This results in <code>These are two (``) backticks</code></p>
 <p>Refer to the full documentation for details and other possible complications.</p>
 <div class="h_tag">
 <a href="#strike-through" id="strike-through" class="autoheader_anchor">
@@ -537,7 +537,7 @@ COBOL
 <tr>
 <td><code>...</code></td>
 <td>…</td>
-<td>ellipses</td>
+<td>ellipsis</td>
 </tr>
 <tr>
 <td><code>&lt;&lt;</code></td>
@@ -608,11 +608,11 @@ and without link text:
 [](https://github.com/aplteam/apltree)</code></pre>
 <p>Result:</p>
 <p>External links with <a href="https://github.com/aplteam/apltree" class="external_link">The APLTree library</a> and without link text: <a href="https://github.com/aplteam/apltree" class="external_link">https://github.com/aplteam/apltree</a></p>
-<p>Note that you must specify a protocol (“http://”, “https://”, “ftp://” etc), otherwise it is not going to be converted. However, if the link contains a <code>@</code> characters it is assumed to be an email address, and the link is converted to a “mailto:” link, so there is no need to specify anything but just the email address.</p>
+<p>Note that you must specify a protocol (“http://”, “https://”, “ftp://” etc), otherwise it is not going to be converted. However, if the link contains a <code>@</code> character it is assumed to be an email address, and the link is converted to a “mailto:” link, so there is no need to specify anything but just the email address.</p>
 <p>You can add a title as well as <a href="#special-attributes" class="bookmark_link">Special attributes</a> to an external link:</p>
-<pre tabindex="0"><code>[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to the APL wiki"{target="_blank"})</code></pre>
+<pre tabindex="0"><code>[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to GitHub"{target="_blank"})</code></pre>
 <p>This is the result:</p>
-<p><a href="https://github.com/aplteam/apltree" class="external_link" target="_blank" title="This link brings you to the APL wiki">The APLTree project on GitHub</a></p>
+<p><a href="https://github.com/aplteam/apltree" class="external_link" target="_blank" title="This link brings you to GitHub">The APLTree project on GitHub</a></p>
 <p>The title is shown when you hover with your mouse over the link.</p>
 <div class="h_tag">
 <a href="#automated-links" id="automated-links" class="autoheader_anchor">
@@ -629,12 +629,12 @@ and without link text:
 </div>
 <p>Since <code>MarkAPL</code> assigns automatically anchors to all headers you can establish a link with</p>
 <pre tabindex="0"><code>[{Link text}]({Caption})</code></pre>
-<p>You can link to such a header in the current document with a simplified syntax in case the link text <strong>is exactly</strong> the caption:</p>
+<p>You can link to such a header in the current document with a simplified syntax in case the link text <strong>is</strong> the caption (upper and lower case do not matter):</p>
 <pre tabindex="0"><code>Link to the [headers](#) section.</code></pre>
 <p>Do not use this <code>MarkAPL</code>-specific feature if your document will be rendered by other means than <code>MarkAPL</code>, most notably GitHub and the likes (ReadMe.md!) because that would not work.</p>
 <p>Link to the <a href="#headers" class="bookmark_link">Headers</a> section.</p>
 <p>Naturally it is important that every single header has a unique ID in order to make this work. Therefore <code>MarkAPL</code> converts any header to an ID. <code>MarkAPL</code> has quite a complex set of rules for how to do this. See <a href="http://download.aplteam.com/MarkAPL.html" class="external_link"><code>MarkAPL</code>'s full documentation</a> for details.</p>
-<p>If <code>MarkAPL</code> encounters the same header again then it will add a number to it in order to tell them apart. It will report this on <a href="http://download.aplteam.com/MarkAPL.html#report" class="external_link" target="_blank"><code>ns.report</code></a></p>
+<p>If <code>MarkAPL</code> encounters the same header again then it will add a number to it in order to tell them apart. It will report this on <a href="http://download.aplteam.com/MarkAPL_for_Programmers.html#report" class="external_link" target="_blank"><code>ns.report</code></a></p>
 <p>In such cases — which should be rare, really — it is a better idea to assign a unique ID via <a href="#special-attributes" class="bookmark_link">Special attributes</a>. Of course you must then use this ID when linking to that header, so the simplified syntax is not an option in such cases.</p>
 <p>Sometimes the header text does not really fit as link text. Overcome this by specifying:</p>
 <pre tabindex="0"><code>Link to the [headers](# "Link text") section.</code></pre>
@@ -652,10 +652,10 @@ and without link text:
 <p>Examples for definitions:</p>
 <pre tabindex="0"><code>[1]:      https://aplwiki.com
 [git]:    https://github.com "Linus' brain child"{target="_blank"}
-[vector]: http://vector.co.uk "The well-respected Journal of the British APL Association"</code></pre>
+[vector]: https://vector.org.uk "The well-respected Journal of the British APL Association"</code></pre>
 <p>You can use the IDs to inject the links into, say, a paragraph:</p>
 <pre tabindex="0"><code>This paragraph links to [][1], [][git] and [the APL Journal][vector].</code></pre>
-<p>This paragraph links to <a href="https://aplwiki.com" class="external_link">https://aplwiki.com</a>, <a href="https://github.com" class="external_link" title="Linus' brain child" target="_blank">Linus' brain child</a> and <a href="https://sites.google.com/site/baavector/" class="external_link" title="The once well-respected Journal of the British APL Association">The APL Journal</a>.</p>
+<p>This paragraph links to <a href="https://aplwiki.com" class="external_link">https://aplwiki.com</a>, <a href="https://github.com" class="external_link" title="Linus' brain child" target="_blank">Linus' brain child</a> and <a href="https://vector.org.uk" class="external_link" title="The once well-respected Journal of the British APL Association">The APL Journal</a>.</p>
 <p>Note that <a href="#special-attributes" class="bookmark_link">Special attributes</a> can be defined in the definition part but not the link part.</p>
 <div class="h_tag">
 <a href="#images" id="images" class="autoheader_anchor">
@@ -669,18 +669,19 @@ and without link text:
 <h2 data-id="Special-attributes">15. Special attributes</h2>
 </a>
 </div>
-<p>Sometimes one wants to assign special attributes to a certain element. Typical candidates are images, links and tables, although special attributes can assigned to most tags.</p>
+<p>Sometimes one wants to assign special attributes to a certain element. Typical candidates are images, links and tables, although special attributes can be assigned to most tags.</p>
 <p>This can be achieved by specifying those attributes by putting them to the right of the object in question, enclosed by curly brackets.</p>
 <p>For example, in order to specify width and height for an image, add a description and center both, image and description:</p>
-<pre tabindex="0"><code>![](http://download.aplteam.com/APL_Team_Dots.png {height="70" width="60" style="display:block;margin:auto;"})
-_The logo_ {style="text-align:center;font-size:70%;padding-top:0;margin-top:-5px;"}</code></pre>
+<pre tabindex="0"><code>![](http://download.aplteam.com/APL_Team_Dots.png {height="70" width="70" style="display:block;margin:auto;"})
+
+_The logo_ {style="text-align:center;font-size:60%;padding-top:0;margin-top:-5px;"}</code></pre>
 <p><img src="http://download.aplteam.com/APL_Team_Dots.png" height="70" width="70" style="display:block;margin:auto;" alt=""></p>
 <p style="text-align:center;font-size:60%;padding-top:0;margin-top:-5px;"><em>The logo</em></p>
 <p>Note that the first set of special attributes is assigned to the image as such, while the second set is assigned to the paragraph that comprises “The logo”.</p>
 <p>You can also assign class and ID to an object via this syntax:</p>
 <pre tabindex="0"><code>The logo
 {#logo .center .red}</code></pre>
-<p>This is how the resulting HTML code would look like:</p>
+<p>This is how the resulting HTML code would look:</p>
 <pre tabindex="0"><code>&lt;p id="logo" class="center red"&gt;The logo&lt;/p&gt;</code></pre>
 <p>Note that with links any special attributes must be part of the link definition. That means they must be specified to the left of the closing glyph, be it a <code>&gt;</code> or a <code>)</code>.</p>
 <div class="h_tag">
@@ -694,7 +695,7 @@ _The logo_ {style="text-align:center;font-size:70%;padding-top:0;margin-top:-5px
 <h3 data-id="Matrix2MarkdownList">16.1. Matrix2MarkdownList</h3>
 </a>
 </div>
-<p>If you have a matrix in APL then you can easily convert this into Markdown by calling the method <code>Matrix2MarkdownList</code>.</p>
+<p>If you have a matrix in APL then you can convert this into Markdown by calling the method <code>Matrix2MarkdownList</code>.</p>
 <p>Note that the matrix must have three columns:</p>
 <ol start="1">
 <li>List type. A 0 defines a bulleted list. Any positive integer starts an ordered list, and defines at the same time the starting point.</li>
@@ -705,7 +706,8 @@ _The logo_ {style="text-align:center;font-size:70%;padding-top:0;margin-top:-5px
 <pre tabindex="0"><code> m←''
  m,←⊂0 1 'Level 1 a bull'
  m,←⊂2 2 'Level 2 a num'
- m,←⊂2 2('Level 2 b num' '' 'Another para' '' '~~~' '{+⌿⍵}' '~~~')</code></pre>
+ m,←⊂2 2('Level 2 b num' '' 'Another para' '' '~~~' '{+⌿⍵}' '~~~')
+ m←↑m</code></pre>
 <div class="h_tag">
 <a href="#matrix2markdowntable" id="matrix2markdowntable" class="autoheader_anchor">
 <h3 data-id="Matrix2MarkdownTable">16.2. Matrix2MarkdownTable</h3>
@@ -763,7 +765,7 @@ Max|¯1|Foo</code></pre>
 <pre tabindex="0"><code>[data]:name='Kai Jaeger'
 [data]:dob=19310231</code></pre>
 <p><code>MarkAPL</code> itself does not take advantage of such data but you can by referring to it via <code>ns.data</code>.</p>
-<p>For details refer to the <a href="http://download.aplteam.com/MarkAPL.html#embedding-parameters-with" class="external_link"><code>MarkAPL</code> reference document</a>.</p>
+<p>For details refer to the <a href="http://download.aplteam.com/MarkAPL.html#data" class="external_link"><code>MarkAPL</code> reference document</a>.</p>
 <div class="h_tag">
 <a href="#inject-parameters" id="inject-parameters" class="autoheader_anchor">
 <h2 data-id="Inject-parameters">18. Inject parameters</h2>
@@ -780,8 +782,8 @@ Max|¯1|Foo</code></pre>
 <h2 data-id="Version">19. Version</h2>
 </a>
 </div>
-<p>This document refers to version 15.0 of <code>MarkAPL</code>.</p>
-<p>Kai Jaeger ⋄ Last update 2026-07-18</p>
+<p>This document refers to version 16.0 of <code>MarkAPL</code>.</p>
+<p>Kai Jaeger ⋄ Last update 2026-10-31</p>
 
 <script>
 

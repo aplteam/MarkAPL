@@ -1,5 +1,5 @@
 (
- '* 16.0.0 ⋄ 2026-10-29'
+ '* 16.0.0 ⋄ 2026-10-31'
  '  * Breaking change: `Init`, `MakeHTML_Doc` and `ConvertMarkdownFile` no longer change the parameter'
  '    namespace passed to them, so it can be reused for another document. Parameters established by'
  '    `Init` (including embedded ones) are available on `ns.parms`: pass that to `MakeHTML_Doc`.'

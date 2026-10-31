@@ -42,7 +42,7 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <div class="leanpub">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Information" width="20px" height="20px" viewBox="0 0 21 20" preserveAspectRatio="xMidYMid meet"><title>Information</title><g transform="translate(0,20) scale(0.1,-0.1)" fill="#000000" stroke="none"><path d="M0 100 l0 -100 105 0 105 0 0 100 0 100 -105 0 -105 0 0 -100z m190 0 l0 -80 -85 0 -85 0 0 80 0 80 85 0 85 0 0 -80z"/><path d="M90 140 c0 -5 7 -10 15 -10 8 0 15 5 15 10 0 6 -7 10 -15 10 -8 0 -15 -4 -15 -10z"/> <path d="M90 80 c0 -20 5 -30 15 -30 10 0 15 10 15 30 0 20 -5 30 -15 30 -10 0 -15 -10 -15 -30z"/></g></svg>
 <div>
-<p>Tatin comes with Dyalog 19.0 but needs to be activated with the <code>]activate</code> user command. In 18.2 it must be installed.</p>
+<p>Tatin comes with Dyalog 19.0, 20.0 and 21.0 but needs to be activated with the <code>]activate</code> user command. In 18.2 it must be installed.</p>
 </div>
 </div>
 
@@ -75,8 +75,13 @@ MyMarkdown←'# MarkAPL' 'All about **_MarkAPL_**'</code></pre>
 </div>
 <p>To convert Markdown into HTML, call the <code>Markdown2HTML</code> method:</p>
 <pre tabindex="0"><code>      (html ns)←MarkAPL.Markdown2HTML MyMarkdown
-      50↑∊html
-&lt;a id="markapl" class="autoheaderlink"&gt;&lt;h1&gt;MarkAPLstrong&gt;&lt;/p&gt;</code></pre>
+      ⍪html
+ &lt;div class="h_tag"&gt;
+ &lt;a href="#markapl" id="markapl" class="autoheader_anchor"&gt;
+ &lt;h1 data-id="MarkAPL"&gt;MarkAPL&lt;/h1&gt;
+ &lt;/a&gt;
+ &lt;/div&gt;
+ &lt;p&gt;All about &lt;strong&gt;&lt;em&gt;MarkAPL&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</code></pre>
 <p>Note that <code>Markdown2HTML</code> returns HTML and a namespace <code>ns</code>. The namespace contains, among other stuff, a variable <code>report</code> that might carry warnings and error reports. Ideally <code>report</code> is empty.</p>
 <p>This way of calling <code>Markdown2HTML</code> relies entirely on defaults. If you are not happy with those you must specify parameters in one of two ways:</p>
 <ul>
@@ -94,9 +99,9 @@ MyMarkdown←'# MarkAPL' 'All about **_MarkAPL_**'</code></pre>
       (html ns)←parms MarkAPL.Markdown2HTML MyMarkdown
       ⍪4↑html
  &lt;!DOCTYPE html&gt;
- &lt;html&gt;
+ &lt;html lang="en" style="scroll-behavior:smooth" &gt;
  &lt;head&gt;
- &lt;meta charset="utf-8"&gt;</code></pre>
+ &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</code></pre>
 <p>Setting <code>outputFilename</code> has the additional benefit of writing the HTML to that file.</p>
 <p>Note that <code>parms</code> is a namespace that stores default values. You can list them by calling <code>parms.∆List</code>.</p>
 <div class="h_tag">
@@ -108,9 +113,9 @@ MyMarkdown←'# MarkAPL' 'All about **_MarkAPL_**'</code></pre>
 <pre tabindex="0"><code>      (html ns)←MarkAPL.Markdown2HTML (⊂'[parm]:createFullHtmlPage=1'),MyMarkdown
       ⍪4↑html
  &lt;!DOCTYPE html&gt;
- &lt;html&gt;
+ &lt;html lang="en" style="scroll-behavior:smooth" &gt;
  &lt;head&gt;
- &lt;meta charset="utf-8"&gt;</code></pre>
+ &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</code></pre>
 <div class="h_tag">
 <a href="#documentation" id="documentation" class="autoheader_anchor">
 <h2 data-id="Documentation">2. Documentation</h2>
@@ -127,7 +132,7 @@ MyMarkdown←'# MarkAPL' 'All about **_MarkAPL_**'</code></pre>
 </div>
 <p>Please send comments, suggestions and bug reports to <a href="mailto:kai@aplteam.com" class="mailto_link">kai@aplteam.com</a></p>
 <p>Kai Jaeger ⋄ 2016-02-17</p>
-<p>Last update: 2026-07-18</p>
+<p>Last update: 2026-10-31</p>
 
 <script>
 
