@@ -22,9 +22,9 @@
 
 All sets include style definitions required by the LeanPub extensions.
 
-The screen style sheets have roughly 1000 lines, while the print style sheets contain have roughly 500 lines. The difference arises mainly from the inclusion of the "Normalize" project[^normalyze] in the screen definition, ensuring a consistent appearance across browsers.
+The screen style sheets have roughly 1000 lines, while the print style sheets contain roughly 500 lines. The difference arises mainly from the inclusion of the "Normalize" project[^normalyze] in the screen definition, ensuring a consistent appearance across browsers.
 
-When embedding style definitions into the HTML, comments and white spaces are removed, resulting in two lines for each style sheet. Combined, both style definitions occupy less than 12KB.
+When embedding style definitions into the HTML, comments and white spaces are removed, resulting in one line for each style sheet. Combined, both style definitions occupy roughly 16KB.
 
 
 ## Replace the MarkAPL style sheets
@@ -32,7 +32,7 @@ When embedding style definitions into the HTML, comments and white spaces are re
 You have two options for using your own style sheets:
 
 * Copy one of the provided style sheet sets and make necessary changes.
-* Create a new style sheet, add your changes and additions, then add it to either `screenCSS` or `printCSS`: these parameters might point to a single file, but they can also  point to multiple, comma-separated files. Ensure your style sheet is the last one so that in wins in case of a conflict.
+* Create a new style sheet, add your changes and additions, then add it to either `screenCSS` or `printCSS`: these parameters might point to a single file, but they can also  point to multiple, comma-separated files. Ensure your style sheet is the last one so that it wins in case of a conflict.
 
 For a completely different layout, choose the first option. For amendments or additions, use the second option.
 
@@ -55,18 +55,19 @@ Set the following parameters in the first lines of the HTML document you want to
 
 ~~~
 [parm]:linkToCSS    = 1
-[parm]:screenCSS    = '/pathToMyStyleSheetFolder/MySyles_screen.css'
-[parm]:printCSS     = '/pathToMyStyleSheetFolder/MySyles_print.css'
+[parm]:cssURL       = ''
+[parm]:screenCSS    = '/pathToMyStyleSheetFolder/MyStyles_screen.css'
+[parm]:printCSS     = '/pathToMyStyleSheetFolder/MyStyles_print.css'
 ~~~
 
-Note that `cssURL` is not defined and therefor empty because a) that's the default and b) both `screenCSS` as well as `printCSS` carry a full path.
+Note that `cssURL` is set to an empty vector because both `screenCSS` as well as `printCSS` carry a full path: by default `cssURL` points to the `Files/` folder in `homeFolder`.
 
 You can achieve the same _with_ `cssURL`:
 ~~~
 [parm]:linkToCSS    = 1
 [parm]:cssURL       = 'file:///pathToMyStyleSheetFolder'
-[parm]:screenCSS    = 'MySyles_screen.css'
-[parm]:printCSS     = 'MySyles_print.css'
+[parm]:screenCSS    = 'MyStyles_screen.css'
+[parm]:printCSS     = 'MyStyles_print.css'
 ~~~
 
 Don't forget that all `[parm]` lines must be defined at the top of the document in order to be recognized as a parameter definition. Lines starting with an APL lamp symbol (`⍝`) do not count.
@@ -79,7 +80,7 @@ When you now make changes to the CSS file then --- after pressing Ctrl+F5 --- th
 
 All modern browsers will give you access to their development tools, usually invoked via F12 or with a right-click on a particular area on the screen and then selecting "Inspect" or something similar. That gives you invaluable support when something does not work as you expect it to.
 
-W> Note that this will only work when the HTML is saved on disk with the Markdown
+W> Note that this will only work when the HTML is saved on disk.
 
 ### "Print" style sheets
 
@@ -88,7 +89,8 @@ In case something is not going to your liking, the development tools all modern 
 Having two different files for the CSS allows you to use the print style sheet temporarily for display purposes (screen) as shown here:
 
 ~~~
-[parm]:linkToCSS
+[parm]:linkToCSS=1
+[parm]:cssURL=''
 leanpub-start-insert
 [parm]:screenCSS='/pathToMyStyleSheetFolder/print.css'
 leanpub-end-insert
@@ -117,15 +119,15 @@ Most `<div>`s that are injected into the HTML by `MarkAPL` get either a class na
 |div#external_link_report |   
 |div#footnotes_div        |
 
-* All external (=non-bookmark) links in a document are printed at the end of the document --- but above any footnotes --- as a list under the header "Link report". They are embraced by a `<div>` with the class `external_link_report`.
+* If `reportLinks` is 1, all external (=non-bookmark) links in a document are printed at the end of the document --- but above any footnotes --- as a list under the header "Link report". They are embraced by a `<div>` with the ID `external_link_report`.
 
-* Footnotes go to the very end of a document. They are embraced by a `<div>` with the class `footnotes_div`.
+* Footnotes go to the very end of a document. They are embraced by a `<div>` with the ID `footnotes_div`.
 
 #### Link report
 
-If `reportLinks` is 1, all links are listed at the very end of the document (but before any footnotes) with their URLs and link text. These are embraced by a single `<div>` with the ID "external_link_collection". 
+If `reportLinks` is 1, all external links are listed at the very end of the document (but before any footnotes) with their URLs and link text. These are embraced by a single `<div>` with the ID "external_link_report" and the class "print_only", so the report shows only when the document is printed.
 
-`MarkAPL`'s own style sheets define styles for the contents of those `<div>`s, but you might have different ideas.
+`MarkAPL`'s own style sheets define styles for the footnotes but not for the link report; you might have different ideas.
 
 ### Class names and IDs assigned by `MarkAPL`
 
@@ -140,18 +142,18 @@ There are a few HTML elements that get a class name assigned by `MarkAPL` in ord
   class name "bookmark_link" assigned.
 * All external links get the class name "external_link" assigned.
 * All "mailto" links get the class name "mailto_link" assigned.
-* If `toc` is 1 then `MarkAPL` injects a table-of-contents into the HTML. The toc is embraced by a `<nav>` tag which, in order to make it styleable, and gets the id "main_nav" assigned.
+* If `toc` is not 0 then `MarkAPL` injects a table-of-contents into the HTML. The toc is embraced by a `<nav>` tag with the ID "main_nav" and the class "toc" in order to make it styleable.
 
 Naturally you must not use these class names for different purposes when defining your own CSS.
 
 
 ### Collapsibles
 
-Collapsibles have a `<summary>` and a `<details>` tags.
+A collapsible is a `<details>` tag that starts with a `<summary>` tag.
 
-Both are embraced by a `<div class="collapsible">` tag.
+It is embraced by a `<div class="collapsible">` tag.
 
-The `<details>` tag starts with an `<hr>` (inserted by `MarkAPL`) followed by whatever the user specified as details. All this (including the `<hr>`) is embraced by a `<div class="collapsible-content">`.
+The `<summary>` tag is followed by a `<div class="collapsible-content">`. That starts with an `<hr>` (inserted by `MarkAPL`) followed by whatever the user specified as details.
 
 
 ### Accordions
@@ -162,7 +164,7 @@ The Collapsibles are embraced by a ` <div class="accordion">` tag.
 
 Every collapsible inside the accordion is embraced by a `<div>` without an assigned class. 
 
-The `<details>` tags start with an `<hr>` (inserted by `MarkAPL`) followed by whatever the user specified as details. All this (including the `<hr>`) is embraced by a `<div class="accordion-content">`.
+In every `<details>` tag the `<summary>` tag is followed by a `<div class="accordion-content">`. That starts with an `<hr>` (inserted by `MarkAPL`) followed by whatever the user specified as details.
 
 
 
@@ -191,7 +193,7 @@ I> It's therefore better to assign the class `avoid_page_break` when appropriate
 
 There are a number of special cases which usually means that `<div>`s are added for easier styling.
 
-#### Collapsibles
+#### Structure of a collapsible
 
 * Any collapsible is embraced by a `<div>` with the class "collapsible"
 * Anything after the `<summary>` tag is also embraced by a `<div>` with the class "collapsible-content"
@@ -202,7 +204,7 @@ Example:
 <div class="collapsible">
     <details>
         <summary>
-            <p>...</p>
+            ...
         </summary>
         <div class="collapsible-content">
             <hr>
@@ -213,20 +215,21 @@ Example:
 ```
 
 
-#### Accordions
+#### Structure of an accordion
 
 Accordions are collapsibles defined in succession.
 
-Examples:
+Example:
 
 ```
 <div class="accordion">
     <div>
         <details>
             <summary>
-                <p>...</p>
+                ...
             </summary>
             <div class="accordion-content">
+                <hr>
                 <p>...</p>
             </div>
         </details>
@@ -234,9 +237,10 @@ Examples:
     <div>
         <details>
             <summary>
-                <p>...</p>
+                ...
             </summary>
             <div class="accordion-content">
+                <hr>
                 <p>...</p>
             </div>
         </details>
@@ -271,7 +275,7 @@ This would do the trick.
 
 You cannot see the table on screen but when you select "View HTML in default browser" from Meddy's "Edit" menu (or just press F10) in order to view this page and then do a print preview (at the time of writing this is a Chrome-only feature) you will actually see this table making an appearance.
 
-Note that assigning `.center` to the table is inherited by the table cells, there cell content is centered as well. If you do not want this you need to specify it per column. Watch out for the `:` in the row after the column headers:
+Note that assigning `.center` to the table is inherited by the table cells, so cell content is centered as well. If you do not want this you need to specify it per column. Watch out for the `:` in the row after the column headers:
 
 ~~~
 | Language | Comment |{.print_only .avoid_page_break .center}
@@ -285,7 +289,7 @@ Note that assigning `.center` to the table is inherited by the table cells, ther
 
 There are classes assigned automatically to some tags. This is caused by the fact that there is no selector available to catch them.
 
-### `<p>` in the first `<dd>` of a `<dll>`
+### `<p>` in the first `<dd>` of a `<dl>`
 
 There is no selector available at the time of writing (2018-02) that allows one to style the `<p>` in the first `<dd>` child of a `<dl>` (definition list).
 
@@ -295,8 +299,8 @@ Example:
 
 ~~~
 <dl>
-    <td>Foo</dt>
-    <dd class="first_dd"><p>This</p></dd>
+    <dt>Foo</dt>
+    <dd><p class="first_dd">This</p></dd>
     <dd><p>This</p></dd>
 </dl>
 ~~~
