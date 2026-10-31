@@ -34,6 +34,8 @@ Starting from version 3.6, `MarkAPL` has incorporated support for LeanPub extens
 
 Let's explore these extensions in detail.
 
+A LeanPub extension on the very first line of a document is not recognised.
+
 
 1. Highlighting Code
 -----------------
