@@ -1,0 +1,22 @@
+ R←Test_Header_048(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ A short bookmark link ("[Caption](#)") to a header with a custom ID ("{#xyz}") must point to that ID,
+⍝ for ATX and SeText headers, forwards and backwards; code is left alone, and a caption that is the ID
+⍝ of another header keeps pointing to that header.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.checkLinks←1
+ parms.verbose←0
+ md←'Forward [Some head](#) and [Setext Head](#).' '' '# Some head {#xyz}' '' '## Other' ''
+ md,←'Back [Some head](#), code `[Some head](#)`.' '' 'Setext Head {#MyID}' '-----------' ''
+ md,←'## Clash {#c1}' '' '## Clash' '' 'See [Clash](#).' '' '> Quoted [Some head](#)'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<p>Forward <a href="#xyz" class="bookmark_link">Some head</a> and <a href="#myid" class="bookmark_link">Setext Head</a>.</p>')∊ns.html
+ →T.PassesIf(⊂'<p>Back <a href="#xyz" class="bookmark_link">Some head</a>, code <code>[Some head](#)</code>.</p>')∊ns.html
+ →T.PassesIf(⊂'<p>See <a href="#clash" class="bookmark_link">Clash</a>.</p>')∊ns.html
+ →T.PassesIf(⊂'<p>Quoted <a href="#xyz" class="bookmark_link">Some head</a></p>')∊ns.html
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK

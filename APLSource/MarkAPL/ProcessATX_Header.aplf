@@ -21,6 +21,7 @@
      ns.html,←(0<≢anchor)/⊂'</a>'
      ns.html,←ns.parms.div_h_tag/⊂'</div>'
      ns.headers⍪←l bookmarkName_ c2''
+     ns RegisterCustomID(txt sa bookmarkName_)
      ns.headerLineNos,←⊃ns.lineNumbers
      ns.noOf←1
      ns←Drop ns

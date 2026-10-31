@@ -92,6 +92,8 @@
  '      ignored the second one, so the SubTOC lost its styling. The class names are now merged.'
  '    * A link reference without a definition ("[][typo]") was not reported, contrary to the documentation.'
  '      It is now reported when `checkLinks` is 1.'
+ '    * A short bookmark link ("[Some head](#)") to a header with a custom ID ("{#xyz}") pointed to'
+ '      "#some-head" rather than to "#xyz", and was reported as invalid.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
