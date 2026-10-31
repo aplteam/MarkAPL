@@ -181,7 +181,8 @@ The `<details>` tags start with an `<hr>` (inserted by `MarkAPL`) followed by wh
 |`.center`           |both  |Centers text                           |
 |`.left`             |both  |Aligns text to the left                |
 |`.right`            |both  |Aligns text to the right               |
-|`.hide`             |screen|Prevent the element from showing.      |
+|`.hide`             |both  |Prevent the element from showing.      |
+|`.print_only`       |screen|Show the element only when printing.   |
 |`.no_print`         |print |Prevent the element from printing.     |
 |`.avoid_page_break` |print |Avoid page breaks if possible          |
 |`.page_break_before`|print |Enforce a page break before current tag|
@@ -257,7 +258,7 @@ Let's assume that there is a table in your Markdown that should not show on scre
 printed without a page break, and the table should be centered; this can be easily achieved:
 
 ~~~
-| Language | Comment |{.hide .avoid_page_break .center}
+| Language | Comment |{.print_only .avoid_page_break .center}
 |----------|------------------|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |
@@ -265,13 +266,13 @@ printed without a page break, and the table should be centered; this can be easi
 
 This would do the trick. 
 
-| Language | Comment          |{.avoid_page_break .center}
+| Language | Comment          |{.print_only .avoid_page_break .center}
 |----------|------------------|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |
 
 
-| Language | Comment          |{.avoid_page_break .center}
+| Language | Comment          |{.print_only .avoid_page_break .center}
 |----------|:----------------:|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |
@@ -281,7 +282,7 @@ You cannot see the table on screen but when you select "View HTML in default bro
 Note that assigning `.center` to the table is inherited by the table cells, there cell content is centered as well. If you do not want this you need to specify it per column. Watch out for the `:` in the row after the column headers:
 
 ~~~
-| Language | Comment |{.no_display .avoid_page_break .center}
+| Language | Comment |{.print_only .avoid_page_break .center}
 |:----------|:------------------|
 | APL      | Excellent choice |
 | COBOL    | Oh dear          |

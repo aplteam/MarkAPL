@@ -344,6 +344,8 @@ div#footnotes_div {page-break-inside: avoid;}
 
 .no_print {display: none;}
 
+.hide {display: none;}
+
 .print {display: block;}
 
 .red {color: red;}
