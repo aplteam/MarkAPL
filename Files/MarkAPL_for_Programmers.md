@@ -494,7 +494,7 @@ Example:
  m,←⊂2 2 'Level 2 a num'
  m,←⊂2 2('Level 2 b num' '' 'Another para' '' '~~~' '{+⌿⍵}' '~~~')
  m,←⊂2 2 'Level 2 c num'
- md←MarkAPL.Matrix2MarkdownList⊃m
+ md←MarkAPL.Matrix2MarkdownList↑m
  ns←MarkAPL.Init''md
  ns←MarkAPL.Process ns
 ~~~

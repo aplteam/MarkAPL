@@ -592,7 +592,7 @@ There are helper methods available that are designed to help an APL programmer t
 
 ### Matrix2MarkdownList
 
-If you have a matrix in APL then you can easily convert this into Markdown by calling the method `Matrix2MarkdownList`.
+If you have a matrix in APL then you can convert this into Markdown by calling the method `Matrix2MarkdownList`.
 
 Note that the matrix must have three columns:
 
@@ -607,6 +607,7 @@ This is an example:
  m,←⊂0 1 'Level 1 a bull'
  m,←⊂2 2 'Level 2 a num'
  m,←⊂2 2('Level 2 b num' '' 'Another para' '' '~~~' '{+⌿⍵}' '~~~')
+ m←↑m
 ~~~
 
 ### Matrix2MarkdownTable
