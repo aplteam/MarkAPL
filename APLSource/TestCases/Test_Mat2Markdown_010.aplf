@@ -1,0 +1,21 @@
+ R←Test_Mat2Markdown_010(stopFlag batchFlag);⎕TRAP;md
+⍝ Any `|` outside code is escaped, no matter how many cells of the matrix hold one.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←MarkAPL.Matrix2MarkdownTable↑('a' 1)('b|c' 2)
+ →T.PassesIf(':-|-:' 'a|1' 'b\|c|2')≡md
+
+ md←MarkAPL.Matrix2MarkdownTable↑('a|x' 1)('b|c' 2)
+ →T.PassesIf(':-|-:' 'a\|x|1' 'b\|c|2')≡md
+
+ md←MarkAPL.Matrix2MarkdownTable↑('a|x' 1)('b|c' 2)('d|e' 3)
+ →T.PassesIf(':-|-:' 'a\|x|1' 'b\|c|2' 'd\|e|3')≡md
+
+ md←MarkAPL.Matrix2MarkdownTable↑('a|x' 1)('`b|c`' 2)('d|e' 3)
+ →T.PassesIf(':-|-:' 'a\|x|1' '`b|c`|2' 'd\|e|3')≡md
+
+ md←MarkAPL.Matrix2MarkdownTable↑('a' 1)('b' 2)
+ →T.PassesIf(':-|-:' 'a|1' 'b|2')≡md
+
+ R←T._OK
