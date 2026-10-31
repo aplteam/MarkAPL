@@ -29,9 +29,9 @@ Because of its advantages over HTML and because the rules are easy to learn, Mar
 
 ### Is there a Markdown standard?
 
-Yes and no. The original implementation by John Gruber had no specification at all, just a Perl script and test cases. Unfortunately, it was also quite buggy. Gruber has not put work into developing his brainchild. Some consider the original Markdown therefore abandonware[^abandon].
+Yes and no. The original implementation by John Gruber had no specification at all, just a Perl script and test cases. Unfortunately, it was also quite buggy. Gruber has not put any further work into developing his brainchild. Some consider the original Markdown therefore abandonware[^abandon].
 
-Because of the bugs, some ambiguities and the lack of much-needed features, several flavours of an enhanced Markdown evolved, the most important ones being [Git-flavoured Markdown][git], [Markdown Extra][markdown_extra] and [PanDoc's Markdown][pandoc].
+Because of the bugs, some ambiguities and the lack of much-needed features, several flavours of an enhanced Markdown evolved, the most important ones being [GitHub-flavoured Markdown][git], [Markdown Extra][markdown_extra] and [PanDoc's Markdown][pandoc].
 
 
 ### What is MarkAPL?
@@ -74,7 +74,7 @@ Compatibility, features, bugs
 * In front of the fencing characters there might be zero or up to three space characters. However, when a code block is part of a list item then those space characters have special meaning, and there might also be more than just three of them.
 
 * HTML blocks that must end with a closing tag should **not have** anything after
-  the closing `>` on that very line: it would be ignored.
+  the closing `>` on that very line: it would not be processed as Markdown, or even be lost in case of a `<pre>` block.
 
 * Note that `\` is considered an escape character **only** when there is
   something to escape to the right of the backslash character, otherwise the `\` will survive untouched.
@@ -92,7 +92,7 @@ Compatibility, features, bugs
   You still get a `<p>` tag around something that actually belongs to the list item but only **after** the initial text. This is called a sub-paragraph. See [Lists](#) for details.
 
 * According to the Markdown specification a list following a paragraph must be
-  separated from the paragraph by a blank line. The reason for this rule is probably that in  rare circumstances one might start a list accidentally.
+  separated from the paragraph by a blank line. The reason for this rule is probably that in rare circumstances one might start a list accidentally.
 
   Experience has shown however that users are way more likely to wonder why a list they intended to start straight after the end of a paragraph doesn't. For that reason `MarkAPL` does **not** require a blank line between the end of a paragraph and the first list item of a list.
 
@@ -111,7 +111,7 @@ Compatibility, features, bugs
 
 * An APLer is used to double any quotes inside a text vector. That does _not_ work for backticks! If you need to show backticks in inline code see [Inline code (verbatim)](#) for details.
 
-* Until version 12.0 HTML tags within paragraphs etc. survived untouched. Since version 12.0 `MarkAPL` is fully compliant with the "standard" in this respect, meaning that in order to write about HTML you must put the HTML code between backticks (making it inline code) or mark it as a code block with fencing.
+* Well-formed HTML tags within paragraphs etc. survive untouched, only a stray `<` is escaped. That means that in order to write about HTML you must put the HTML code between backticks (making it inline code) or mark it as a code block with fencing.
 
 #### Not implemented
 
@@ -123,7 +123,7 @@ Compatibility, features, bugs
 * According to the CommonMark specification a tag like `<div>` can have a line
   break in between and will still be recognized as a tag. Not only seems this to have very little value, it decreases readability. Therefore this is not implemented in `MarkAPL`.
 
-* A list item can contain paragraphs, code blocks and sub-lists but nothing else.
+* A list item can contain paragraphs, code blocks, tables, blockquotes and sub-lists but nothing else.
 
 * A definition list (also called description list) can only contain keys --- `<dt>` --- and definitions (or descriptions) --- `<dd>` --- but nothing else. In particular it cannot contain any block level elements like lists and code blocks.
 
@@ -193,7 +193,7 @@ Compatibility, features, bugs
 * `MarkAPL` parameters can be embedded into a document - see [embedded
   parameters](#Embedding parameters with `[parm]:`) for details.
 
-* Using `*` and `**` inside words. While `_` and  `__` are ignored when part of a word, you can use `*` and `**` inside a word. This was introduced in version 7.0.0
+* Using `*` and `**` inside words. While `_` and `__` are ignored when part of a word, you can use `*` and `**` inside a word. This was introduced in version 7.0.0
 
   Examples: `As*ter*isks` leads to As*ter*isks and `Un_der_scores` to Un_der_scores while `As**ter**isks` leads to As**ter**isks and `Un__der__scores` to Un__der__scores.
 
@@ -211,15 +211,15 @@ Compatibility, features, bugs
 
   For details refer to [Collapsibles and accordions](# "Collapsibles and accordions").
 
-* A LeanPub encoding directive like `{:: encoding="utf-8" /}` needs to go into the first line of any Markdown document. `MarkAPL` ignores such a line, meaning that any `[parms]:` definitions (see [embedded parameters](#Embedding parameters with `[parm]:`)) are unaffected by this although they are expected to start at the top of any Markdown document as well.
+* A LeanPub encoding directive like `{:: encoding="utf-8" /}` needs to go into the first line of any Markdown document. `MarkAPL` ignores such a line, meaning that any `[parm]:` definitions (see [embedded parameters](#Embedding parameters with `[parm]:`)) are unaffected by this although they are expected to start at the top of any Markdown document as well.
 
-  Note that this directive has nothing to do with the so-called LeanPub extensions which are discussed next. A encoding directive is useful only when you want to publish on the [LeanPub publishing platform](https://leanpub.com/) and need to specify the encoding explicitly.
+  Note that this directive has nothing to do with the so-called LeanPub extensions which are discussed next. An encoding directive is useful only when you want to publish on the [LeanPub publishing platform](https://leanpub.com/) and need to specify the encoding explicitly.
 
 * LeanPub extensions
 
-  Since version 3.6 `MarkAPL` recognizes and processes the so-called LeanPub extension which are discussed in a separate document. These extensions allow the author to emphasize particular lines in code blocks and inject asides as well as messages: errors, warnings, tips and more.
+  Since version 3.6 `MarkAPL` recognizes and processes the so-called LeanPub extensions which are discussed in a separate document. They must be switched on by setting the parameter `leanpubExtensions` to 1 because it defaults to 0. These extensions allow the author to emphasize particular lines in code blocks and inject asides as well as messages: errors, warnings, tips and more.
 
-  The set of CSS style sheets `MarkAPL` is coming with rules for these extensions, but this can of course be changed to your liking by using a tailor-made style sheet.
+  The set of CSS style sheets `MarkAPL` comes with rules for these extensions, but this can of course be changed to your liking by using a tailor-made style sheet.
 
   LeanPub extensions can be useful in a document whether you want to publish on the LeanPub platform or not.
 
@@ -245,14 +245,14 @@ The following table categorizes the different markups into "Original", "Extra", 
 
 | Name                      | Original  | Extra   | Pandoc    | MarkAPL |{.page_break_before}
 |:--------------------------|:---------:|:-------:|:---------:|:-------:|
-| Abbreviations             |           |         |    X      |    X    |
+| Abbreviations             |           |   X     |    X      |    X    |
 | Automated links           |   X       |   X     |    X      |    X    |
 | Blockquotes               |   X       |   X     |    X      |    X    |
 | Calling APL functions     |           |         |           |    X    |
 | Code blocks (indented)    |   X       |   X     |    X      |  Never! |
 | Code blocks (fenced)      |           |   X     |    X      |    X    |
-| Definition lists          |   X       |   X     |    X      |    X    |
-| Footnotes                 |   X       |   X     |    X      |    X    |
+| Definition lists          |           |   X     |    X      |    X    |
+| Footnotes                 |           |   X     |    X      |    X    |
 | Headers                   |   X       |   X     |    X      |    X    |
 | HTML blocks               |   X       |   X     |    X      |    X    |
 | HR (horizontal rule)      |   X       |   X     |    X      |    X    |
@@ -266,7 +266,7 @@ The following table categorizes the different markups into "Original", "Extra", 
 | Loose/tight lists         |   X       |   X     |    X      |         |
 | Markdown inside HTML      |           |   X     |    X      |         |
 | Paragraphs                |   X       |   X     |    X      |    X    |
-| Tables                    |   X       |   X     |    X      |    X    |
+| Tables                    |           |   X     |    X      |    X    |
 | Table footers             |           |         |           |    X    |
 | Table of contents (TOC)   |           |         |    X      |    X    |
 | Sub TOCs                  |           |         |           |    X    |
@@ -283,7 +283,7 @@ Notes:
 
 * The implementation of [Definition lists](#) comes with some restrictions; see there.
 
-* Special attributes got introduced by Extra Markdown, and they are partly supported in Pandoc but they are not part of the CommonMark specification. However, they are recognized by `MarkAPL` with a syntax that is slightly different from other implementations. This makes it much less probable that the user needs to escape any `{` and `}` characters at the cost of compatibility.
+* Special attributes got introduced by Markdown Extra, and they are partly supported in Pandoc but they are not part of the CommonMark specification. However, they are recognized by `MarkAPL` with a syntax that is slightly different from other implementations. This makes it much less probable that the user needs to escape any `{` and `}` characters at the cost of compatibility.
 
 * Regarding the LeanPub extension see the separate document "LeanPubExtensions.html".
 
@@ -295,7 +295,7 @@ You may add check boxes with either `- [⎵]⎵` (the space between the two brac
 
 A line must start with either of them but might also have up to three leading spaces.
 
-Apart from the check box such a line is an ordinary  paragraph.
+Apart from the check box such a line is an ordinary paragraph.
 
 Examples --- this:
 
@@ -323,7 +323,7 @@ leads to this:
 
 This is just a specially styled un-ordered list.
 
-Note that `MarkAPL` adds the class name "checkbox" to the `<ul>`.
+Note that `MarkAPL` adds the class name "checkboxes" to the `<ul>`, and the class name "checked" to the `<li>` of any ticked item.
 
 
 #### Collapsibles and accordions
@@ -342,7 +342,7 @@ This leads to this:
 
 A collapsible must start with a single line that starts with `!>⎵` and at least one line that starts with `=>⎵`, but may have more such lines; the `⎵` character represents a space here.
 
-In fact almost anything might go into those lines: lists, code blocks, definition lists, headers, horizontal rulers but no collapsibles. The summary on the other hand only accepts headers and inline markup.
+In fact almost anything might go into those lines: lists, code blocks, definition lists, headers, horizontal rulers and even collapsibles. The summary on the other hand only accepts headers and inline markup.
 
 Accordions are just two or more collapsibles in succession. Those are styled slightly differently, making them appear as a single object.
 
@@ -418,7 +418,7 @@ This is the resulting HTML:
 Abbreviations can be defined anywhere in the document. This is the syntax:
 
 ~~~
-*[HTML] Hyper Text Markup Language
+*[HTML]: Hyper Text Markup Language
 ~~~
 
 All occurrences of "HTML" within the Markdown document --- except those marked as code --- are then marked up like this:
@@ -428,7 +428,7 @@ All occurrences of "HTML" within the Markdown document --- except those marked a
 Therefore this:
 
 ~~~
-*[Abbreviations]: Text is marked up with the `<abbr>` tag
+*[Abbreviations]: Text is marked up with the <abbr> tag
 ~~~
 
 should show the string "Text is marked up with the `<abbr>` tag" when you hover over the word "Abbreviations".
@@ -440,7 +440,7 @@ Notes:
 * Any leading and trailing spaces in the title will be removed.
 * What is within the square brackets is case sensitive.
 * You may use any Unicode characters belonging to the Unicode "letter"
-  category plus `+-_= /&` (plus, minus, underscore, equal, space, slash and ampersand).
+  category, digits, plus `+-_=. /&` (plus, minus, underscore, equal, dot, space, slash and ampersand).
 
 
 #### Blockquotes
@@ -449,8 +449,8 @@ Markdown --- and therefore `MarkAPL` --- uses the `>` character for block quotin
 
 ~~~
 > This is a blockquote with one paragraph. Lorem ipsum dolor sit amet,
-> consec tetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-> Vestibulum enim wisi, _viverra_ nec, fringilla **in** risus.
+> consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
+> Vestibulum enim wisi, viverra nec, fringilla **in** risus.
 >
 > Donec sit amet nisl. Aliquam `(+/⍵)÷⍴,⍵` semper ipsum sit amet velit. Suspendisse
 > id sem consectetuer libero luctus adipiscing.
@@ -487,7 +487,7 @@ This is the result:
 
 > This is a **lazy** blockquote with two paragraphs. Lorem ipsum dolor sit amet,
 consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-Vestibulum enim wisi, viverra nec, fringilla **in**.
+Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
 
 > Second para.
 
@@ -520,7 +520,7 @@ Alternatively you can use the Markdown Extra specification with three --- or mor
 
 <pre>
 ~~~
-This is a another block ...
+This is another block ...
 of code!
 ~~~
 </pre>
@@ -545,14 +545,14 @@ Notes:
   This results in this HTML code:
 
   ~~~
-  <pre class="language-apl"><code>+⌿</code></pre>
+  <pre class="language-apl" tabindex="0"><code>+⌿</code></pre>
   ~~~
 * The closing fence must carry at least as many fencing characters as the opening line did.
 * Code blocks may also (after any info string) have [Special attributes](#); see there for details.
 * You cannot mix ```` ``` ```` and `~~~`: when a code block is opened with three backticks then it can be closed only by three backticks.
 
   But that also means that you can put three tilde characters on display within a code block that was opened with three backticks, and vice versa.
-* By default all code blocks come with a "Copy-to-clipboard" button. If you don't want this you can switch this off by setting `copyToClipboardBtn` to 0. However, setting this parameter always affects **all** code blocks in a document.
+* By default all code blocks come with a "Copy-to-clipboard" button. If you don't want this you can switch this off by setting `copy2ClipboardBtn` to 0. However, setting this parameter always affects **all** code blocks in a document.
 
 
 ##### Code: the `<pre>` tag
@@ -578,7 +578,7 @@ There is no other way since assigning a [special attribute](#Special-attributes)
 This assigns the attributes _not_ to the `<pre>` tag but to the inner `<code>` tag:
 
 ~~~
-<pre><code id="foo">
+<pre tabindex="0"><code id="foo">
 ...
 </code></pre>
 ~~~
@@ -602,11 +602,11 @@ Last but one line
 
 #### Definition lists (description lists)
 
-Definition lists are made of terms and definitions of these terms, much like a dictionary. If there is a blank line between the term and the definition then the definition is enclosed between a `<p>` tag. However, if there are sub-definitions (see below) then all definitions are enclosed by `<p>` tags.
+Definition lists are made of terms and definitions of these terms, much like a dictionary. If there is a blank line between the term and the definition then the definition is enclosed in a `<p>` tag. However, if there are sub-definitions (see below) then all definitions are enclosed by `<p>` tags.
 
 A definition can span more than one paragraph, but they must be indented by as many spaces as there are in front of the ":" (maximum of three) plus two for the colon itself and the following space to be recognized as being a definition. Such sub-definitions are always enclosed between `<p>` tags.
 
-Definition lists break at two consecutive empty lines or anything that is neither a term and not indented according to the rules that define a definition. Having the two empty lines in place to break a definition list is recommended because it's faster and more readable.
+Definition lists break at two consecutive empty lines or anything that is neither a term nor indented according to the rules that define a definition. Having the two empty lines in place to break a definition list is recommended because it's faster and more readable.
 
 Between the left margin and the colon there may be up to 3 spaces. After the colon there must be exactly one space.
 
@@ -645,9 +645,9 @@ Term 1
      but only in the Markdown
 
 Term 2
-    : Another definition
+   : Another definition
 
-    : Additional information
+   : Additional information
 ~~~
 
 This is the result:
@@ -671,10 +671,10 @@ The resulting HTML:
 ~~~
 <dl>
 <dt>Term 1</dt>
-<dd><p>The definition</p></dd>
+<dd><p class="first_dd">The definition</p></dd>
 <dd><p>More information that spans over three lines but only in the Markdown</p></dd>
 <dt>Term 2</dt>
-<dd>Another definition</dd>
+<dd><p class="first_dd">Another definition</p></dd>
 <dd><p>Additional information</p></dd>
 </dl>
 ~~~
@@ -802,13 +802,13 @@ Note that you may have trailing `#` characters as well, but they are simply igno
 
 ##### Headers and bookmarks
 
-By default `MarkAPL` automatically embraces headers (`<h\{number\}>`) by bookmark anchors. Use `parms.bookmarkLink` (default: 6 = all levels) to change this: setting this to 0 suppresses this feature altogether. You can also assign a number lesser than 6. For example, assigning 3 means that all headers of level 1, 2 and 3 are embraced by bookmark anchors while headers of level 4, 5 and 6 are not.
+By default `MarkAPL` automatically embraces headers (`<h\{number\}>`) by bookmark anchors. Use `parms.bookmarkLink` (default: 6 = all levels) to change this: setting this to 0 suppresses this feature altogether. You can also assign a number less than 6. For example, assigning 3 means that all headers of level 1, 2 and 3 are embraced by bookmark anchors while headers of level 4, 5 and 6 are not.
 
 Note that both ID and HREF are assigned the same value. That allows the user to make any header the first line by just clicking at it.
 
-Though the `<a>` tag surrounding any `<h1>` etc. tag is useful it also poses a problem: assigning `page-break: avoid` to any `<h{number}>` tag in the CSS might not prevent an unwanted break because it will then break after the `<a>` tag which is not any better from a user's point of view.
+Though the `<a>` tag surrounding any `<h1>` etc. tag is useful it also poses a problem: assigning `page-break-after: avoid` to any `<h{number}>` tag in the CSS might not prevent an unwanted break because it will then break after the `<a>` tag which is not any better from a user's point of view.
 
-For that reason headers and their associated `<a>` tags are surrounded by `<div class="h_tag"`. That way the `page-break: avoid` can be assigned to the `<div>` which will prevent the unwanted page break. If you don't want that `<div>` for some reason you can achieve that by assigning 0 to the [div_h_tag](#) parameter.
+For that reason headers and their associated `<a>` tags are surrounded by `<div class="h_tag">`. That way the `page-break-after: avoid` can be assigned to the `<div>` which will prevent the unwanted page break. If you don't want that `<div>` for some reason you can achieve that by assigning 0 to the [div_h_tag](#) parameter.
 
 
 The names of the bookmarks are constructed automatically according to this set of rules:
@@ -820,9 +820,9 @@ The names of the bookmarks are constructed automatically according to this set o
 * Remove backticks around code.
 * Remove HTML entities; those might have been injected into the document by recursive calls to `MarkAPL`, for example in order to process a blockquote.
 * Replace all spaces and newlines with hyphens.
-* ~~Convert all alphabetic characters to lower case.~~
+* Convert all alphabetic characters to lower case unless [`lowercaseID`](#) is 0.
 
-  With version 3.9 this was changed. The reason is that although CSS selectors are case insensitive, HTML attributes **are not**!
+  Note that although CSS selectors are case insensitive, HTML attributes **are not**!
 * Remove everything from the left until the first digit or ASCII letter or `∆`
   or `⍙` or `⎕` is found (identifiers may not begin with a hyphen).
 * If nothing is left by then, use the identifier `section`.
@@ -833,12 +833,14 @@ Example:
 
 The caption "`Second level-2 "Header!"`" becomes "`second-level-2-header`".
 
-This is the result with `parms.bookmarkLink←1`:
+This is the result with the default value of `parms.bookmarkLink`:
 
 ~~~
-<a id="second-level-2-header" class="autoheader_anchor"
-<h2>Second level-2 "Header!"</h2>
+<div class="h_tag">
+<a href="#second-level-2-header" id="second-level-2-header" class="autoheader_anchor">
+<h2 data-id="Second-level-2-Header">Second level-2 “Header!”</h2>
 </a>
+</div>
 ~~~
 
 Note that the class `autoheader_anchor` is automatically assigned to all bookmark links. This allows the link to be styled via CSS.
@@ -846,7 +848,9 @@ Note that the class `autoheader_anchor` is automatically assigned to all bookmar
 With `parms.bookmarkLink←0` however it is just this:
 
 ~~~
-<h1>Second level-2 "Header!"</h1>
+<div class="h_tag">
+<h2>Second level-2 “Header!”</h2>
+</div>
 ~~~
 
 ##### Headers and special attributes
@@ -874,7 +878,7 @@ Note that `MarkAPL`'s ability to inject a table-of-contents is not harmed by an 
 
 ##### Headers with leading spaces
 
-No matter how you defines headers, they may have between zero and up to three leading spaces.
+No matter how you define headers, they may have between zero and up to three leading spaces.
 
 
 ##### Examples for all levels
@@ -895,7 +899,7 @@ It is perfectly legal to have HTML blocks in a Markdown document, but be aware t
 
 For details refer to [][commonmark_on_html_blocks].
 
-Beginning with version 12.0 of `MarkAPL` you can inject HTML tags anywhere in you Markdown, rendering HTML blocks far less important than before that. It might still have its uses because Markdown markup *within* an HTML block is not converted by `MarkAPL`.
+Beginning with version 12.0 of `MarkAPL` you can inject HTML tags anywhere in your Markdown, rendering HTML blocks far less important than before that. It might still have its uses because Markdown markup *within* an HTML block is not converted by `MarkAPL`.
 
 An HTML block must start with a `<` in the first column. In other words, a line that starts with a space character can never become an HTML block.
 
@@ -938,7 +942,7 @@ This is a paragraph
 
 However, note that "will be ignored" will _not_ make it into the final document.
 
-Until version 12, the most important syntax is when you want to have an opening tag like a `<div>` and a corresponding `</div>` around some Markdown stuff. For simplicity let's assume that it is just a paragraph with a single word: "foo" in bold.
+Until version 12, the most important syntax was when you want to have an opening tag like a `<div>` and a corresponding `</div>` around some Markdown stuff. For simplicity let's assume that it is just a paragraph with a single word: "foo" in bold.
 
 An HTML block must always start with either `<` or `</`:
 
@@ -1089,15 +1093,15 @@ Some rules apply for `<em>` and `<strong>` alike:
   _
 
 Within a word, inline markup with `_` is ignored while `*` is honoured. This is because `_` may well appear in words but `*` won't.
-Therefore `Not i_tali_c` survives verbatim (Not i_tali_c) while `I*tali*c` results in Ii*tali*c. Same for `St__ro__ng` (St__ro__ng) and `St**ro**ng` (St**ro**ng).
+Therefore `Not i_tali_c` survives verbatim (Not i_tali_c) while `I*tali*c` results in I*tali*c. Same for `St__ro__ng` (St__ro__ng) and `St**ro**ng` (St**ro**ng).
 
 With the aforementioned exception all examples that use `*` are valid for `_`, and for `__` and `**` accordingly.
 
 Note that you can always escape either `*` or `_` with a backslash, therefore `\___Word__\_` results in \___Word__\_ (the underscores are not emphasized) while `__\_Word\___` would result in __\_Word\___ (the underscores are both emphasized; note that this might not be obvious depending on the font or font size).
 
-###### Emphasize with `<em>`
+###### Emphasize with `<strong>` {#emphasize-with-strong}
 
-To mark some text as `<em>` you can enclose that text either with `**` or with `__` (two underscores).
+To mark some text as `<strong>` you can enclose that text either with `**` or with `__` (two underscores).
 
 Therefore the following two lines have the same effect:
 
@@ -1111,9 +1115,9 @@ This is the result in both cases:
 This is an **ordinary** paragraph.
 
 
-###### Emphasize with `<strong>` {#emphasize-with-strong}
+###### Emphasize with `<em>`
 
-To mark some text as `<strong>` you can enclose that text either with `*` or with `_` (single underscore).
+To mark some text as `<em>` you can enclose that text either with `*` or with `_` (single underscore).
 
 Therefore the following two lines have the same effect:
 
@@ -1227,7 +1231,7 @@ This is the outcome: ```` {+/⍳≢⍵} `` ⌹ ``` --- no inline code at all.
 
   A single double quote (") however is simply shown as is.
 
-* Three dots (`...`) are exchanged against an ellipses: ...
+* Three dots (`...`) are exchanged against an ellipsis: ...
 * Three hyphens (`---`) are exchanged against ---.
 
   This is called an em dash: a dash with the length of the character `m`.
@@ -1295,9 +1299,9 @@ Because external links are often injected "as is" --- meaning that they actually
 <https://github.com/aplteam/MarkAPL>
 ~~~
 
-That results is this link: <https://github.com/aplteam/MarkAPL>: the link text and the URL are identical.
+That results in this link: <https://github.com/aplteam/MarkAPL>: the link text and the URL are identical.
 
-Note that you **must** specify a protocol (http://, https://, ftp://...), here, otherwise it is **not** treated as an automated link.
+Note that you **must** specify a protocol (http://, https://, ftp://...) here, otherwise it is **not** treated as an automated link.
 
 There is one exception: since version 5.0.0 you can use this for "mailto:" links. Since the `@` character makes it an email address no protocol needs to be specified, therefore this:
 
@@ -1318,7 +1322,7 @@ creates this HTML:
 
 Bookmark links are defined by a leading `#`. This character tells that the link points to somewhere in the same document.
 
-The text of a bookmark link must be compiled of one or more of `⎕D,⎕A,⎕C ⎕A`: All digits and all letters of the ASCII characters set, lowercase or uppercase. The APL characters `∆`, `⍙` and `⎕` are allowed as well, so `[⎕SE](#)` and `[SE](#)` point to different headers.
+The text of a bookmark link must be compiled of one or more of `⎕D,⎕A,⎕C ⎕A`: All digits and all letters of the ASCII characters set, lowercase or uppercase, the underscore and the hyphen; blanks become hyphens. The APL characters `∆`, `⍙` and `⎕` are allowed as well, so `[⎕SE](#)` and `[SE](#)` point to different headers.
 
 Notes:
 
@@ -1345,7 +1349,7 @@ Given this header:
 `MarkAPL` transforms this automatically into
 
 ~~~
-this-is-really-chapter-5-2
+this-is--chapter-5-2
 ~~~
 
 according to the set of rules explained at [Headers and bookmarks](#).
@@ -1353,7 +1357,7 @@ according to the set of rules explained at [Headers and bookmarks](#).
 To link to this header you can therefore say:
 
 ~~~
-[Link to chapter 5-2](#this-is-really-chapter-5-2)
+[Link to chapter 5-2](#this-is--chapter-5-2)
 ~~~
 
 and that would work indeed.
@@ -1383,7 +1387,7 @@ Note that external and internal links differ in how they make use of a string be
 
 ##### Link references
 
-Link references are defined by `[ID]: url "alt text"`. Note that "alt text" is optional and therefore may be empty or even absent. You may also add [Special attributes](#): `[ID]: url "alt text"{target:"_blank"}`. There might be a space between the colon and the URL or not.
+Link references are defined by `[ID]: url "alt text"`. Note that "alt text" is optional and therefore may be empty or even absent. You may also add [Special attributes](#): `[ID]: url "alt text"{target="_blank"}`. There might be a space between the colon and the URL or not.
 
 Such definitions can appear anywhere in the document.
 
@@ -1459,7 +1463,7 @@ This on the other hand does **not** work:
 The reason is simple:
 
 * In the first expression the backticks are removed before the contents between `[`
-  and `]`, and the remaining content is converted into a link but also still marked up with `<pre>` and `<code>`.
+  and `]`, and the remaining content is converted into a link but also still marked up with `<code>`.
 * The second statement is treated like code. No links then: it is taken
   verbatim.
 
@@ -1489,7 +1493,7 @@ If your lists comprise just short single sentences then you will find lists easy
 
 ##### General rules
 
-1. Lists start with a line were the first non-space character is either one of `-+*` for a bulleted list or a digit followed either by a dot (`.`) or a parenthesis (`)`) and a space for an ordered list. This is called the list marker.
+1. Lists start with a line where the first non-space character is either one of `-+*` for a bulleted list or a digit followed either by a dot (`.`) or a parenthesis (`)`) and a space for an ordered list. This is called the list marker.
 
    However, in case [`markdownStrict`](#) is 1 (default is 0) then a list requires a blank line before the first line that
    will become the first list item.
@@ -1499,9 +1503,9 @@ If your lists comprise just short single sentences then you will find lists easy
    Note that this makes life often easier because pretty much everybody assumes that one can start a list straight away after
    a paragraph.
 
-   Watch out, this can backfire: if your insert line breaks into a paragraph by pressing the `<enter>` key, and a line within a paragraph happens to start with a number followed by a dot and a space then this **starts a list**. Same for a line that starts with an asterisk followed by a space.
+   Watch out, this can backfire: if you insert line breaks into a paragraph by pressing the `<enter>` key, and a line within a paragraph happens to start with a number followed by a dot and a space then this **starts a list**. Same for a line that starts with an asterisk followed by a space.
 
-   In real life however this a) happens rarely and b) people are way more likely to want to start a list when it doesn't. That's why `MarkAPL` is taking this approach.
+   In real life however this: a) happens rarely and b) people are way more likely to want to start a list when it doesn't. That's why `MarkAPL` is taking this approach.
 
 1. A list definition --- including all sub lists --- breaks at two consecutive
    empty lines.
@@ -1552,14 +1556,14 @@ If your lists comprise just short single sentences then you will find lists easy
 
 Note that these rules differ from the original Markdown specification (which are inconsistent) and CommonMark (which are consistent but very complex).
 
-Originally `MarkAPL` attempted to implement the CommanMark rules. However, the first bug reports all referred to list problems, and only one was a true bug. Everything else was caused by misunderstanding those very complex rules. Therefore, starting with version 1.3.0, `MarkAPL` now has its own ---  simpler and still consistent --- set of rules. With these easier to understand rules everything can be achieved but wrapping the content of a list item into a `<p>` tag.
+Originally `MarkAPL` attempted to implement the CommonMark rules. However, the first bug reports all referred to list problems, and only one was a true bug. Everything else was caused by misunderstanding those very complex rules. Therefore, starting with version 1.3.0, `MarkAPL` now has its own ---  simpler and still consistent --- set of rules. With these easier to understand rules everything can be achieved but wrapping the content of a list item into a `<p>` tag.
 
 **A word of warning:** getting the number of space characters wrong --- in particular for sub-paragraphs, images, tables, blockquotes and/or code blocks --- is the most common reason for unexpected results. You are advised to use a monospace font since this makes it much easier to spot such problems, or to avoid them in the first place.
 
 
 ##### Bulleted lists
 
-Bulleted --- or unordered --- lists can be marked by an asterisk (`*`), a plus (`+`) or a minus (`-`). There might by zero to three space characters between the left margin and the list marker. There might be any number of space characters between the list marker and the beginning of the contents.
+Bulleted --- or unordered --- lists can be marked by an asterisk (`*`), a plus (`+`) or a minus (`-`). There might be zero to three space characters between the left margin and the list marker. There might be any number of space characters between the list marker and the beginning of the contents.
 
 Note that for nesting you need to have at least one more space to the left of the list marker per additional level. Although you can choose the number of spaces freely items that are supposed to end up on the same level must have the same number of leading spaces, otherwise results become unpredictable.
 
@@ -1593,9 +1597,9 @@ This results in this:
 
 ##### Ordered lists
 
-An ordered list must start with a digit followed by a dot (`.`) or a parentheses (`)`) and one or more space characters. The digit(s) in the first row define the starting point. For the remaining rows any digit will do. Note that some browsers cannot deal with more than 9 digits, so that's the limit.
+An ordered list must start with a digit followed by a dot (`.`) or a parenthesis (`)`) and one or more space characters. The digit(s) in the first row define the starting point. For the remaining rows any digit will do. Note that some browsers cannot deal with more than 9 digits, so that's the limit.
 
-There might by zero to three space characters between the left margin and the list marker. There might be any number of space characters between the list marker and the beginning of the contents.
+There might be zero to three space characters between the left margin and the list marker. There might be any number of space characters between the list marker and the beginning of the contents.
 
 Example:
 
@@ -1779,7 +1783,7 @@ A table must be separated from other stuff by empty lines.
 
 Table rows are defined by having at least one un-escaped pipe symbol. You may however add a leading and/or a trailing pipe symbol if you wish so. Many consider this to be more readable.
 
-Note that this is a `MarkAPL` enhancement: in ordinary Markdown the definition of a table also requires a header and a devider between the header and the data rows. Therefore this is a minimum table in ordinary Markdown:
+Note that this is a `MarkAPL` enhancement: in ordinary Markdown the definition of a table also requires a header and a divider between the header and the data rows. Therefore this is a minimum table in ordinary Markdown:
 
 ```
 Col a   | Col b
@@ -1790,11 +1794,10 @@ data 1a | data 1b
 This is a minimum table in `MarkAPL`:
 
 ```
---------|--------
 data 1a | data 1b
 ```
 
-Note that one-column tables can only be constructed with either a leading or a trailing un-escape pipe symbol, or both:
+Note that one-column tables can only be constructed with either a leading or a trailing un-escaped pipe symbol, or both:
 
 ```
 One Col|
@@ -2023,7 +2026,7 @@ C:\\~\myfile
 
 #### Reserved names (CSS)
 
-There are a few HTML elements that get a class name assigned by `MarkAPL` in order to tell them apart from other HML elements for easier styling. However, this is discussed in a separate document "Styles.html".
+There are a few HTML elements that get a class name assigned by `MarkAPL` in order to tell them apart from other HTML elements for easier styling. However, this is discussed in a separate document "Styles.html".
 
 
 #### Special attributes
@@ -2052,7 +2055,7 @@ Notes:
   missing `=` or an odd number of `"` etc. then it's not going to become a special attribute definition but ordinary data; that means it will show in the document.
 * Although for ordinary links special attributes can be assigned, for links
   using a link reference this is not supported. However, for the link reference definition as such special attributes *can* be assigned.
-* For sub-TOCs the syntax is `<<SubTOC {.centerin}>>`. The space is redundant.
+* For sub-TOCs the syntax is `<<SubTOC {.centering}>>`. The space is redundant.
 
 
 ##### Assigning a class name
@@ -2097,7 +2100,7 @@ CSS styling directives are possible as well:
 It is of course possible to put it all together:
 
 ~~~
-* list item {#myid style="font-family:'APL385 Unicode'" .class1 .class2 target="_blank"}'
+* list item {#myid style="font-family:'APL385 Unicode'" .class1 .class2 target="_blank"}
 ~~~
 
 Note that you cannot put double-quotes around the name of the font family here because double-quotes are already used to determine the definition of the "style" attribute. Therefore you *must* use single quotes in this instance.
@@ -2179,9 +2182,9 @@ Notes:
 
 #### Sub topics
 
-By inserting `<<SubTopic>>` (case insensitive) one can insert a table of contents for a sub topic. This can be useful in order to avoid overloading the principle table of contents. Note that this document has several such SubTOCs embedded.
+By inserting `<<SubTOC>>` (case insensitive) one can insert a table of contents for a sub topic. This can be useful in order to avoid overloading the principal table of contents. Note that this document has several such SubTOCs embedded.
 
-You can only insert SubTOCs when the [`toc`](#toc) parameter is 1.
+You can only insert SubTOCs when the [`toc`](#toc) parameter is not 0.
 
 SubTOCs can have [Special attributes](#) assigned to them.
 
@@ -2215,7 +2218,7 @@ This defines parameters specific to this document.
 
 Rules:
 
-* The part of the document that is considered to embed parameters ends with either two consecutive empty lines or a line that does not start with neither `[parm]:` or `⍝`.
+* The part of the document that is considered to embed parameters ends with either two consecutive empty lines or a line that starts with neither `[parm]:` nor `⍝`.
 * It follows that you may inject single blank lines and any number of lines that start with the APL lamp (`⍝` meaning "Comment") symbol without breaking the parameter definition.
 
 Notes:
@@ -2224,7 +2227,7 @@ Notes:
   therefore they cannot be overwritten unless you set the [ignoreEmbeddedParms](#"`ignoreEmbeddedParms`") parameter to 1.
 * The `[parm]` part is case insensitive.
 * All embedded parameters are collected on `ns.embeddedParms` (APL programmers only).
-* You cannot have comments on a line defining an embedded parameter but you might have comment lines between `[parm]:` definition lines.
+* You cannot have comments on a line defining an embedded parameter (that is reported) but you might have comment lines between `[parm]:` definition lines.
 
 
 ### Parameters
@@ -2274,7 +2277,7 @@ Boolean. The default depends on `debug`. If this is 1 the `Process` method check
 
 #### collapsibleTOC
 
-This was removed in version 12.0. If its defined it has no effect.
+This was removed in version 12.0. If it's defined it has no effect.
 
 With version 12.0 every main TOC is collapsible.
 
@@ -2329,7 +2332,7 @@ For what happens when it is `¯1` see the [outputFilename](#) parameter.
 
 Holds the web address or folder that is expected to host the two CSS files needed for screen and print.
 
-Defaults to `homeFolder`, but when `screenCSS` is not found there then it defaults to a folder `Files` in the `homeFolder`.
+Defaults to `⎕NULL` which means that a folder `Files` in the `homeFolder` is used. If `screenCSS` and `printCSS` carry a full path then you must set this to an empty vector.
 
 
 #### debug
@@ -2345,22 +2348,20 @@ Note that this parameter influences the defaults of a number of other parameters
 
 Headers (`<h1>` to `<h6>` tags) are surrounded by an `<a>` tag. That allows a user to make a particular header the first line in its window by simply clicking at it.
 
-It has an unwanted effect as well: assigning `page-break: avoid` to any `<h{number}>` tag might not prevent a break because it will then break after the `<a>` tag, and because there is no parent selector in CSS we cannot style the `<a>` so that is does not do this when part of a header.
+It has an unwanted effect as well: assigning `page-break-after: avoid` to any `<h{number}>` tag might not prevent a break because it will then break after the `<a>` tag, and because there is no parent selector in CSS we cannot style the `<a>` so that it does not do this when part of a header.
 
-For that reason headers are surrounded by a `<div>` tag with class="h_tag". That allows to define `page-break: avoid` for the `<div>`, and it will all work as expected.
+For that reason headers are surrounded by a `<div>` tag with class="h_tag". That allows to define `page-break-after: avoid` for the `<div>`, and it will all work as expected.
 
 However, there are situations when you might not want this div. By setting `div_h_tag` --- which defaults to 1 --- to 0 you can prevent this from happening.
 
 
 #### enforceEdge
 
-This defaults to:
+Boolean that defaults to 1. It injects this as the very first `<meta>` tag in the header:
 
 ~~~
-      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 ~~~
-
-This will become the very first `<meta>` tag in the header.
 
 This should only have an effect when the page created by `MarkAPL` is displayed by Microsoft's Webbrowser COM (or ActiveX) control. This control uses the oldest version of IE on any given machine by default. Instead one can specify any IE or even Edge, Microsoft's latest browser at the time of writing, and that's exactly what the above statement does.
 
@@ -2379,21 +2380,10 @@ Note that any tags added by the `head` parameter are injected **after** any sub 
 
 #### homeFolder
 
+This points to the folder where the documents and the default CSS files live, in a sub-folder `Files`.
 
-This points to the folder where MarkAPL.html and MarkAPL_CheatSheet.html and the default CSS files live. If this is not set then `MarkAPL` tries to find it:
+When `MarkAPL` was loaded as a [Tatin](https://github.com/aplteam/Tatin "Link to Tatin on GitHub") package this defaults to `TatinVars.HOME`, otherwise to an empty vector. In the latter case you might need to set `homeFolder`, otherwise some functionality might not work.
 
-1. First it checks whether `MarkAPL` was loaded as a Tatin package. If that's the case then the parent space's name is `_tatin`, and it carries a variable `∆HOME` that points to where the `files/` folder lives which contains the documents required.
-1. Next it tries to find the two HTML files in the current directory.
-1. Next it tries to find them in a sub-folder `Files\` within the current
-   directory.
-1. Next it investigates whether `MarkAPL` was loaded with SALT. If so it
-   tries to find those files from the folder SALT has loaded the script from.
-1. Finally it tries to find them in a sub-folder `Files\` within the SALT
-   source folder.
-1. If that fails `homefolder` is set to the current directory. However, that means that some functionality might not work.
-   It might be better to set `homeFolder` in such cases.
-
-Note that with version 9.3 the search strategy for the home folder has changed: now `MarkAPL` first checks whether `MarkAPL` is a [Tatin](https://github.com/aplteam/Tatin "Link to Tatin on GitHub") package.
 
 #### ignoreEmbeddedParms
 
@@ -2402,14 +2392,14 @@ Boolean that defaults to 0. If you want to overrule any embedded parameters then
 
 #### imageURL
 
-No default. If you load all your images from the same folder on the same host then rather specifying these bits of information over and over again for all images you can specify the URL they are going to be loaded from just once on `imageURL`. The images can then refer just the the image name as such.
+No default. If you load all your images from the same folder on the same host then rather than specifying these bits of information over and over again for all images you can specify the URL they are going to be loaded from just once on `imageURL`. The images can then refer just the image name as such.
 
-You may still define an image as a full URL, pointing either to a resource on the web or a local file, in which case `imageuRL` would be ignored.
+You may still define an image as a full URL, pointing either to a resource on the web or a local file, in which case `imageURL` would be ignored.
 
 
 #### inputFilename
 
-If the Markdown you want to process lives in a file rather than the workspace then you can pass an empty vector as right argument to the `Process` method and specify `parms.inputFilename` instead.
+If the Markdown you want to process lives in a file rather than the workspace then you can pass an empty vector as right argument to the `Markdown2HTML` method and specify `parms.inputFilename` instead.
 
 
 #### javaScript
@@ -2462,7 +2452,7 @@ If you wish to use this parameter for other purposes than playing with CSS then 
 
 #### lowercaseID
 
-By default both the `id` and `href` parameters are now lowercased in case they point to an internal anchor (`#`). You can prevent this by setting the parameter `lowercaseID` to 1.
+Boolean that defaults to 1: both the `id` and `href` parameters are lowercased in case they point to an internal anchor (`#`). You can prevent this by setting the parameter `lowercaseID` to 0.
 
 
 #### markdownStrict
@@ -2491,7 +2481,7 @@ There is also the special case of lines that start with the APL lamp symbol (`�
 
 #### noCSS
 
-Boolean that defaults to 0. If you don't want to have any CSS at all the set this to 1. This is most likely used in test cases only.
+Boolean that defaults to 0. If you don't want to have any CSS at all then set this to 1. This is most likely used in test cases only.
 
 
 #### numberHeaders
@@ -2507,7 +2497,7 @@ An integer or integer vector that defaults to 0, meaning that headers are not nu
 
 Note that this is relevant only to APL Programmers.
 
-Defaults to an empty vector. If specified the HTML will be written to this file by the `MarkDown2HTML` method; refer to the "MarkAPL for programmers" document for details.
+Defaults to an empty vector. If specified the HTML will be written to this file by the `Markdown2HTML` and the `ConvertMarkdownFile` method; refer to the "MarkAPL for programmers" document for details.
 
 Note that in case [`createFullHtmlPage`](#) is not a Boolean but `¯1` (that's the default value which stands for "undefined") then the setting of `outputFilename` defines what is created from the Markdown:
 
@@ -2533,7 +2523,7 @@ However, the user does not have the means to see the URL of any external link. `
 
 #### reportLinksCaption
 
-String that defaults to "Link report:". This is placed above the list of all links (see `reportLinks`).
+String that defaults to "Link report". This is placed above the list of all links (see `reportLinks`).
 
 
 #### saveHTML
@@ -2558,6 +2548,11 @@ If specified this parameter overwrites the user's preferences in Meddy.
 
 The name of the CSS file (or several CSS files separated by commata) for the screen. Defaults to `Classic_screen.css` since version 16.0. If this is empty no CSS for viewing purposes is injected or linked to.
 
+#### smoothScrolling
+
+Boolean that defaults to 1. It adds `style="scroll-behavior:smooth"` to the `<html>` tag of a fully fledged HTML page, so that a browser scrolls rather than jumps to a bookmark.
+
+
 #### startHeaderNoWith
 
 Integer that defaults to 1. It means that in case [numberHeaders](#) is on, the first number is 1.
@@ -2573,7 +2568,7 @@ Boolean that defaults to 1. If you want to suppress sub TOCs no matter whether t
 When set to 0 then any strings `<<SubTOC>>` are removed from the Markdown before processing it. This is mainly needed in order to suppress SubTOCs in blockquotes: those are processed by `MarkAPL` recursively, and you don't want to have any SubTocs injected into a blockquote.
 
 Notes: a `<<SUBTOC>>` definition must ...
-* stand in its own.
+* stand on its own.
 * start at the left edge
 
 Note that in case [toc](#) is 0 then no sub topics are inserted, no matter what the actual setting of `subTocs` is.
@@ -2581,7 +2576,7 @@ Note that in case [toc](#) is 0 then no sub topics are inserted, no matter what 
 
 #### syntaxSugar
 
-Boolean that defaults to 1. Set this to 0 if you don't want `MarkAPL` carry out the operations that are associated with syntactical sugar. That means not exchanging...
+Boolean that defaults to 1. Set this to 0 if you don't want `MarkAPL` to carry out the operations that are associated with syntactical sugar. That means not exchanging...
 
 * `...` by ellipses.
 * `---` by em-dashes. You may or you may not have blanks around them.
@@ -2628,8 +2623,6 @@ Notes:
 #### tocCaption
 
 Defaults to "Table of contents". Set this to any character vector you want to appear as header of the TOC. `tocCaption` will be ignored in case `toc` is 0.
-
-Note that this parameter has an effect only when the CSS is injected. Linked CSS must be prepared accordingly.
 
 
 #### `tocShowCaption`
@@ -2702,7 +2695,7 @@ Kai Jaeger ⋄ 2026-07-18
 [^abandon]: Wikipedia definition of abandonware:<br><https://www.wikiwand.com/en/Abandonware>
 [^commonmark]: The CommonMark specification:<br><http://spec.commonmark.org/>
 
-*[Abbreviations]: Text is marked up with the `<abbr>` tag
+*[Abbreviations]: Text is marked up with the <abbr> tag
 
 ⍝ Links:
 [cheatsheet]: http://download.aplteam.com/MarkAPL_CheatSheet.html "The MarkAPL cheatsheet"{target="_blank"}

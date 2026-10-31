@@ -628,7 +628,7 @@ Kai Jaeger ⋄ Last update 2026-07-18
 
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>
 
-*[Abbreviations]: Text is marked up with the `<abbr>` tag
+*[Abbreviations]: Text is marked up with the <abbr> tag
 
 
 
