@@ -1,0 +1,24 @@
+ R←Test_Links_051(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ A link reference without a definition stays as it is and is reported when `checkLinks` is 1, but not
+⍝ twice, and not for a valid one inside a blockquote (the recursive call does not know the definitions).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.checkLinks←1
+ parms.verbose←0
+ md←'[fire]: https://github.com/aplteam/Fire "Fire"' '' 'a [][typo] b and [][fire]' '' '> quote [][fire] and [q][typo2]'
+ md,←'' '* item [][fire]' '' 'code `[][typo3]`' '' 'again [][typo]'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<p>a [][typo] b and <a href="https://github.com/aplteam/Fire" class="external_link" title="Fire">Fire</a></p>')∊ns.html
+ →T.PassesIf(⊂'<p>quote <a href="https://github.com/aplteam/Fire" class="external_link" title="Fire">Fire</a> and [q][typo2]</p>')∊ns.html
+ →T.PassesIf(⊂'<li>item <a href="https://github.com/aplteam/Fire" class="external_link" title="Fire">Fire</a></li>')∊ns.html
+ →T.PassesIf ns.report≡'Link reference not found: [][typo]' 'Link reference not found: [q][typo2]'
+
+ parms.checkLinks←0
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 0=≢ns.report
+
+ R←T._OK

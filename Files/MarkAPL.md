@@ -1435,8 +1435,8 @@ then "Fire's home page on GitHub" would become the link text.
 Notes:
 
 * In case of a typo in the link definition --- meaning that `MarkAPL` cannot find a corresponding
-  link reference --- the text will appear "as is" in the final document but the failing reference
-  will also be reported on `ns.report` (APL programmers only).
+  link reference --- the text will appear "as is" in the final document. When [`checkLinks`](#) is 1
+  the failing reference is also reported on `ns.report` (APL programmers only).
 * [Special attributes](#) can be assigned to the link reference definition but not to the link itself.
 
 
@@ -2264,7 +2264,7 @@ Boolean. The default depends on `debug`. For example, if this is 1 the `Process`
 
 This parameter is of interest only to APL programmers.
 
-Boolean. The default depends on `debug`. If this is 1 the `Process` method checks the internal (bookmark) links and reports any problems on `ns.report` (APL programmers only).
+Boolean. The default depends on `debug`. If this is 1 the `Process` method checks the internal (bookmark) links and link references (`[text][id]`) and reports any problems on `ns.report` (APL programmers only).
 
 
 #### collapsibleTOC

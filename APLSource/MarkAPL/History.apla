@@ -88,6 +88,8 @@
  '      reported, and the line is treated as a paragraph.'
  '    * A SubTOC with a user-defined class ("<<SubTOC {.foo}>>") got two "class" attributes; browsers'
  '      ignored the second one, so the SubTOC lost its styling. The class names are now merged.'
+ '    * A link reference without a definition ("[][typo]") was not reported, contrary to the documentation.'
+ '      It is now reported when `checkLinks` is 1.'
  '* 15.0.0 ⋄ 2026-07-18'
  '  * Two new style sheets added: "Modern" and "Classic".'
  '  * " ==mark this== " is now converted into " <mark>mark this</mark> ". '
