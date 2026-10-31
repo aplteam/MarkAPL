@@ -76,7 +76,7 @@ Result:
 |=|=|=|
 |Total|| 21674 |
 
-Simplest possible table: one column, no header, no alignment, no footer:
+Simplest possible table: one column, no header, no alignment specified, no footer (cells holding just a number are right-aligned anyway):
 
 ~~~
 --|
@@ -100,7 +100,7 @@ Notes:
 
 ## Lists
 
-List may start right after a paragraph. They break at two empty lines.
+Lists may start right after a paragraph. They break at two empty lines.
 
 ### Ordered lists
 
@@ -238,7 +238,7 @@ You may add check boxes with either `- [ ] ` (the space between the two brackets
 - [X] APL
 - [ ] Cobol
 - [ ] Rust
-  - [ ] Go
+- [ ] Go
 ```
 
 leads to this:
@@ -247,7 +247,7 @@ leads to this:
 - [X] APL
 - [ ] Cobol   
 - [ ] Rust 
-   - [ ] Go
+- [ ] Go
     
 
 ## Collapsibles and accordions
@@ -342,7 +342,7 @@ Everything that is not identified as something else is considered a paragraph.
 
 ### Bold and italic
 
-The examples use the terms "bold" and "italic" though strictly speaking this is about getting `<em>` and `<strong>` into the HTML. How `<em>` and `<strong>` are actually displayed depends on the CSS styling, though the default styles of all browser make `<em>` look *italic* and `<strong>` **bold**, but you might well change this.
+The examples use the terms "bold" and "italic" though strictly speaking this is about getting `<em>` and `<strong>` into the HTML. How `<em>` and `<strong>` are actually displayed depends on the CSS styling, though the default styles of all browsers make `<em>` look *italic* and `<strong>` **bold**, but you might well change this.
 
 Examples
 
@@ -352,7 +352,7 @@ This:
 A para can contain **bold**, *italic* and **_bold and italic_**.
 ~~~
 
-result in this:
+results in this:
 
 A para can contain **bold**, *italic* and **_bold and italic_**.
 
@@ -373,13 +373,13 @@ Result:
 
 This `{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}` is an example.
 
-However, there is much more to this than that once you need to include one or more backticks _inside_ the code; in short you have to enclose any code block between one more backticks then you want to show. For example, if you want to show two backticks:
+However, there is much more to this than that once you need to include one or more backticks _inside_ the code; in short you have to enclose any code span between one more backticks than you want to show. For example, if you want to show two backticks:
 
 ```
-``` These are two (``) backticks```
+```These are two (``) backticks```
 ```
 
-This results in ``` These are two (``) backticks```
+This results in ```These are two (``) backticks```
 
 Refer to the full documentation for details and other possible complications.
 
@@ -401,7 +401,7 @@ Available options:
 | `--`   | --      | n-dash
 | `(c)`  | (c)     | copyright
 | `(tm)` | (tm)    | trade mark
-| `...`  | ...     | ellipses
+| `...`  | ...     | ellipsis
 | `<<`   | <<      | Guillemets
 | `>>`   | >>      | Guillemets
 | `==>`  | ==>     | Right arrow
@@ -461,18 +461,18 @@ External links with
 and without link text: 
 [](https://github.com/aplteam/apltree)
 
-Note that you must specify a protocol ("http://", "https://", "ftp://" etc), otherwise it is not going to be converted. However, if the link contains a `@` characters it is assumed
+Note that you must specify a protocol ("http://", "https://", "ftp://" etc), otherwise it is not going to be converted. However, if the link contains a `@` character it is assumed
 to be an email address, and the link is converted to a "mailto:" link, so there is no need to specify anything but just the email address.
 
 You can add a title as well as [Special attributes](#) to an external link:
 
 ~~~
-[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to the APL wiki"{target="_blank"})
+[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to GitHub"{target="_blank"})
 ~~~
 
 This is the result:
 
-[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to the APL wiki"{target="_blank"})
+[The APLTree project on GitHub](https://github.com/aplteam/apltree "This link brings you to GitHub"{target="_blank"})
 
 The title is shown when you hover with your mouse over the link.
 
@@ -494,7 +494,7 @@ Since `MarkAPL` assigns automatically anchors to all headers you can establish a
 [{Link text}]({Caption})
 ~~~
 
-You can link to such a header in the current document with a simplified syntax in case the link text **is exactly** the caption:
+You can link to such a header in the current document with a simplified syntax in case the link text **is** the caption (upper and lower case do not matter):
 
 ~~~
 Link to the [headers](#) section.
@@ -507,7 +507,7 @@ Link to the [Headers](#) section.
 Naturally it is important that every single header has a unique ID in order to make this work. Therefore `MarkAPL` converts any header to an ID. `MarkAPL` has quite a complex set of rules for how to do this. See [`MarkAPL`'s full documentation](http://download.aplteam.com/MarkAPL.html) for details.
 
 If `MarkAPL` encounters the same header again then it will add a number to it in order to tell them apart.  It will report this on 
-[`ns.report`](http://download.aplteam.com/MarkAPL.html#report{target="_blank"})
+[`ns.report`](http://download.aplteam.com/MarkAPL_for_Programmers.html#report {target="_blank"})
 
 In such cases --- which should be rare, really --- it is a better idea to assign a unique ID via [Special attributes](#). Of course you must then use this ID when linking to that header, so the simplified syntax is not an option in such cases.
 
@@ -554,15 +554,16 @@ Note that [Special attributes](#) can be defined in the definition part but not 
 
 ## Special attributes
 
-Sometimes one wants to assign special attributes to a certain element. Typical candidates are images, links and tables, although special attributes can assigned to most tags.
+Sometimes one wants to assign special attributes to a certain element. Typical candidates are images, links and tables, although special attributes can be assigned to most tags.
 
 This can be achieved by specifying those attributes by putting them to the right of the object in question, enclosed by curly brackets.
 
 For example, in order to specify width and height for an image, add a description and center both, image and description:
 
 ~~~
-![](http://download.aplteam.com/APL_Team_Dots.png {height="70" width="60" style="display:block;margin:auto;"})
-_The logo_ {style="text-align:center;font-size:70%;padding-top:0;margin-top:-5px;"}
+![](http://download.aplteam.com/APL_Team_Dots.png {height="70" width="70" style="display:block;margin:auto;"})
+
+_The logo_ {style="text-align:center;font-size:60%;padding-top:0;margin-top:-5px;"}
 ~~~
 
 ![](http://download.aplteam.com/APL_Team_Dots.png {height="70" width="70" style="display:block;margin:auto;"})
@@ -578,7 +579,7 @@ The logo
 {#logo .center .red}
 ~~~
 
-This is how the resulting HTML code would look like:
+This is how the resulting HTML code would look:
 
 ~~~
 <p id="logo" class="center red">The logo</p>
@@ -651,7 +652,7 @@ You can inject key/value pairs into a Markdown document with this syntax:
 
 `MarkAPL` itself does not take advantage of such data but you can by referring to it via `ns.data`. 
 
-For details refer to the [`MarkAPL` reference document](http://download.aplteam.com/MarkAPL.html#embedding-parameters-with).
+For details refer to the [`MarkAPL` reference document](http://download.aplteam.com/MarkAPL.html#data).
 
 ## Inject parameters
 
