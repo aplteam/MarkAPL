@@ -57,7 +57,7 @@ For a complete list see the next chapter.
 
 ### Preconditions
 
-`MarkAPL` needs Dyalog APL Unicode version 18.0 or better.
+`MarkAPL` needs Dyalog APL Unicode version 18.2 or better.
 
 Compatibility, features, bugs
 ----------------------------------
@@ -1744,7 +1744,7 @@ Within a paragraph you can use inline markup; see there.
 
 You may insert NewLine characters (by pressing the `<return>` key) into a long paragraph in order to improve readability. These NewLine characters won't make it into the output. You don't have to worry about space characters at the end of a line (or at the beginning of the next line) because `MarkAPL` is taking care of this for you.
 
-If you want to have a line break at the end of a line add a backslash to that line.
+If you want to have a line break at the end of a line add a backslash to that line; on the last line of a paragraph or a list item it is ignored.
 
 Alternatively you can insert `<br>` anywhere into a paragraph in order to enforce a line break; see [Line breaks](#) for details.
 
@@ -2201,12 +2201,14 @@ This can be useful to create an HTML file from a Markdown file with `MarkAPL` wi
 For example, this document carries the following lines:
 
 ~~~
-[parm]:toc            = 2 3
-[parm]:numberHeaders  = 2 3 4 5 6
-[parm]:bookmarkLink   = 6
-[parm]:title          = 'MarkAPL Reference'
-[parm]:width          = 1000
-[parm]:reportLinks    = 1
+[parm]:toc             = 2 3 4 5 6
+[parm]:numberHeaders   = 1 2 3 4 5 6
+[parm]:bookmarkLink    = 6
+[parm]:title           = 'MarkAPL Reference'
+[parm]:width           = 1000
+[parm]:reportLinks     = 1
+[parm]:smoothScrolling = 1
+[parm]:saveHTML        = 1
 ~~~
 
 This defines parameters specific to this document.
@@ -2515,7 +2517,7 @@ Note that in case [`createFullHtmlPage`](#) is not a Boolean but `¯1` (that's t
 
 #### printCSS
 
-The name of the CSS file (or several CSS files separated by commata) for printing. Defaults to ~~`MarkAPL_print.css`~~ `Dark_print.css` since version 12.0. If this is empty no CSS for printing purposes is injected or linked to.
+The name of the CSS file (or several CSS files separated by commata) for printing. Defaults to `Classic_print.css` since version 16.0. If this is empty no CSS for printing purposes is injected or linked to.
 
 
 #### reportLinks
@@ -2554,7 +2556,7 @@ If specified this parameter overwrites the user's preferences in Meddy.
 
 #### screenCSS
 
-The name of the CSS file (or several CSS files separated by commata) for the screen. Defaults to ~~`MarkAPL_screen.css`~~ `Dark_screen.css` since version 12.0. If this is empty no CSS for viewing purposes is injected or linked to.
+The name of the CSS file (or several CSS files separated by commata) for the screen. Defaults to `Classic_screen.css` since version 16.0. If this is empty no CSS for viewing purposes is injected or linked to.
 
 #### startHeaderNoWith
 
@@ -2612,7 +2614,7 @@ You can change this by setting the parameter `toc` to ...
 
 * In order to have just one level in your TOC (say level 2) you cannot just specify `toc=2`  because that is interpreted as "all levels up to two" --- it has to be a vector. Specify `toc=2 2` instead; that does the trick.
 
-Note that `bookmarkLink`must have at least the same value as `toc`.
+Note that `Init` raises `bookmarkLink` to the highest level in `toc` if it is lower than that.
 
 You can specify your own caption with [tocCaption](#).
 
@@ -2703,11 +2705,11 @@ Kai Jaeger ⋄ 2026-07-18
 *[Abbreviations]: Text is marked up with the `<abbr>` tag
 
 ⍝ Links:
-[cheatsheet]: http://download.aplteam.com/MarkAPL_CheatSheet.htm "The MarkAPL cheatsheet"{target="_blank"}
+[cheatsheet]: http://download.aplteam.com/MarkAPL_CheatSheet.html "The MarkAPL cheatsheet"{target="_blank"}
 [commonmark_on_html_blocks]: http://spec.commonmark.org/0.24/#html-blocks "Common mark on HTML blocks"{target="_blank"}
-[git]: https://help.github.com/articles/working-with-advanced-formatting/ "GIT's formatting rules"{target="_blank"}
+[git]: https://docs.github.com/en/get-started/writing-on-github "GIT's formatting rules"{target="_blank"}
 [markdown_extra]: https://www.wikiwand.com/en/Markdown_Extra{target="_blank"}
-[pandoc]: http://pandoc.org/README.html{target="_blank"}
+[pandoc]: https://pandoc.org/MANUAL.html{target="_blank"}
 
 
 

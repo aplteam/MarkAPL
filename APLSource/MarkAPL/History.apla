@@ -111,6 +111,7 @@
  '      now says that `.hide` works on screen and in print; for "show in print only" use `.print_only`.'
  '    * An escaped double quote (`\"`) kept its `\` when it was the only double quote (plus a pointless warning),'
  '      and always when `syntaxSugar` was 0; then even a single unescaped double quote came out as `\"`.'
+ '    * Numerous corrections and additions to the documentation; `MarkAPL` needs at least Dyalog 18.2, not 18.0.'
  '    * The warning "odd number of double quotes" reported a line number that was one too low, except in a blockquote.'
  '      All other warnings from inside a blockquote were one too high. A nested blockquote and a table or blockquote'
  '      in a list item ignored the line number of what contains them.'

@@ -29,7 +29,7 @@ These are the standard ways to markup headers:
 ###### Level 6
 ~~~
 
-Note that headers may contain only text and code but nothing else.
+Note that headers may contain text, code and images, but not links.
 
 Headers of level 1 and 2 can also be produced with `=` and `-`:
 
@@ -321,7 +321,7 @@ The format of the definition:
 
 Notes:
 
-* The footnote identifiers must be ASCII characters.
+* A footnote identifier consists of upper case and lower case ASCII characters, digits, the underscore (`_`) and the APL characters `∆` and `⍙`. An empty identifier (`[^]:`) is rejected and reported.
 * You can refer to this footnote with `[^footnote]` in your document.
 
 ## Horizontal lines
@@ -531,7 +531,7 @@ Examples for definitions:
 ~~~
 [1]:      https://aplwiki.com
 [git]:    https://github.com "Linus' brain child"{target="_blank"}
-[vector]: http://vector.co.uk "The well-respected Journal of the British APL Association"
+[vector]: https://vector.org.uk "The well-respected Journal of the British APL Association"
 ~~~
 
 You can use the IDs to inject the links into, say, a paragraph:
@@ -677,7 +677,7 @@ Kai Jaeger ⋄ Last update 2026-07-18
 ⍝ The link references:
 [1]:      https://aplwiki.com
 [git]:    https://github.com "Linus' brain child"{target="_blank"}
-[vector]: https://sites.google.com/site/baavector/ "The once well-respected Journal of the British APL Association"
+[vector]: https://vector.org.uk "The once well-respected Journal of the British APL Association"
 
 
 

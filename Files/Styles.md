@@ -16,8 +16,8 @@
 
 `MarkAPL` comes with several sets of style sheets:
 
-* Dark_screen.css and Dark_print.css (default since 12.0)
-* Classic_screen.css and Classic_print.css
+* Classic_screen.css and Classic_print.css (default since 16.0)
+* Dark_screen.css and Dark_print.css
 * Modern_screen.css and Modern_print.css
 
 All sets include style definitions required by the LeanPub extensions.
