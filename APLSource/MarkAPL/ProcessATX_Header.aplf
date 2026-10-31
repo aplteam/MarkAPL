@@ -11,6 +11,7 @@
      (level c)←txt{(⍵↑⍺)((1+⍵)↓⍺)}⊃⍸'# '⍷txt   ⍝ c=Caption; first eliminate leading `#`
      c←'\s+#+\s*$'⎕R''⊢c                       ⍝ Remove a closing sequence of any length (CommonMark); "\#" stays
      c←ns CheckOddNumberOfDoubleQuotes c'header'
+     c←ns NeutraliseLinksInHeader c
      c2←⊃ns ProcessInlineMarkUp c
      bookmarkName←ns GetBookMarkNameFromCaption txt((l≤ns.parms.bookmarkLink)/sa)
      bookmarkName_←LowercaseID bookmarkName

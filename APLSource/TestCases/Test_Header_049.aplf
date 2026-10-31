@@ -1,0 +1,44 @@
+ R←Test_Header_049(stopFlag batchFlag);⎕TRAP;ns;md;parms;html
+⍝ A link in a header is reported and shown as text: it would end up nested in the anchor and in the TOC entry.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ parms.toc←1 2 3
+
+ md←'## A [v](http://x.y) b' '' '## C [v][r] d' '' '## E <http://x.y> f' '' '## G <a href="z">v</a> h' ''
+ md,←'I [v](http://x.y) j' '---' '' 'K <http://x.y> l' '---' '' '## M `[v](http://x.y)` n' '' '## O ![p](q.png) r' ''
+ md,←⊂'[r]: http://x.y'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+
+ →T.PassesIf 0=+/'class="external_link"'⍷html
+ →T.PassesIf 0=+/'<a href="z"'⍷html
+ →T.PassesIf 1=+/'A [v]&#40;http://x.y) b</h2>'⍷html
+ →T.PassesIf 1=+/'C [v]&#91;r] d</h2>'⍷html
+ →T.PassesIf 1=+/'E &#60;http://x.y&gt; f</h2>'⍷html
+ →T.PassesIf 1=+/'G &#60;a href='⍷html
+ →T.PassesIf 1=+/'I [v]&#40;http://x.y) j</h2>'⍷html
+ →T.PassesIf 1=+/'K &#60;http://x.y&gt; l</h2>'⍷html
+ →T.PassesIf ns.headers[;2]≡'a--b' 'c--d' 'e--f' 'g-v-h' 'i-v-j' 'k-httpxy-l' 'm--n' 'o--r'
+
+ ⍝ Code and images are not links:
+ →T.PassesIf 1=+/'M <code>[v](http://x.y)</code> n</h2>'⍷html
+ →T.PassesIf 1=+/'<img src="q.png"'⍷html
+
+ ⍝ Each one of the six headers is reported once:
+ →T.PassesIf 6=≢ns.report
+ →T.PassesIf∧/∨/¨'a header must not contain a link'∘⍷¨ns.report
+ →T.PassesIf(⊃ns.report)≡'Line 1: a header must not contain a link; it is shown as text'
+
+ ⍝ The table of contents compiles the captions once more, and must not end up with links either:
+ ns←MarkAPL.Init parms(('# Title' ''),md)
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 8<+/'class="toc-entry'⍷html
+ →T.PassesIf 0=+/'class="external_link"'⍷html
+ →T.PassesIf 0=+/'<a href="z"'⍷html
+
+ R←T._OK

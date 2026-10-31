@@ -1,5 +1,5 @@
  R←Test_Header_026(stopFlag batchFlag);⎕TRAP;md;ns;expected
-⍝ Check whether external and internal links are both handled correctly
+⍝ An automatic link in a header is shown as text, and does not get in the way of the header's bookmark
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -14,10 +14,10 @@
 
  expected←''
  expected,←⊂'<a href="#level-one-header" id="level-one-header" class="autoheader_anchor">'
- expected,←⊂'<h1 data-id="Level-one-header">Level one header <a href="https://aplwiki.com" class="external_link">https://aplwiki.com</a></h1>'
+ expected,←⊂'<h1 data-id="Level-one-header">Level one header &#60;https://aplwiki.com&gt;</h1>'
  expected,←⊂'<div class="h_tag">'
  expected,←⊂'<a href="#page" id="page" class="autoheader_anchor">'
- expected,←⊂'<h2 data-id="Page">Page <a href="https://britishaplassociation.org/about-british-apl-association" class="external_link">https://britishaplassociation.org/about-british-apl-association</a></h2>'
+ expected,←⊂'<h2 data-id="Page">Page &#60;https://britishaplassociation.org/about-british-apl-association&gt;</h2>'
 
  →T.PassesIf∧/expected∊ns.html
 

@@ -861,7 +861,7 @@ Note that assigning [Special attributes](#) has special rules:
 
 ##### Headers and links/images
 
-A Markdown header can only be simple text and/or code. In particular you cannot make an image or a link part of a header.
+A Markdown header can only be simple text and/or code. In particular you cannot make an image or a link part of a header. A link in a header is reported on `ns.report` and shown as text.
 
 Although it would be possible to implement this it would defeat the purpose of Markdown (keep the syntax simple, much simpler than HTML) because nesting those elements in Markdown would result in a different but still complex syntax.
 
