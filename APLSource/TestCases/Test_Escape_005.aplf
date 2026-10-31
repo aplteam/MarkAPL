@@ -1,0 +1,45 @@
+ R←Test_Escape_005(stopFlag batchFlag);⎕TRAP;ns;md;parms
+⍝ The warnings regarding double quotes must report the correct line number.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+
+ md←,⊂'a "b" "c d'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 1)'
+
+ md←'x' '' 'a "b" "c d' 'second line'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 3)'
+
+ md←'x' '' 'a "b c' 'second line'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: single double quote found in paragraph (line 3)'
+
+ md←'x' '' '> first' '>' '> a "b c'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: single double quote found in paragraph (line 5)'
+
+ md←'x' '' '> first' '>' '> a "b" "c d'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 5)'
+
+ md←'x' '' '> first' '>' '> > second' '> >' '> > a "b" "c d'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 7)'
+
+ md←'x' '' '* one' '* two' '' '  > a "b" "c d'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 6)'
+
+ md←'x' '' '> * one' '>' '>   > a "b" "c d'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in paragraph (line 5)'
+
+ md←'x' '' '* one' '* two' '' '  |a|b|' '  |-|-|' '  |c "d" "e|f|'
+ ns←MarkAPL.Process MarkAPL.Init parms md
+ →T.PassesIf ns.report≡,⊂'Warning: odd number of double quotes found in header (line 6)'
+
+ R←T._OK

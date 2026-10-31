@@ -25,7 +25,7 @@
              (txt[¯1+¯1↑ind])←⊂'\"'                    ⍝ Escape the last one.
              r←⊃,/txt
              msg←'Warning: odd number of double quotes found in ',type
-             ns.report,←⊂msg,' (line ',(⍕¯1+ns.parms.lineNumberOffset+⊃ns.lineNumbers),')'
+             ns.report,←⊂msg,' (line ',(⍕ns.parms.lineNumberOffset+⊃ns.lineNumbers),')'
          :EndIf
      :Else                                             ⍝ We have some `\"` so we need a loop
          openFlag←1

@@ -130,7 +130,7 @@
                          buff←drop↑bl
                          parms←CreateParms
                          parms←ns.parms InheritParms parms
-                         parms.lineNumberOffset←⊃ns.lineNumbers
+                         parms.lineNumberOffset←ns.parms.lineNumberOffset+¯1+⊃(ns.noOf-≢bl)↓ns.lineNumbers
                          ns2←Init parms(A.DLB buff)
                          ns2←Process ns2
                          report,←ns2.report
@@ -148,7 +148,7 @@
                          parms.checkLinks←0
                          parms.checkFootnotes←0
                          parms.subTocs←0
-                         parms.lineNumberOffset←⊃ns.lineNumbers
+                         parms.lineNumberOffset←ns.parms.lineNumberOffset+¯1+⊃ns3.lineNumbers
                          md←noOfBlanks{⍵↓⍨⍺⌊+/∧\' '=⍵}¨drop↑ns3.markdown      ⍝ Lazy lines may be less indented
                          ns2←Init parms md
                          ns2←Process ns2
