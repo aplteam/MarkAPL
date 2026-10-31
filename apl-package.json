@@ -10,7 +10,7 @@
   license: "MIT",
   lx: "",
   maintainer: "kai@aplteam.com",
-  minimumAplVersion: "18.0",
+  minimumAplVersion: "18.2",
   ml: 1,
   name: "MarkAPL",
   os_lin: 1,
@@ -20,5 +20,5 @@
   source: "APLSource/MarkAPL",
   tags: "markdown,converter",
   userCommandScript: "",
-  version: "15.0.1-beta-5+373",
+  version: "16.0.0+380",
 }
