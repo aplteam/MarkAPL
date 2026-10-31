@@ -2164,14 +2164,15 @@ Notes:
 * `[data]:` can appear anywhere in the document.
 * There may be any number of space characters between "[data]:" and the
   name.
-* The name must consist of nothing but ASCII characters or digits.
+* The name must start with an ASCII letter or an underscore and may otherwise contain ASCII letters, digits and underscores.
 * If the value is not enclosed by quotes `MarkAPL` attempts to establish
   it as numeric value. If that fails however it will establish it as text.
 * If an entry is invalid the value is empty. For example, in
   `[data]:invalid='text 1 2 3` the closing quote is missing, therefore the expression is invalid.
 * Problems are reported on `ns.report` (APL programmers only).
 * `MarkAPL` does **not** support a key to be defined more than once. In case
-  there are several definitions for the same name the last one wins.
+  there are several definitions for the same name the last one wins, and a warning is issued on `ns.report`
+  (APL programmers only).
 
 
 #### Sub topics

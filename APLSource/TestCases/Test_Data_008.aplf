@@ -1,0 +1,21 @@
+ R←Test_Data_008(stopFlag batchFlag);⎕TRAP;ns;md;parms;expected
+⍝ For a name defined more than once the last definition wins, keeps its position and causes a warning;
+⍝ a name must start with an ASCII letter or an underscore and may otherwise contain ASCII letters, digits and
+⍝ underscores, anything else is reported and ignored.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ md←'[data]:copies=2' '[data]:a=''first''' '[data]:copies=3' '[DATA]:Copies=4' '[data]:x1=5' '[data]:a-b=6'
+ md,←'[data]:=7' '[data]:x y=8' '[data]:a_b=9' '[data]:äh=10' '[data]:1a=11' '[data]:_a=12' '[data]:a=''last''' '' 'This is a para.'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.data≡('copies' 3)((,'a') 'last')('Copies' 4)('x1' 5)('a_b' 9)('_a' 12)
+ expected←⊂'Warning: data definition on line 3: "copies" is already defined; the last one wins'
+ expected,←{'Data definition on line ',(⍕⍵),' is invalid'}¨6 7 8 10 11
+ expected,←⊂'Warning: data definition on line 13: "a" is already defined; the last one wins'
+ →T.PassesIf ns.report≡expected
+ →T.PassesIf(⊂'<p>This is a para.</p>')∊ns.html
+
+ R←T._OK
