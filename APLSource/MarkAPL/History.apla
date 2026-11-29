@@ -41,6 +41,7 @@
  '    * An escaped asterisk right next to `**` stopped the `**` from working: `\***Word**\*` showed all asterisks and no bold. Now it gives a bold "Word" between two asterisks, as the `_` counterpart always did.'
  '    * Inline markup in the alt text or title of an image, or in the title of a link, ended up as tags in the attribute, and the tooltip showed them. Now the markup is removed and only the text is kept.'
  '    * With `syntaxSugar←0`, `<<Guillemets>>` showed as `<>`: `<Guillemets>` was taken for a tag. Now `<<` and `>>` are shown as they are.'
+ '    * German quotes were used only when `lang` was exactly `de`, `at` or `ch`, so `de-CH` or `DE` got English ones. Now any `de` variant like `de-CH` counts, in any case.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'

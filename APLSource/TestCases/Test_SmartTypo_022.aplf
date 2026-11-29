@@ -1,0 +1,23 @@
+ R←Test_SmartTypo_022(stopFlag batchFlag);⎕TRAP;md;ns;parms;lang;expected
+⍝ German quotes are used for `de` and any `de-*` variant, in any case, and for `at` and `ch` (compatibility).
+⍝ Before, only exactly `de`, `at` and `ch` got them.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ md←,⊂'Say "hallo" there'
+ :For lang :In 'de' 'de-CH' 'de-at' 'DE' 'at' 'ch'
+     parms.lang←lang
+     ns←MarkAPL.Init parms md
+     ns←MarkAPL.Process ns
+     →T.PassesIf ns.html≡,⊂'<p>Say „hallo“ there</p>'
+ :EndFor
+ :For lang :In 'en' 'en-GB' 'dex' 'fr'
+     parms.lang←lang
+     ns←MarkAPL.Init parms md
+     ns←MarkAPL.Process ns
+     →T.PassesIf ns.html≡,⊂'<p>Say “hallo” there</p>'
+ :EndFor
+
+ R←T._OK

@@ -2415,7 +2415,7 @@ Specifying the correct language may have benefits you cannot possibly think of w
 
 An example for this information being essential: it allows screen readers to choose the correct pronunciation when reading out.
 
-This parameter makes also a difference when it comes to deciding what is an opening and what is a closing double quote: Germany, Austria and Switzerland differ in this respect from the rest of the world.
+This parameter makes also a difference when it comes to deciding what is an opening and what is a closing double quote: Germany, Austria and Switzerland differ in this respect from the rest of the world. German quotes („like here“) are used for `de` and for any variant like `de-AT` or `de-CH`, in upper or lower case; `at` and `ch` are accepted as well.
 
 
 #### leanpubExtensions
