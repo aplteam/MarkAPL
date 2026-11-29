@@ -1,0 +1,23 @@
+ R←Test_Header_051(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Only a real ATX header ends a paragraph. A line that starts with `#` but is no header, like `#hashtag`
+⍝ or `####### seven`, continues the paragraph; an empty header like `##` still ends it (Test_Header_021).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'Para' '#hashtag' 'more' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(,⊂'<p>Para #hashtag more</p>')≡ns.html
+
+ md←'Para' '####### seven' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(,⊂'<p>Para ####### seven</p>')≡ns.html
+
+ md←'Para' '## Real' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'<p>Para</p>'≡⊃ns.html
+ →T.PassesIf 1=+/∨/¨'<h2'∘⍷¨ns.html
+
+ R←T._OK

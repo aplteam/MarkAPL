@@ -772,7 +772,7 @@ is converted into a header of level 1 while a line that looks like this:
 ###### My caption
 ~~~
 
-is converted into a header of level 6. You cannot have headers of level 7 or higher (HTML does not allow this), and it is probably not a good idea to use levels beyond 4 anyway, except perhaps in technical documentation.
+is converted into a header of level 6. You cannot have headers of level 7 or higher (HTML does not allow this): a line that starts with seven or more `#` is an ordinary paragraph. It is probably not a good idea to use levels beyond 4 anyway, except perhaps in technical documentation.
 
 Many Markdown implementations do not require a space between the last `#` and the content (= the header as such). However, the space was required even by the original Markdown specification. The CommonMark specification points out that this was actually a good idea because without the space these two lines would be rendered as headers:
 

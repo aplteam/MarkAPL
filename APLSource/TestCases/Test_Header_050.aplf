@@ -1,0 +1,18 @@
+ R←Test_Header_050(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Seven or more leading `#` do not make a header but an ordinary paragraph (as in CommonMark).
+⍝ Before, MarkAPL signalled "Invalid header level", and the whole conversion failed.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'####### Seven' '' '######## Eight' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'<p>####### Seven</p>' '<p>######## Eight</p>'≡ns.html
+
+ md←'###### Six' '' '####### Seven' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=+/∨/¨'<h6'∘⍷¨ns.html
+ →T.PassesIf(⊂'<p>####### Seven</p>')∊ns.html
+
+ R←T._OK

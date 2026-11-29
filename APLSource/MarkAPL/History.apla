@@ -8,6 +8,8 @@
  '    * A single empty line between two check boxes started a new list; now it is ignored, as it is in ordinary lists.'
  '    * A ticked check box whose text contained `- [ ]` lost both its tick and the text left of that second box.'
  '    * Two paragraphs in a blockquote showed no gap between them in Classic, Modern and Dark print, so they looked like one (#53).'
+ '    * A line starting with seven or more `#` made MarkAPL fail with "Invalid header level"; it now becomes an ordinary paragraph, as in CommonMark.'
+ '    * Any line starting with `#` ended a paragraph, even when it was no header (`#hashtag`, seven or more `#`); now only a real header, or an empty one like `##`, does.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
  '  * Check boxes: the class `checkboxes` is no longer added to the `<ul>`; instead every check box `<li>` gets the class `checkbox`, and a ticked one `checked` as well. All style sheets are adjusted; your own CSS for check boxes needs the same change. A check box now takes the place of the bullet, so its text lines up with that of an ordinary item (#52).'
