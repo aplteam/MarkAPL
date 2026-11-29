@@ -1,0 +1,29 @@
+ R←Test_DefinitionList_013(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ A paragraph after an empty line that is indented properly gets a `<p>` of its own inside the same
+⍝ definition; before it was merged into the paragraph above. A trailing `\` injects a `<br>`, as it does
+⍝ in ordinary paragraphs; before the backslash showed up.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'Term' ': def' '' '  more para'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡'<dl>' '<dt>Term</dt>' '<dd><p>def</p><p>more para</p></dd>' '</dl>'
+
+ md←'Term' ': def {#x}' '' '  second' '' '  third *em*'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<dd id="x"><p>def</p><p>second</p><p>third <em>em</em></p></dd>')∊ns.html
+
+ md←'Term' ': line one\' '  line two\' '' 'after'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡'<dl>' '<dt>Term</dt>' '<dd>line one<br> line two</dd>' '</dl>' '<p>after</p>'
+
+ md←'Term 1' '' '   : The definition' '' '   : More information' '     over two lines'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<dd><p class="first_dd">The definition</p></dd>')∊ns.html
+ →T.PassesIf(⊂'<dd><p>More information over two lines</p></dd>')∊ns.html
+
+ R←T._OK
