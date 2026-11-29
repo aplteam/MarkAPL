@@ -1383,7 +1383,7 @@ Note that external and internal links differ in how they make use of a string be
 
 Link references are defined by `[ID]: url "alt text"`. Note that "alt text" is optional and therefore may be empty or even absent. You may also add [Special attributes](#): `[ID]: url "alt text"{target="_blank"}`. There might be a space between the colon and the URL or not.
 
-Such definitions can appear anywhere in the document.
+Such definitions can appear anywhere in the document. A definition must start in the first column, or be indented by up to three spaces.
 
 IDs must consist of one or more characters of:
 

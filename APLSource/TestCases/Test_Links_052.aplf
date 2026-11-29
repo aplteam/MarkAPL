@@ -1,0 +1,36 @@
+ R←Test_Links_052(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ A link reference definition may be indented by up to three spaces. Before, the indentation broke the
+⍝ ID, so the definition vanished and the reference was reported as not found. With four spaces, or with
+⍝ text before the `[ID]:`, the line is an ordinary paragraph.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.checkLinks←1
+ parms.verbose←0
+
+ md←'  [fire]: https://x.com' '' '[][fire]'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="https://x.com" class="external_link">https://x.com</a></p>'
+ →T.PassesIf 0=≢ns.report
+
+ md←'   [fire]: https://x.com "T"' '' '[][fire]'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="https://x.com" class="external_link" title="T">T</a></p>'
+ →T.PassesIf 0=≢ns.report
+
+ md←'    [fire]: https://x.com' '' '[][fire]'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<p>[fire]: https://x.com</p>')∊ns.html
+ →T.PassesIf ns.report≡,⊂'Link reference not found: [][fire]'
+
+ md←'[see] text [x]: https://y.com' '' '[][x]'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<p>[see] text [x]: https://y.com</p>')∊ns.html
+ →T.PassesIf ns.report≡,⊂'Link reference not found: [][x]'
+
+ R←T._OK
