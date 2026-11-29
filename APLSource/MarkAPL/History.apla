@@ -31,6 +31,7 @@
  '      blockquote that sits in a list item.'
  '    * A link reference definition indented by one to three spaces vanished, and the reference was reported as not found. Such a definition now works; a line with text before the `[ID]:` is no longer taken for one.'
  '    * A `[data]:` definition indented by one to three spaces was reported as invalid; it now works. With four or more spaces the line is an ordinary paragraph.'
+ '    * The summary of a collapsible (the `!> ` line) went out as it was: inline markup was not processed, and `<` and `&` were not escaped. Both happen now, in a header summary as well.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'

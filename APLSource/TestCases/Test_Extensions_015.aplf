@@ -1,0 +1,24 @@
+ R←Test_Extensions_015(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ The summary of a collapsible, header or not, gets its inline markup processed, so `<` and `&` are
+⍝ escaped. Before, the text went out as it was. Same for the summaries of an accordion.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'!> a < b & **c**' '=> A'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'a &lt; b &amp; <strong>c</strong>')∊ns.html
+
+ md←'!> ## Head *em* & x' '=> A'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<h3>Head <em>em</em> &amp; x</h3>')∊ns.html
+
+ md←'!> one `x<y`' '=> A' '!> two **b**' '=> B'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←ns.html
+ →T.PassesIf(⊂'one <code>x&lt;y</code>')∊html
+ →T.PassesIf(⊂'two <strong>b</strong>')∊html
+
+ R←T._OK
