@@ -44,6 +44,7 @@
  '    * German quotes were used only when `lang` was exactly `de`, `at` or `ch`, so `de-CH` or `DE` got English ones. Now any `de` variant like `de-CH` counts, in any case.'
  '    * An invalid footnote ID was reported once for every occurrence, the (invalid) definition included; now it is reported once.'
  '    * A title taken from the level-1 header was cut at the first tag: `# Hello *World*` gave the title "Hello ". Now the tags are removed and the text is kept.'
+ '    * MarkAPL.md: corrected passages that did not describe what the code does.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
