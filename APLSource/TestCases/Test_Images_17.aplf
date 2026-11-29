@@ -1,0 +1,27 @@
+ R←Test_Images_17(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Inline markup in the alt text or the title of an image, and in the title of a link (inline or reference),
+⍝ is removed: only the text is kept. Before, the tags ended up in the attribute and showed in the tooltip.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'![*a* and **b**](/u.png "*t* `c` ~~d~~")'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><img src="/u.png" alt="a and b" title="t c d"></p>'
+
+ md←,⊂'![*a*](/u.png) and *b*'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><img src="/u.png" alt="a" title="a"> and <em>b</em></p>'
+
+ md←,⊂'[x](http://x.com "*t* __u__")'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="http://x.com" class="external_link" title="t u">x</a></p>'
+
+ md←'[x][r]' '' '[r]: http://x.com "*t*"'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<p><a href="http://x.com" class="external_link" title="t">x</a></p>')∊ns.html
+
+ R←T._OK

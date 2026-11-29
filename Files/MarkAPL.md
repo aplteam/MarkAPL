@@ -1062,7 +1062,7 @@ results in this HTML:
 
 First of all, all inline markup does **not** touch code, be it inline code or a code block.
 
-Inline markup can be used in paragraphs, lists, table cells, blockquotes, definition lists and headers but also in the link text, the alt text and the title of [Links](#).
+Inline markup can be used in paragraphs, lists, table cells, blockquotes, definition lists and headers but also in the link text of [Links](#). In the alt text and the title of an image, and in the title of a link, the markup is removed and only the text is kept: tags would show up in the tooltip.
 
 Note that you cannot assign [Special attributes](#) to inline markup.
 
