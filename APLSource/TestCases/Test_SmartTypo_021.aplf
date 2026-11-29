@@ -1,0 +1,26 @@
+ R←Test_SmartTypo_021(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ With `syntaxSugar←0` the characters `<<` and `>>` are shown as they are. Before, `<Guillemets>` inside
+⍝ `<<Guillemets>>` was taken for a tag, so the browser showed "<>".
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ parms.syntaxSugar←0
+ md←,⊂'a <<Guillemets>> b'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>a &lt;&lt;Guillemets&gt;&gt; b</p>'
+
+ md←,⊂'x << y >> z and <b>bold</b> a<b'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x &lt;&lt; y &gt;&gt; z and <b>bold</b> a&lt;b</p>'
+
+ parms.syntaxSugar←1
+ md←,⊂'a <<Guillemets>> b'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>a «Guillemets» b</p>'
+
+ R←T._OK
