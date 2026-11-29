@@ -17,7 +17,7 @@
  expected,←⊂'<th style="text-align: left;">Misc</th>'
  expected,←'</tr>' '</thead>'
  expected,←'<tbody>' '<tr>' '<td>APL</td>' '<td><code>Powerful|Foo|</code></td>'
- expected,←'<td> </td>' '</tr>' '<tr>' '<td>COBOL</td>'
+ expected,←'<td></td>' '</tr>' '<tr>' '<td>COBOL</td>'
  expected,←'<td>Outdated</td>' '<td>Goo</td>'
  expected,←'</tr>' '</tbody>' '</table>'
  →T.PassesIf expected≡ns.html

@@ -10,7 +10,7 @@
  ns←MarkAPL.Init''mat
  ns←MarkAPL.Process ns
  expected←'<table>' '<tbody>' '<tr>' '<td><code>APL|Powerful|</code></td>'
- expected,←'<td>                          </td>' '</tr>' '<tr>' '<td>COBOL</td>'
+ expected,←'<td></td>' '</tr>' '<tr>' '<td>COBOL</td>'
  expected,←⊂'<td>Outdated</td>'
  expected,←'</tr>' '</tbody>' '</table>'
  →T.PassesIf expected≡ns.html

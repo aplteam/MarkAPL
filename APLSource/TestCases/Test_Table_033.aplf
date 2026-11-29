@@ -1,0 +1,30 @@
+ R←Test_Table_033(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Header cells are trimmed like all other cells; before they kept their spaces. A row with fewer cells
+⍝ is padded with empty cells; before they held blanks, as many as the first cell of the row was wide.
+⍝ Both for tables with and without column titles.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'|Name | Meaning|' '|---|---|' '| a | b |'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<th style="text-align: left;">Name</th>')∊ns.html
+ →T.PassesIf(⊂'<th style="text-align: left;">Meaning</th>')∊ns.html
+
+ md←'| Name | N |' '|---|---|' '| abc | 1 |' '| bcd |'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<td style="text-align: right;"></td>')∊ns.html
+
+ md←'| abc | b | c |' '| d |'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 2=+/ns.html≡¨⊂'<td></td>'
+
+ md←'| A | B |' '|---|---|' '| a | 1 |' '|===|===|' '| sum |'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(⊂'<tfoot>')∊ns.html
+ →T.PassesIf(⊂'<td style="text-align: right;"></td>')∊ns.html
+
+ R←T._OK
