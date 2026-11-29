@@ -1,0 +1,17 @@
+ R←Test_Footnotes_022(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ An invalid footnote ID is reported once, however often it occurs; before, every occurrence was
+⍝ reported, the invalid definition included.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'T[^a-b].' '' '[^a-b]: x'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.report≡,⊂'Warning: invalid footnote: a-b'
+
+ md←'T[^a-b] and [^a-b].' '' 'U[^c-d]'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.report≡'Warning: invalid footnote: a-b' 'Warning: invalid footnote: c-d'
+
+ R←T._OK

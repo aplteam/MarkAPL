@@ -1,5 +1,5 @@
  R←Test_Footnotes_021(stopFlag batchFlag);⎕TRAP;ns;md;parms;expected
-⍝ A footnote reference without an ID gets a warning that says so; a "[^" without a closing "]" is just text.
+⍝ A footnote reference without an ID gets a warning that says so, once; a "[^" without a closing "]" is just text.
  ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
  R←T._Failed
 
@@ -10,7 +10,6 @@
  md←,⊂'A[^] b[^nope] c[^].'
  ns←MarkAPL.Process MarkAPL.Init parms md
  expected←(⊂'Warning: footnote reference without an ID: "[^]"'),(⊂'Warning: invalid footnote: nope')
- expected,←⊂'Warning: footnote reference without an ID: "[^]"'
  →T.PassesIf ns.report≡expected
  →T.PassesIf ns.html≡,⊂'<p>A[^] b[^nope] c[^].</p>'
 
