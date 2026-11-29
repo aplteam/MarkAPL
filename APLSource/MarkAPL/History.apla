@@ -1,5 +1,5 @@
 (
- '* 16.0.1 ⋄ 2026-11-29'
+ '* 16.0.1 ⋄ 2026-11-30'
  '  * Bug fixes'
  '    * When something like filename=''"foo.txt'' was specified on the command line, it crashed MarkAPL.'
  '    * A command line setting whose name is not a valid APL name, like `my-var=3`, crashed MarkAPL. It is now ignored.'
@@ -45,6 +45,7 @@
  '    * An invalid footnote ID was reported once for every occurrence, the (invalid) definition included; now it is reported once.'
  '    * A title taken from the level-1 header was cut at the first tag: `# Hello *World*` gave the title "Hello ". Now the tags are removed and the text is kept.'
  '    * MarkAPL.md: corrected passages that did not describe what the code does.'
+ '    * MarkAPL.md: clarified unclear passages and added missing information; parameter headings are now in alphabetical order.'
  '    * Asterisks in a URL were taken for markup: `[x](https://x.com/a**b**c)` got `href="https://x.com/a<strong>b</strong>c"`. URLs are now left alone, in links, images and the visible text of automatic links. Also, a line break in front of a tag could stop `**`, `~~` or `__` earlier on the same line from working.'
  '    * Escaping `<` did not work: `\<b>bold` was still bold, and the backslash showed. Now `\<` and `\>` give the character as such, also in front of `br` and of an automatic link.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
