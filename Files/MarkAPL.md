@@ -2249,6 +2249,8 @@ Boolean that defaults to 1: in HTML5 an ID (= bookmark) may indeed start with a 
 
 However, sometimes it might be appropriate to avoid this, for example when `MarkAPL` creates a Sub-Topic. In such --- quite special --- circumstances it may well be appropriate to set this to 0.
 
+With 0, leading digits are removed from a bookmark, together with any blanks and hyphens between them: `## 1. Intro` gets `intro`. When nothing would be left, as for `## 1 2 3`, the bookmark keeps its digits.
+
 
 #### charset
 

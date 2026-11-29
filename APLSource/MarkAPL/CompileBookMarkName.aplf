@@ -17,7 +17,8 @@
      allowed←' ∆⍙⎕_-',⎕D,⎕A,⎕C ⎕A          ⍝ `⎕` keeps ⎕SE apart from SE
      r←(r∊allowed)/r                       ⍝ Remove invalid characters
      r←A.DLB r                             ⍝ A leading blank would stop the removal of leading digits
-     r←allowed{⍵↓⍨+/∧\~⍵∊⍺~⎕D}⍣(~bookmarkMayStartWithDigit)⊣r ⍝ Remove all leading digits if ~bookmarkMayStartWithDigit
+     s←r↓⍨+/∧\r∊⎕D,' -'                   ⍝ Without leading digits, blanks and hyphens
+     r←(1+bookmarkMayStartWithDigit∨0=≢s)⊃s r ⍝ Unless digits may lead, or nothing would be left
      r←A.DLB A.DTB r                           ⍝ Remove leading and trailing blanks
      r←{0=≢⍵:⍵ ⋄ (⊃⍵)∊'∆⍙⎕_',⎕D,⎕A,⎕C ⎕A:⍵ ⋄ ∇ 1↓⍵}r
      ((' '=r)/r)←'-'                       ⍝ Replace remaining blanks by hyphens

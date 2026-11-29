@@ -1,0 +1,21 @@
+ R←Test_Header_054(stopFlag batchFlag);⎕TRAP;md;ns;parms
+⍝ With `bookmarkMayStartWithDigit←0` leading digits are removed together with any blanks and hyphens
+⍝ between them; before only the first group of digits went, so `## 1 2 3` got `2-3`. When nothing would
+⍝ be left the name stays as it is.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ parms.bookmarkMayStartWithDigit←0
+ md←'## 1 2 3' '' '## 1. Intro' '' '## 2-3 Foo' '' '## 12' '' '## 4 _x' '' '## Version 1'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.headers[;2]≡'1-2-3' 'intro' 'foo' '12' '_x' 'version-1'
+
+ parms.bookmarkMayStartWithDigit←1
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.headers[;2]≡'1-2-3' '1-intro' '2-3-foo' '12' '4-_x' 'version-1'
+
+ R←T._OK
