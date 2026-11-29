@@ -131,8 +131,7 @@ Compatibility, features, bugs
 
 * By default for every header an anchor is created automatically. See [Headers and bookmarks](#) for details. In short every header gets an anchor with both ID and HREF set. That allows the automated generation of a table of contents (TOC), and clicking a header scrolls it to the top of the window.
 
-* Bookmark links have a special simplified syntax; see [Internal links (
-  bookmarks)](#) for details.
+* Bookmark links have a special simplified syntax; see [Internal links (bookmarks)](#) for details.
 
 * `MarkAPL` can optionally insert a table of contents generated from the headers
   into a document. See [toc (table of contents)](#) for details.
