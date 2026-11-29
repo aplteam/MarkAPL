@@ -38,6 +38,7 @@
  '    * Bookmark names: for a link in a header the text of the link is kept. Before, an ATX header lost it (`see--now`) while a SeText header kept it (`see-here-now`).'
  '    * Bookmark names with `bookmarkMayStartWithDigit←0`: only the first group of leading digits was removed, so `## 1 2 3` got `2-3`. Now all leading digits go, together with blanks and hyphens between them; when nothing would be left the name keeps its digits.'
  '    * MarkAPL.md: the rules for bookmark names now say that the removal of `()` and `[]` runs from the first opening to the last closing bracket.'
+ '    * An escaped asterisk right next to `**` stopped the `**` from working: `\***Word**\*` showed all asterisks and no bold. Now it gives a bold "Word" between two asterisks, as the `_` counterpart always did.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'

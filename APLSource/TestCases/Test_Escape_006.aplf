@@ -1,0 +1,22 @@
+ R←Test_Escape_006(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ An escaped asterisk right next to `**` is no marker, as an escaped underscore next to `__` is not:
+⍝ `\***Word**\*` gives a bold "Word" between two asterisks. Before, nothing was emphasized.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'x \***Word**\* y'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x *<strong>Word</strong>* y</p>'
+
+ md←,⊂'x **\*Word\*** y'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x <strong>*Word*</strong> y</p>'
+
+ md←,⊂'x \___Word__\_ y'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x _<strong>Word</strong>_ y</p>'
+
+ R←T._OK
