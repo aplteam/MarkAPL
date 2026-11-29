@@ -1,0 +1,32 @@
+ R←Test_Extensions_014(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ A "!> " line that is not directly followed by a "=> " line is no collapsible but an ordinary paragraph.
+⍝ Before, two "!> " lines in a row, or a trailing "!> " after a collapsible, made MarkAPL fail with error 6.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'!> Q1' '!> Q2' '=> A' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'<p>!&gt; Q1</p>'≡⊃ns.html
+ →T.PassesIf 1=+/'<div class="collapsible">'∘≡¨ns.html
+ →T.PassesIf(⊂'Q2')∊ns.html
+
+ md←'!> Q1' '=> A1' '!> Q2' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=+/'<div class="collapsible">'∘≡¨ns.html
+ →T.PassesIf'<p>!&gt; Q2</p>'≡⊃¯1↑ns.html
+
+ md←'!> Q1' '=> A1' '!> Q2' '!> Q3' '=> A3' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 2=+/'<div class="collapsible">'∘≡¨ns.html
+ →T.PassesIf(⊂'<p>!&gt; Q2</p>')∊ns.html
+
+ md←'A paragraph' '!> Q' '=> A' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'<p>A paragraph</p>'≡⊃ns.html
+ →T.PassesIf 1=+/'<div class="collapsible">'∘≡¨ns.html
+
+ R←T._OK

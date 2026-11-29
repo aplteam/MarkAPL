@@ -1,6 +1,7 @@
- noOf←{dontCheckForBlockQuote}ScanForPara ns;buff;bool
+ noOf←{dontCheckForBlockQuote}ScanForPara ns;buff;bool;strict
 ⍝ `noOf` : Number of lines, if any), the next paragraph will comprise.
  dontCheckForBlockQuote←{0<⎕NC ⍵:⍎⍵ ⋄ 0}'dontCheckForBlockQuote'
+ strict←{9≠⍵.⎕NC'parms':0 ⋄ ⍵.parms.markdownStrict}ns       ⍝ `ScanForBlockQuotes` passes a namespace without `parms`
  :If 1≠noOf←+/∧\0=ns.emptyLines                                                          ⍝ How many lines until next empty line?
  :AndIf 1≠noOf←noOf⌊¯1+⊃'='IotaSetextHeader noOf↑¨ns.(withoutBlanks markdown emptyLines) ⍝ Header (= syntax)
  :AndIf 1≠noOf←noOf⌊¯1+⊃'-'IotaSetextHeader noOf↑¨ns.(withoutBlanks markdown emptyLines) ⍝ Header (- syntax)
@@ -10,6 +11,7 @@
  :AndIf 1≠noOf←+/∧\~{∨/({⍵⍴⍨3⌊≢⍵}⍵~' ')∘≡¨'***' '---' '___'}¨noOf↑ns.markdown            ⍝ Horizontal rulers?
  :AndIf 1≠noOf←+/∧\~'```'∘{⍺≡(≢⍺)↑⍵}¨noOf↑ns.markdown                                    ⍝ Code block (``` syntax)
  :AndIf 1≠noOf←+/∧\~'~~~'∘{⍺≡(≢⍺)↑⍵}¨noOf↑ns.markdown                                    ⍝ Code block (~~~ syntax)
+ :AndIf 1≠noOf←+/∧\~(~strict)∧noOf↑StartsCollapsible(1+noOf)↑ns.markdown                  ⍝ Collapsibles: one more line, the "=>" may be cut off
  :AndIf 1≠noOf←+/∧\'<<subtoc>>'∘≢¨⎕C noOf↑ns.markdown                                    ⍝ Sub TOCs
  :AndIf 1≠noOf←+/∧\{0=≢'<pre\b[^>]*>' '<style\b[^>]*>' '<script\b[^>]*>'⎕S 0⊣⍵}¨noOf↑ns.leadingChars               ⍝
  :AndIf ~dontCheckForBlockQuote
