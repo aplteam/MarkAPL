@@ -1,0 +1,30 @@
+ R←Test_EmbeddedParms_30(stopFlag batchFlag);⎕TRAP;md;ns;msg
+⍝ The block of embedded parameters ends at the first line that is neither a `[parm]:` line nor a comment
+⍝ or blank line. Before, the matching lines were counted instead, and that many lines from the top were
+⍝ erased: text in between got lost, and so did a `[data]:` line or a link reference definition.
+⍝ A `[parm]:` line after the block is ordinary text and gets reported.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ msg←'Embedded parameter on line 3 ignored: [parm]: definitions must be at the top of the document'
+
+ md←'[parm]:title=''T1''' 'Hello' '[parm]:lang=''de''' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'T1'≡ns.parms.title
+ →T.PassesIf'en'≡ns.parms.lang
+ →T.PassesIf'<p>Hello [parm]:lang=''de''</p>' '<p>Text</p>'≡ns.html
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ md←'[parm]:title=''T1''' '[data]:x=1' '[parm]:lang=''de''' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(,⊂(,'x')1)≡ns.data
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ md←'Para' '' '[parm]:lang=''de''' '' '```' '[parm]:lang=''de''' '```' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'en'≡ns.parms.lang
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ R←T._OK

@@ -17,6 +17,6 @@
  ns←MarkAPL.Process ns
 
  →T.PassesIf 2=≢ns.embeddedParms
- →T.PassesIf 1=+/'<p>[parm]:saveHTML = 0</p>'⍷∊ns.html
+ →T.PassesIf 1=+/'<p>[parms]:invalid = 1 [parm]:saveHTML = 0</p>'⍷∊ns.html    ⍝ Before 16.0.1 the "[parms]:" line was erased
 
  R←T._OK

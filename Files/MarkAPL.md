@@ -2212,7 +2212,7 @@ This defines parameters specific to this document.
 
 Rules:
 
-* The part of the document that is considered to embed parameters ends with either two consecutive empty lines or a line that starts with neither `[parm]:` nor `⍝`.
+* The part of the document that is considered to embed parameters ends with either two consecutive empty lines or a line that starts with neither `[parm]:` nor `⍝`. Any `[parm]:` line after that is ordinary text, and it is reported.
 * It follows that you may inject single blank lines and any number of lines that start with the APL lamp (`⍝` meaning "Comment") symbol without breaking the parameter definition.
 
 Notes:
@@ -2221,7 +2221,7 @@ Notes:
   therefore they cannot be overwritten unless you set the [ignoreEmbeddedParms](#"`ignoreEmbeddedParms`") parameter to 1.
 * The `[parm]` part is case insensitive.
 * All embedded parameters are collected on `ns.embeddedParms` (APL programmers only).
-* You cannot have comments on a line defining an embedded parameter (that is reported) but you might have comment lines between `[parm]:` definition lines.
+* You cannot have comments on a line defining an embedded parameter (such a definition is reported and ignored) but you might have comment lines between `[parm]:` definition lines.
 
 
 ### Parameters

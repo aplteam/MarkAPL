@@ -1,0 +1,32 @@
+ R←Test_EmbeddedParms_31(stopFlag batchFlag);⎕TRAP;md;ns;msg
+⍝ A comment (a `⍝` outside quotes) on a `[parm]:` line is reported and the definition ignored, whatever
+⍝ the value. Before, it became part of a text value, and with a numeric parameter it caused an error.
+⍝ `viewInBrowser` cannot be embedded: it is reported like any other unknown name.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ msg←'Parameter definition on line 1 is ignored: comments are not allowed'
+
+ md←'[parm]:lang=de ⍝ c' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'en'≡ns.parms.lang
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ md←'[parm]:toc=2 ⍝ c' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 0≡ns.parms.toc
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ md←'[parm]:title=''A⍝B''' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'A⍝B'≡ns.parms.title
+ →T.PassesIf 0=≢ns.report
+
+ md←'[parm]:viewInBrowser=1' '' 'Text' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(,⊂'Invalid embedded parameter: "viewInBrowser"')≡ns.report
+
+ R←T._OK

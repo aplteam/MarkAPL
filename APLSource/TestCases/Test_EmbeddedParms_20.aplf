@@ -15,7 +15,7 @@
  ns←MarkAPL.Init parms md
  ns←MarkAPL.Process ns
 
- →T.PassesIf 0=⍴ns.report
+ →T.PassesIf(,⊂'Embedded parameter on line 4 ignored: [parm]: definitions must be at the top of the document')≡ns.report
  →T.PassesIf ns.parms.cssURL≡'Firlefanz'
  →T.PassesIf ns.parms.linkToCSS=0
  →T.PassesIf 0<+/'<p>[parm]:linkToCSS = 1 A paragraph</p>'⍷∊ns.html
