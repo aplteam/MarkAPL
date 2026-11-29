@@ -7,6 +7,8 @@
  '    * Check boxes could not be nested, not within each other and not within an ordinary list; now they are ordinary list items that can be nested, mixed with other items, span several lines and carry paragraphs (#56).'
  '    * A single empty line between two check boxes started a new list; now it is ignored, as it is in ordinary lists.'
  '    * A ticked check box whose text contained `- [ ]` lost both its tick and the text left of that second box.'
+ '    * Two paragraphs in a blockquote showed no gap between them in Classic, Modern and Dark print, so they looked like one (#53).'
+ '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
  '  * Check boxes: the class `checkboxes` is no longer added to the `<ul>`; instead every check box `<li>` gets the class `checkbox`, and a ticked one `checked` as well. All style sheets are adjusted; your own CSS for check boxes needs the same change. A check box now takes the place of the bullet, so its text lines up with that of an ordinary item (#52).'
  '  * Style sheets: two lists that follow each other directly are now separated by a gap, so they no longer look like one. In Classic, Modern and Dark the gap between list items is a bit smaller and the margin above and below a list a bit larger (nested lists are unchanged); in Classic and Modern lines in paragraphs are a bit tighter and the gap between two paragraphs is a bit larger. In Dark print the gap between list items, which was zero, is restored.'

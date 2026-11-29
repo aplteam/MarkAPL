@@ -1,0 +1,18 @@
+ R←Test_Blockquote_011(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ Issue #53: a quoted empty line separates two paragraphs within a blockquote, no matter whether the
+⍝ ">" is followed by a blank or not.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+ expected←'<blockquote>' '<p>First para.</p>' '<p>Second para.</p>' '</blockquote>'
+
+ md←'> First para.' '> ' '> Second para.'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf expected≡ns.html
+
+ md←'> First para.' '>' '> Second para.'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf expected≡ns.html
+
+ R←T._OK

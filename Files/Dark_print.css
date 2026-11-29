@@ -236,11 +236,16 @@ blockquote {
     border-left: 5pt solid silver;
     padding-left: 5pt;
     margin: 8pt 3pt 8pt 8pt;
-    margin: 0.5em 0.2em 0.5em 0.5em;
+    margin: calc(0.5em + 3pt) 0.2em 0.5em 0.5em;    /* Top: bottom margin + the 3pt padding-top of a following paragraph */
 }
 
 blockquote p {
     padding: 0 0.25em;
+}
+
+/* Two paragraphs in a blockquote need a gap: the rule above zeroes their top padding */
+blockquote p + p {
+    padding-top: 3pt;
 }
 
 nav {

@@ -689,6 +689,11 @@ blockquote p {
     padding: 0 0.25em;
 }
 
+/* Two paragraphs in a blockquote need a gap: the rule above zeroes their top padding */
+blockquote p + p {
+    padding-top: 0.4em;
+}
+
 blockquote ul li {
     padding-left: 0;
 }

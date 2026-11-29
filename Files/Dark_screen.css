@@ -714,7 +714,7 @@ tr  {
 blockquote {
     border-left: 0.27em solid silver;
     padding: 0 0.25em;
-    margin: 0.5em 0.25em 0.80em 0.5em;
+    margin: 1.4em 0.25em 0.80em 0.5em;    /* Top: 0.8em + the 0.6em padding-top of a following paragraph */
 }
 
 blockquote p:first-child {
