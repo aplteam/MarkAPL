@@ -1,0 +1,34 @@
+ R←Test_Blockquote_013(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Footnote definitions inside a blockquote belong to the whole document: they are numbered together with
+⍝ all others and listed in the document's single footnote section. Before, a blockquote got a footnote
+⍝ section of its own, and a reference outside it was reported as invalid. The same is true for a
+⍝ blockquote inside a list item.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'> Q[^a].' '>' '> [^a]: inner' '' 'Text[^b].' '' '[^b]: outer' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'<div id="footnotes_div">'⍷html
+ →T.PassesIf∨/'</blockquote><p>Text'⍷html                  ⍝ No footnote section inside the blockquote
+ →T.PassesIf∨/'<li id="fnref1"><p>inner</p>'⍷html
+ →T.PassesIf∨/'<li id="fnref2"><p>outer</p>'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ md←'T[^1].' '' '> [^1]: note' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<sup>1</sup>'⍷html
+ →T.PassesIf 0=≢ns.report
+
+ md←'* item' '' '  > Q[^c].' '  >' '  > [^c]: in a list' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf 1=+/'<div id="footnotes_div">'⍷html
+ →T.PassesIf∨/'</ul><div id="footnotes_div">'⍷html
+ →T.PassesIf∨/'<p>in a list</p>'⍷html
+
+ R←T._OK

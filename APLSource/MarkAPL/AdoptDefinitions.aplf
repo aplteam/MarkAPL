@@ -6,6 +6,7 @@
 ⍝ For `[data]:` the last definition wins, as it does elsewhere.
  ns.linkRefs,←ns2.linkRefs
  ns.abbreviations⍪←ns2.abbreviations
+ ns.footnoteDefs⍪←ns2.footnoteDefs               ⍝ `ns2` did not inject them (`injectFootnotes` is 0)
  :For id value :In ns2.data
      ind←(⊃¨ns.data)⍳⊂id
      :If ind≤≢ns.data

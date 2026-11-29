@@ -153,11 +153,13 @@
                          parms.lineNumberOffset←ns.parms.lineNumberOffset+¯1+⊃ns3.lineNumbers
                          md←noOfBlanks{⍵↓⍨⍺⌊+/∧\' '=⍵}¨drop↑ns3.markdown      ⍝ Lazy lines may be less indented
                          ns2←Init parms md
+                         ns2.injectFootnotes←0                                ⍝ Footnotes are numbered and listed by the whole document
                          ns2←Process ns2
                          ((≢html)⊃html)←(-≢'</li>')↓(≢html)⊃html
                          html,←ns2.html
                          ((≢html)⊃html),←'</li>'
                          report,←ns2.report
+                         ns←ns AdoptDefinitions ns2                           ⍝ Definitions inside a blockquote belong to the whole document
                      :Else
                          (drop para)←CollectItemPara bl
                          i←i+drop-1
