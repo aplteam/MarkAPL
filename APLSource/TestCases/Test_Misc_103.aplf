@@ -1,0 +1,25 @@
+ R←Test_Misc_103(stopFlag batchFlag);⎕TRAP;r
+⍝ Issue #54: a command line variable whose value is enclosed in quotes crashed `GetCommandLineParms`.
+⍝ Values enclosed in quotes as well as plain ones, numbers and empty settings must all be established;
+⍝ anything whose name is not a valid APL name is ignored. Only leading and trailing quotes are removed.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ r←(⊂'Foo=''C:/Buffer/TestParms.json''')MarkAPL.GetCommandLineParms''
+ →T.PassesIf'C:/Buffer/TestParms.json'≡r.Foo
+
+ r←(⊂'filename=''"foo.txt''')MarkAPL.GetCommandLineParms''
+ →T.PassesIf'"foo.txt'≡r.filename
+
+ r←'title=Kai''s doc' 'quoted=''Kai''s doc''' 'empty='''''MarkAPL.GetCommandLineParms''
+ →T.PassesIf'Kai''s doc'≡r.title
+ →T.PassesIf'Kai''s doc'≡r.quoted
+ →T.PassesIf''≡r.empty
+
+ r←'-x' 'Foo=C:/Buffer/TestParms.json' 'width=1200' 'RIDE_INIT=' 'NoValue' 'my-var=3' 'a.b=3' '1x=2' '=4'MarkAPL.GetCommandLineParms''
+ →T.PassesIf'C:/Buffer/TestParms.json'≡r.Foo
+ →T.PassesIf 1200≡r.width
+ →T.PassesIf''≡r.RIDE_INIT
+ →T.PassesIf(,¨'Foo' 'RIDE_INIT' 'width')≡r.⎕NL ¯2
+
+ R←T._OK

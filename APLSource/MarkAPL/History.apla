@@ -1,4 +1,9 @@
 (
+ '* 16.0.1 ⋄ 2026-11-29'
+ '  * Bug fixes'
+ '    * When something like filename=''"foo.txt'' was specified on the command line, it crashed MarkAPL.'
+ '    * A command line setting whose name is not a valid APL name, like `my-var=3`, crashed MarkAPL. It is now ignored.'
+ '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
  '* 16.0.0 ⋄ 2026-10-31'
  '  * Breaking change: `Init`, `MakeHTML_Doc` and `ConvertMarkdownFile` no longer change the parameter'
  '    namespace passed to them, so it can be reused for another document. Parameters established by'
