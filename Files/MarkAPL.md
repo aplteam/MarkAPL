@@ -487,7 +487,7 @@ Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
 
 > Second para.
 
-Note that blockquotes are not restricted in any respect: they may contain anything like paragraphs, tables, lists, headers, definition lists and blockquotes. However, headers are not numbered and do not have anchors attached, and any `<<SubTOC>>` directives within a blockquote are ignored.
+Note that blockquotes are not restricted in any respect: they may contain anything like paragraphs, tables, lists, headers, definition lists and blockquotes. However, headers are not numbered and do not have anchors attached, and any `<<SubTOC>>` directives within a blockquote are ignored. Link references, abbreviations and `[data]:` definitions inside a blockquote count for the whole document, as they would outside it.
 
 
 #### Code blocks

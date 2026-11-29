@@ -1,0 +1,23 @@
+ R←Test_Blockquote_012(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Definitions inside a blockquote belong to the whole document (as in CommonMark): link references,
+⍝ abbreviations and `[data]:`. Before, they were consumed by the blockquote and lost to the rest of the
+⍝ document. A blockquote that holds nothing but definitions produces no output.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'[x][a]' '' '> [a]: https://x.com' '> *[HTML]: Hyper' '> [data]:inbq=1' '' 'HTML here' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf'<p><a href="https://x.com" class="external_link">x</a></p>'≡⊃ns.html
+ →T.PassesIf'<p><abbr title="Hyper">HTML</abbr> here</p>'≡⊃¯1↑ns.html
+ →T.PassesIf 2=≢ns.html                                     ⍝ No (empty) blockquote
+ →T.PassesIf(,⊂'inbq' 1)≡ns.data
+
+ md←'[data]:x=1' '' '> Quote' '>' '> > [data]:x=2' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 2≡2⊃⊃ns.data
+ →T.PassesIf 1=+/∨/¨'already defined'∘⍷¨ns.report
+ →T.PassesIf 1=+/'<blockquote>'∘≡¨ns.html                  ⍝ The inner blockquote vanishes, the outer stays
+
+ R←T._OK
