@@ -1,0 +1,37 @@
+ R←Test_Links_053(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Characters for inline markup in a URL are left alone: in the `href` of a link, the `src` of an image and the
+⍝ visible text of an automatic link. Before, `**b**` in a URL became `<strong>b</strong>` and broke the link.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'[x](https://x.com/a**b**c) and **bold**'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="https://x.com/a**b**c" class="external_link">x</a> and <strong>bold</strong></p>'
+
+ md←,⊂'![p](/a*b*c.png) and *em*'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><img src="/a*b*c.png" alt="p" title="p"> and <em>em</em></p>'
+
+ md←,⊂'<https://x.com/a**b**c> and **bold**'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="https://x.com/a**b**c" class="external_link">https://x.com/a**b**c</a> and <strong>bold</strong></p>'
+
+ md←,⊂'<a_b@x.com> and _em_'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="mailto:a_b@x.com" class="mailto_link">a_b@x.com</a> and <em>em</em></p>'
+
+ md←,⊂'x **domain**:<br><https://aplwiki.com>'           ⍝ A line break before a tag must not shift the mask for tags
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x <strong>domain</strong>:<br><a href="https://aplwiki.com" class="external_link">https://aplwiki.com</a></p>'
+
+ md←,⊂'[**bold** text](https://x.com/) end'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><a href="https://x.com/" class="external_link"><strong>bold</strong> text</a> end</p>'
+
+ R←T._OK

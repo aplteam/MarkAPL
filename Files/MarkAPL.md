@@ -1265,7 +1265,7 @@ When you hover with the mouse over the link the title (that's the stuff between 
 Notes
 
 * The way the title is used is different for external links and bookmark links.
-* You cannot use inline markup (bold, italic, del,...) in the URL.
+* There is no inline markup (bold, italic, del,...) in a URL: characters like `*`, `_` and `~` are part of the URL and are left alone, also in the visible text of an automatic link (see [Automated links (Autolinks)](#)).
 
 The title is optional, therefore the link can also be written as:
 
