@@ -810,7 +810,7 @@ For that reason headers and their associated `<a>` tags are surrounded by `<div 
 The names of the bookmarks are constructed automatically according to this set of rules:
 
 * Remove all formatting. Of a link only its text is kept; an image is removed altogether.
-* Remove everything between `<>`, `()` and `[]`, including the brackets.
+* Remove everything between `<>`, `()` and `[]`, including the brackets. For `()` and `[]` this runs from the first opening bracket to the last closing one: `## a (b) c (d) e` gets `a--e`, so the `c` is lost as well. If that matters, assign an ID via [Special attributes](#).
 * Remove all punctuation, except underscores and hyphens.
 * Keep the APL characters `∆`, `⍙` and `⎕`; the latter ensures that a header `⎕SE` gets a bookmark different from a header `SE`.
 * Remove backticks around code.
