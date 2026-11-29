@@ -24,7 +24,7 @@
  md,←⊂'### B-Level 3 -2-'           ⍝ Double
  md,←⊂'### B-Level 3 -2-'           ⍝ Double
  md,←⊂'### Another /\ Level 3'      ⍝ First
- md,←⊂'### .Another [Vector](vector.co.uk "The respected APL journal") Level 3' ⍝ Double
+ md,←⊂'### .Another [Vector](vector.co.uk "The respected APL journal") Level 3' ⍝ Not a double: the link text is kept
  md,←⊂'### 1 Another Level 3'
  md,←⊂'### 1111'
  md,←⊂'### 2222'
@@ -40,7 +40,7 @@
  →T.PassesIf 18=≢ns.headers
  →T.PassesIf{(≢∪⍵)=⍴⍵}ns.headers[;2]
  warnings←{⍵/⍨∨/¨'Warning'∘⍷¨⍵}ns.report
- →T.PassesIf 17 18 19 21≡∆GetLineNumber¨warnings
+ →T.PassesIf 17 18 19≡∆GetLineNumber¨warnings
  ⍝ The footnote reference in the header on line 7 ends up nested in the header's link, so it must be reported:
  ⍝ The links in the headers on lines 4 and 21 are not allowed either:
  →T.PassesIf('Invalid footnote definition in auto-link headers: line(s) 7' 'Line 4: a header must not contain a link; it is shown as text' 'Line 21: a header must not contain a link; it is shown as text')≡ns.report~warnings

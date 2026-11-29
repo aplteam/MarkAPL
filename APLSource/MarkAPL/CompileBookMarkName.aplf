@@ -9,6 +9,8 @@
      r←txt
      r←'&([A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9A-Fa-f]+);'⎕R''⊢r   ⍝ Remove HTML entities, named and numeric ones
      r←'<.+?>'⎕R''⊣r                       ⍝ Remove everything between <>
+     r←'!\[[^\]]*\]\([^)]*\)'⎕R''⊣r          ⍝ Remove images: `![alt](url)`
+     r←'\[([^\]]*)\]\([^)]*\)' '\[([^\]]*)\]\[[^\]]*\]'⎕R'\1' '\1'⊣r ⍝ Keep the text of links: `[text](url)` and `[text][id]`
      r←RemoveHTML r
      r←'\[.*\]'⎕R''⊣r                      ⍝ Remove everything between []
      r←'\(.*\)'⎕R''⊣r                      ⍝ Remove everything between ()

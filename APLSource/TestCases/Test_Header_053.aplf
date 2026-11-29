@@ -1,0 +1,27 @@
+ R←Test_Header_053(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ For a link in a header the bookmark name keeps the link text, for ATX and SeText headers alike, and for
+⍝ inline links as well as reference links. Before, an ATX header lost the link text. An image is removed.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'## See [here](http://x.com) now'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="see-here-now"'⍷⊃,/ns.html
+
+ md←'See [here](http://x.com) now' '---'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="see-here-now"'⍷⊃,/ns.html
+
+ md←'## See [here][x] now' '' '[x]: http://x.com'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="see-here-now"'⍷⊃,/ns.html
+
+ md←,⊂'## See ![pic](a.png) now'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="see--now"'⍷⊃,/ns.html
+
+ R←T._OK

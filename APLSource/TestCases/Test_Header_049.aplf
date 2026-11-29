@@ -22,7 +22,7 @@
  →T.PassesIf 1=+/'G &#60;a href='⍷html
  →T.PassesIf 1=+/'I [v]&#40;http://x.y) j</h2>'⍷html
  →T.PassesIf 1=+/'K &#60;http://x.y&gt; l</h2>'⍷html
- →T.PassesIf ns.headers[;2]≡'a--b' 'c--d' 'e--f' 'g-v-h' 'i-v-j' 'k-httpxy-l' 'm--n' 'o--r'
+ →T.PassesIf ns.headers[;2]≡'a-v-b' 'c-v-d' 'e--f' 'g-v-h' 'i-v-j' 'k-httpxy-l' 'm-v-n' 'o--r'
 
  ⍝ Code and images are not links:
  →T.PassesIf 1=+/'M <code>[v](http://x.y)</code> n</h2>'⍷html

@@ -35,6 +35,7 @@
  '    * Definition lists: a further paragraph of a definition, after an empty line, was merged into the one above; it now gets a `<p>` of its own. A trailing `\` now injects a `<br>`, as it does in ordinary paragraphs; before, the backslash showed up.'
  '    * Tables: header cells kept their leading and trailing spaces; they are now trimmed like all other cells. The cells that pad a short row held blanks; they are now empty.'
  '    * Bookmark names: numeric HTML entities like `&#169;` and named ones with digits like `&frac12;` are now removed like other entities; before their digits and letters ended up in the name.'
+ '    * Bookmark names: for a link in a header the text of the link is kept. Before, an ATX header lost it (`see--now`) while a SeText header kept it (`see-here-now`).'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
