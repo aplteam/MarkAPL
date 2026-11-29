@@ -24,12 +24,12 @@ Okay, got it. There is also a [cheat sheet][cheatsheet] available.
 
 Markdown, more readable and maintainable than HTML, can be transformed into HTML.
 
-Because of its advantages over HTML and because the rules are easy to learn, Markdown became ubiquitous: many big names are using it now. Examples are Stack Overflow, Git, SourceForge and Trello. Wiki engines have also started to adopt the concept.
+Because of its advantages over HTML and because the rules are easy to learn, Markdown became ubiquitous: many big names are using it now. Examples are Stack Overflow, GitHub, SourceForge and Trello. Wiki engines have also started to adopt the concept.
 
 
 ### Is there a Markdown standard?
 
-Yes and no. The original implementation by John Gruber had no specification at all, just a Perl script and test cases. Unfortunately, it was also quite buggy. Gruber has not put any further work into developing his brainchild. Some consider the original Markdown therefore abandonware[^abandon].
+Yes and no. The original implementation by John Gruber had no specification at all, just a Perl script and test cases. Unfortunately, it was also quite buggy. Gruber has not put any further work into developing his brainchild. Some therefore consider the original Markdown abandonware[^abandon].
 
 Because of the bugs, some ambiguities and the lack of much-needed features, several flavours of an enhanced Markdown evolved, the most important ones being [GitHub-flavoured Markdown][git], [Markdown Extra][markdown_extra] and [PanDoc's Markdown][pandoc].
 
@@ -42,7 +42,7 @@ Because of the bugs, some ambiguities and the lack of much-needed features, seve
 ### MarkAPL, Markdown, Markdown Extra and CommonMark
 
 
-CommonMark [^commonmark] is an attempt to establish a standard for Markdown.
+CommonMark[^commonmark] is an attempt to establish a standard for Markdown.
 
 `MarkAPL` aims to implement the original Markdown specification with few exceptions. It also aims to implement most --- but not all --- of the Markdown Extra enhancements.
 
@@ -79,12 +79,12 @@ Compatibility, features, bugs
 * Note that `\` is considered an escape character **only** when there is
   something to escape to the right of the backslash character, otherwise the `\` will survive untouched.
 
-  However, escaping is a more complex issue than you might expect; see [Escaping](#) for details
+  However, escaping is a more complex issue than you might expect; see [Escaping](#) for details.
 
 * For defining attributes a pair of double quotes must be used. Single quotes are not recognised as delimiters; they become part of the attribute value. (This contradicts the original Markdown documentation but due to a bug it did not work with the original Markdown implementation either.)
 
 * `MarkAPL` does not have the concept of "loose list items". In
-  CommonMark, the contents of any list item that is followed by a space line is called a "loose" list item and wrapped into an additional `<p>` tag.
+  CommonMark, the contents of any list item that is followed by a blank line is called a "loose" list item and wrapped into an additional `<p>` tag.
 
   This is of little value and complicates matters enormously. Therefore `MarkAPL` simply ignores a single empty line between list items.
 
@@ -102,7 +102,7 @@ Compatibility, features, bugs
 
   Note that there are other --- and better --- ways to achieve the same goal: see [Line breaks](#) for details.
 
-* [Special attributes](#) are partly implemented with a syntax that differs slightly from Markdown Extra, and with good reasons.
+* [Special attributes](#) are partly implemented with a syntax that differs slightly from Markdown Extra, and with good reason.
 
 * ~~A colon (`:`) in a [footnote](#Footnotes) is replaced by `:<br>`. This can be switched off by setting [markdownStrict](#) to 1.~~
 
@@ -155,8 +155,8 @@ Compatibility, features, bugs
   | `...`  |  ... | Ellipsis
   | `<<`  |  << | Guillemets
   | `>>`  |  >> | Guillemets
-  | `--`  |  -- | n-dash
-  | `---`  |  --- | m-dash
+  | `--`  |  -- | en dash
+  | `---`  |  --- | em dash
   | `==>`  |  ==> |
   | `<==`  |  <== |
   | `<==>`  |  <==> |
@@ -182,10 +182,9 @@ Compatibility, features, bugs
 
 * If you are using `MarkAPL` as an APL programmer: there are helpers available that convert APL arrays into Markdown. There is a document available discussing those: "MarkAPL for Programmers".
 
-* `MarkAPL` parameters can be embedded into a document - see [embedded
-  parameters](#Embedding parameters with `[parm]:`) for details.
+* `MarkAPL` parameters can be embedded into a document --- see [embedded parameters](#Embedding parameters with `[parm]:`) for details.
 
-* Using `*` and `**` inside words. While `_` and `__` are ignored when part of a word, you can use `*` and `**` inside a word. This was introduced in version 7.0.0
+* Using `*` and `**` inside words. While `_` and `__` are ignored when part of a word, you can use `*` and `**` inside a word. This was introduced in version 7.0.0.
 
   Examples: `As*ter*isks` leads to As*ter*isks and `Un_der_scores` to Un_der_scores while `As**ter**isks` leads to As**ter**isks and `Un__der__scores` to Un__der__scores.
 
@@ -193,7 +192,7 @@ Compatibility, features, bugs
 
   `[ ] `, `[x] ` and `[X] ` at the start of any list item are converted to check boxes.
 
-   See [Check boxes](#) for details.
+  See [Check boxes](#) for details.
 
 * Collapsibles and accordions
 
@@ -211,7 +210,7 @@ Compatibility, features, bugs
 
   Since version 3.6 `MarkAPL` recognizes and processes the so-called LeanPub extensions which are discussed in a separate document. They must be switched on by setting the parameter `leanpubExtensions` to 1 because it defaults to 0. These extensions allow the author to emphasize particular lines in code blocks and inject asides as well as messages: errors, warnings, tips and more.
 
-  The set of CSS style sheets `MarkAPL` comes with rules for these extensions, but this can of course be changed to your liking by using a tailor-made style sheet.
+  The CSS style sheets that come with `MarkAPL` contain rules for these extensions, but this can of course be changed to your liking by using a tailor-made style sheet.
 
   LeanPub extensions can be useful in a document whether you want to publish on the LeanPub platform or not.
 
@@ -277,7 +276,7 @@ Notes:
 
 * Special attributes got introduced by Markdown Extra, and they are partly supported in Pandoc but they are not part of the CommonMark specification. However, they are recognized by `MarkAPL` with a syntax that is slightly different from other implementations. This makes it much less probable that the user needs to escape any `{` and `}` characters at the cost of compatibility.
 
-* Regarding the LeanPub extension see the separate document "LeanPubExtensions.html".
+* Regarding the LeanPub extensions see the separate document "LeanPubExtensions.html".
 
 #### Check boxes
 
@@ -462,7 +461,7 @@ This is the result:
 > > Donec sit amet nisl. Aliquam `(+/⍵)÷⍴,⍵` semper ipsum sit amet velit. Suspendisse
 > > id sem consectetuer libero luctus adipiscing.
 
-However, `MarkAPL` allows you to be lazy and only put the > before the first line of a paragraph:
+However, `MarkAPL` allows you to be lazy and only put the `>` before the first line of a paragraph:
 
 ~~~
 > This is a **lazy** blockquote with two paragraphs. Lorem ipsum dolor sit amet,
@@ -496,7 +495,7 @@ Code blocks can be marked up in two different ways, fencing or by injecting a `<
 
 ##### Fencing
 
-You can use the "Git" style with three --- or more --- backticks as shown here:
+You can use the GitHub style with three --- or more --- backticks as shown here:
 
 <pre>
 ```
@@ -547,7 +546,7 @@ Notes:
 
 You can also mark a block of text with the HTML `<pre>` tag. This is particularly useful in order to show the fencing characters as part of the code.
 
-If you need to assign an ID or a class or any styling stuff to the `<pre>` tag of a code block you can do this
+If you need to assign an ID or a class or any styling stuff to the `<pre>` tag of a code block you can do this:
 
 ~~~
 <pre id="foo" class="my">
@@ -555,7 +554,7 @@ If you need to assign an ID or a class or any styling stuff to the `<pre>` tag o
 </pre>
 ~~~
 
-There is no other way since assigning a [special attribute](#Special-attributes) to a fenced block as shown here:
+There is no other way: a [special attribute](#Special-attributes) assigned to a fenced block like this:
 
 <pre>
 ~~~{#foo}
@@ -563,7 +562,7 @@ There is no other way since assigning a [special attribute](#Special-attributes)
 ~~~
 </pre>
 
-This assigns the attributes _not_ to the `<pre>` tag but to the inner `<code>` tag:
+goes _not_ to the `<pre>` tag but to the inner `<code>` tag:
 
 ~~~
 <pre tabindex="0"><code id="foo">...</code></pre>
@@ -780,14 +779,14 @@ Note that you may have trailing `#` characters as well, but they are simply igno
 
 ##### ATX versus SeText syntax
 
-* The SeText syntax is contributing to the readability of a document.
+* The SeText syntax contributes to the readability of a document.
 * The ATX syntax makes it easier for an author to search for a specific header.
 
-  However, that does not matter in case you edit your Markdown with an editor that allows walking the Markdown via the TOC.
+  However, that does not matter if you edit your Markdown with an editor that allows walking the Markdown via the TOC.
 
 ##### Headers and bookmarks
 
-By default `MarkAPL` automatically embraces headers (`<h\{number\}>`) by bookmark anchors. Use `parms.bookmarkLink` (default: 6 = all levels) to change this: setting this to 0 suppresses this feature altogether. You can also assign a number less than 6. For example, assigning 3 means that all headers of level 1, 2 and 3 are embraced by bookmark anchors while headers of level 4, 5 and 6 are not.
+By default `MarkAPL` automatically wraps headers (`<h{number}>`) in bookmark anchors. Use `parms.bookmarkLink` (default: 6 = all levels) to change this: setting this to 0 suppresses this feature altogether. You can also assign a number less than 6. For example, assigning 3 means that all headers of level 1, 2 and 3 are wrapped in bookmark anchors while headers of level 4, 5 and 6 are not.
 
 Note that both ID and HREF are assigned the same value. Clicking a header therefore scrolls it to the top of the window.
 
@@ -932,7 +931,7 @@ This is a paragraph
 
 However, note that "will be ignored" will _not_ make it into the final document.
 
-Until version 12, the most important syntax was when you want to have an opening tag like a `<div>` and a corresponding `</div>` around some Markdown stuff. For simplicity let's assume that it is just a paragraph with a single word: "foo" in bold.
+Before version 12, the most common use of HTML blocks was wrapping some Markdown in an opening tag such as `<div>` and its closing `</div>`. For simplicity let's assume that it is just a paragraph with a single word: "foo" in bold.
 
 An HTML block must always start with either `<` or `</`:
 
@@ -961,7 +960,7 @@ Notes:
 
    Without an empty line above and below the paragraph, the three lines would form a single HTML block, and any Markdown in the middle line would be passed through unprocessed.
 
-The `<pre>` blocks are different in so far as there is no Markdown processing done to anything between `<pre>` and `</pre>` anyway; therefore you can have just one block without any disadvantages.
+The `<pre>` blocks are different insofar as there is no Markdown processing done to anything between `<pre>` and `</pre>` anyway; therefore you can have just one block without any disadvantages.
 
 #### Horizontal rulers
 
@@ -1052,7 +1051,7 @@ results in this HTML:
 
 <<SubTOC>>
 
-First of all, all inline markup does **not** touch code, be it inline code or a code block.
+Inline markup never touches code, be it inline code or a code block.
 
 Inline markup can be used in paragraphs, lists, table cells, blockquotes, definition lists and headers but also in the link text of [Links](#). In the alt text and the title of an image, and in the title of a link, the markup is removed and only the text is kept: tags would show up in the tooltip.
 
@@ -1153,7 +1152,7 @@ There are two different ways to enforce a line break (= inserting a `<br>` tag) 
   A backslash at the end of the **last** line of a paragraph or a list item is simply dropped: nothing follows that could be broken onto a new line.
 * Insert `<br>`. This is the recommended way: it is readable and can be used in table cells as well.
 
-Having two spaces at the end of a paragraph or list item is according to the Markdown implementation --- and also the early versions of `MarkAPL` --- designed to inject a line break. This caused bug reports by people who accidentally added two spaces to the end of a line without realizing and then started to wonder where exactly the line break was coming from. It seemed to be a bad idea from the start; therefore this feature was removed from `MarkAPL` in version 1.3.0.
+Having two spaces at the end of a paragraph or list item is according to the original Markdown implementation --- and also the early versions of `MarkAPL` --- designed to inject a line break. This caused bug reports by people who accidentally added two spaces to the end of a line without realizing and then started to wonder where exactly the line break was coming from. It seemed to be a bad idea from the start; therefore this feature was removed from `MarkAPL` in version 1.3.0.
 
 
 ##### Inline code (verbatim)
@@ -1164,7 +1163,7 @@ You can insert code samples into paragraphs, blockquotes, lists, cells, footnote
 This: `is code`
 ~~~
 
-Note that in order to show a backtick within code you need to double the backticks that indicate the start and end of the code:
+Note that in order to show a backtick within code you need to use two backticks to start and end the code:
 
 ~~~
 `` A backtick: ` ``
@@ -1211,23 +1210,23 @@ This is the outcome: ```` {+/⍳≢⍵} `` ⌹ ``` --- no inline code at all.
 
 `MarkAPL` converts a number of shortcuts:
 
-* Pairs of double-quotes (`"`) are exchanged against their typographically correct equivalents "like here" while the [`lang`](#) parameter decides what's going to be the opening and what's the closing one: Germany/Austria/Switzerland have different ideas in this respect from the rest of the world.
+* Pairs of double-quotes (`"`) are replaced by their typographically correct equivalents "like here" while the [`lang`](#) parameter decides what's going to be the opening and what's the closing one: Germany/Austria/Switzerland have different ideas in this respect from the rest of the world.
 
   Note also that this means that mentioning a single double-quote requires it to be put between backticks or escaped with a `\` character when there are also pairs of double-quotes in the same paragraph, cell, list item, blockquote or header because otherwise `MarkAPL` cannot decide what is an opening and what is a closing one and which one is supposed to survive verbatim.
 
   A single double quote (") however is simply shown as is, though it is reported as a warning on `ns.report`.
 
-* Three dots (`...`) are exchanged against an ellipsis: ...
-* Three hyphens (`---`) are exchanged against ---.
+* Three dots (`...`) are replaced by an ellipsis: ...
+* Three hyphens (`---`) are replaced by ---.
 
   This is called an em dash: a dash with the length of the character `m`.
 
-* Two hyphens (`--`) are exchanged against --.
+* Two hyphens (`--`) are replaced by --.
 
   This is called an en dash: a dash with the length of the character `n`.
 
-* `(c)` and `(C)` are exchanged against (c).
-* `(tm)` and `(TM)` are exchanged against (tm).
+* `(c)` and `(C)` are replaced by (c).
+* `(tm)` and `(TM)` are replaced by (tm).
 
   Neither is converted directly after a letter or a digit: `x(c)` stays as it is.
 * `<<` and `>>` are converted into <<Guillemets>>.
@@ -1306,7 +1305,7 @@ creates this HTML:
 
 ##### Internal links (bookmarks)
 
-Bookmark links are defined by a leading `#`. This character tells that the link points to somewhere in the same document.
+Bookmark links are defined by a leading `#`. This character tells `MarkAPL` that the link points to somewhere in the same document.
 
 The text of a bookmark link is turned into a bookmark name by the rules for headers (see [Headers and bookmarks](#)): only digits, the letters of the ASCII character set, lowercase or uppercase, the underscore and the hyphen are kept, blanks become hyphens, and text in `()` and `[]` is dropped; any other character is removed without a warning. The APL characters `∆`, `⍙` and `⎕` are kept as well, so `[⎕SE](#)` and `[SE](#)` point to different headers.
 
@@ -1448,15 +1447,14 @@ This on the other hand does **not** work:
 
 The reason is simple:
 
-* In the first expression the backticks are removed before the contents between `[`
-  and `]`, and the remaining content is converted into a link but also still marked up with `<code>`.
+* In the first expression the link text is code: the backticks are ignored when the bookmark is worked out, and the link text is still marked up with `<code>`.
 * The second statement is treated like code. No links then: it is taken
   verbatim.
 
 
 ##### Links and special attributes
 
-[Special attributes](#) can be assigned to all links but references to link references:
+[Special attributes](#) can be assigned to all links except those that use a link reference:
 
 * `<https://github.com/aplteam/MarkAPL{#foo1}>`
 * `[BookMark Link](# {#foo2})`
@@ -1486,12 +1484,11 @@ If your lists comprise just short single sentences then you will find lists easy
 
 1. If a list follows a paragraph no blank line is needed between the paragraph and the list.
 
-   Note that this makes life often easier because pretty much everybody assumes that one can start a list straight away after
-   a paragraph.
+   Note that this often makes life easier because pretty much everybody assumes that one can start a list straight away after a paragraph.
 
-   Watch out, this can backfire: if you insert line breaks into a paragraph by pressing the `<enter>` key, and a line within a paragraph happens to start with a number followed by a dot and a space then this **starts a list**. Same for a line that starts with any other list marker (`*`, `-`, `+`, or a number followed by `)`) and a space.
+   Watch out, this can backfire: if you insert line breaks into a paragraph by pressing the `<return>` key, and a line within a paragraph happens to start with a number followed by a dot and a space then this **starts a list**. Same for a line that starts with any other list marker (`*`, `-`, `+`, or a number followed by `)`) and a space.
 
-   In real life however this: a) happens rarely and b) people are way more likely to want to start a list when it doesn't. That's why `MarkAPL` is taking this approach.
+   In real life, however, this rarely happens, and people are far more likely to expect a list to start straight after a paragraph. That's why `MarkAPL` is taking this approach.
 
 1. A list definition --- including all sub lists --- breaks at two consecutive
    empty lines.
@@ -1533,16 +1530,16 @@ If your lists comprise just short single sentences then you will find lists easy
   belonging to a list item are ignored.
 
 1. There is no concept of "loose" or "tight" lists. As a consequence the
-   initial contents of a list item is never wrapped in a `<p>` tag.
+   initial content of a list item is never wrapped in a `<p>` tag.
 
    Note that this is a `MarkAPL` restriction.
 
 1. Closing `</li>` tags are optional according to the W3C HTML5
-   specification. However, `MarkAPL` adds **always** a closing `</li>` tag starting with version 2.0.
+   specification. However, `MarkAPL` **always** adds a closing `</li>` tag starting with version 2.0.
 
-Note that these rules differ from the original Markdown specification (which are inconsistent) and CommonMark (which are consistent but very complex).
+Note that these rules differ from the original Markdown specification (whose rules are inconsistent) and CommonMark (whose rules are consistent but very complex).
 
-Originally `MarkAPL` attempted to implement the CommonMark rules. However, the first bug reports all referred to list problems, and only one was a true bug. Everything else was caused by misunderstanding those very complex rules. Therefore, starting with version 1.3.0, `MarkAPL` now has its own ---  simpler and still consistent --- set of rules. With these easier to understand rules everything can be achieved but wrapping the content of a list item into a `<p>` tag.
+Originally `MarkAPL` attempted to implement the CommonMark rules. However, the first bug reports all referred to list problems, and only one was a true bug. Everything else was caused by misunderstanding those very complex rules. Therefore, starting with version 1.3.0, `MarkAPL` now has its own --- simpler and still consistent --- set of rules. With these easier to understand rules everything can be achieved but wrapping the content of a list item into a `<p>` tag.
 
 **A word of warning:** getting the number of space characters wrong --- in particular for sub-paragraphs, images, tables, blockquotes and/or code blocks --- is the most common reason for unexpected results. You are advised to use a monospace font since this makes it much easier to spot such problems, or to avoid them in the first place.
 
@@ -1551,7 +1548,7 @@ Originally `MarkAPL` attempted to implement the CommonMark rules. However, the f
 
 Bulleted --- or unordered --- lists can be marked by an asterisk (`*`), a plus (`+`) or a minus (`-`). There might be zero to three space characters between the left margin and the list marker. There might be any number of space characters between the list marker and the beginning of the contents.
 
-Note that for nesting you need to have at least one more space to the left of the list marker per additional level. Although you can choose the number of spaces freely items that are supposed to end up on the same level must have the same number of leading spaces, otherwise results become unpredictable.
+Note that for nesting you need to have at least one more space to the left of the list marker per additional level. Although you can choose the number of spaces freely, items that are supposed to end up on the same level must have the same number of leading spaces, otherwise results become unpredictable.
 
 It is recommended to indent with readability in mind.
 
@@ -1566,7 +1563,6 @@ Example:
     * Medium brown
   * Magenta
 * Third line
-
 ~~~
 
 This results in this:
@@ -1644,7 +1640,7 @@ However, this would work as well:
 ~~~
 * This is a list item with plenty of words.  Lorem ipsum dolor sit amet,
  consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-     Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae,risus.
+     Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
   Donec sit amet nisl. Aliquam `(+/⍵)÷⍴,⍵` semper ipsum sit amet
   velit. Suspendisse id sem
             consectetuer libero luctus adipiscing.
@@ -1656,7 +1652,7 @@ In all cases this would be the result:
 ---
 * This is a list item with plenty of words.  Lorem ipsum dolor sit amet,
  consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-     Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae,risus.
+     Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
   Donec sit amet nisl. Aliquam `(+/⍵)÷⍴,⍵` semper ipsum sit amet
   velit. Suspendisse id sem
             consectetuer libero luctus adipiscing.
@@ -1738,7 +1734,7 @@ If you want to have a line break at the end of a line add a backslash to that li
 
 Alternatively you can insert `<br>` anywhere into a paragraph in order to enforce a line break; see [Line breaks](#) for details.
 
-Note that the original Markdown syntax for line breaks (having two spaces at the end of a line) is **not** supported by `MarkAPL`, and for good reasons: hard to spot (if at all), likely to be inserted by accident and therefore likely to cause confusion.
+Note that the original Markdown syntax for line breaks (having two spaces at the end of a line) is **not** supported by `MarkAPL`, and for good reason: hard to spot (if at all), likely to be inserted by accident and therefore likely to cause confusion.
 
 You can assign [Special attributes](#) to a paragraph. With a multi-line paragraph, the special attribute must go into the **last line** as shown in this example:
 
@@ -2016,7 +2012,7 @@ C:\\~\myfile
 
 #### Reserved names (CSS)
 
-There are a few HTML elements that get a class name assigned by `MarkAPL` in order to tell them apart from other HTML elements for easier styling. However, this is discussed in a separate document "Styles.html".
+There are a few HTML elements that get a class name assigned by `MarkAPL` in order to tell them apart from other HTML elements for easier styling. This is discussed in a separate document "Styles.html".
 
 
 #### Special attributes
@@ -2028,7 +2024,7 @@ One can add special attributes --- that is an ID, class name(s) and other attrib
 * Headers
 * Horizontal rulers
 * Images
-* Links (but not references to link references)
+* Links (except those that use a link reference)
 * Lists
 * Paragraphs
 * Tables
@@ -2101,7 +2097,7 @@ Naturally a paragraph that runs over several lines in the Markdown must define a
 
 It is recommended that special attributes are defined on the last line of a paragraph, standing on their own. However, they will be recognized when put at the end of the last line without standing on their own.
 
-Note that there is a chance for content being mistaken as a special attribute, but this chance is very small indeed. If that happens just escape the curlies with a backslash character:
+Note that there is a chance of content being mistaken as a special attribute, but this chance is very small indeed. If that happens just escape the curlies with a backslash character:
 
 ~~~
 
@@ -2130,7 +2126,7 @@ Example:
 ~~~
 
 This establishes the key-value pairs as a vector of two-item vectors in
-`ns.data` (APL Programmers only).
+`ns.data` (APL programmers only).
 
 The statements shown will create this:
 
@@ -2239,7 +2235,7 @@ Defaults to 6. That means that all headers of level 1 to 6 are going to be embra
 
 Set this to 0 to suppress the insertion of automated bookmark links altogether.
 
-There is not really a good reason for suppressing this except `MarkAPL` calling itself recursively for, say,  blockquotes. Those blockquotes might contain headers, but you don't want them anchored or numbered -- they might interfere with your real headers.
+There is not really a good reason for suppressing this except `MarkAPL` calling itself recursively for, say, blockquotes. Those blockquotes might contain headers, but you don't want them anchored or numbered -- they might interfere with your real headers.
 
 
 #### bookmarkMayStartWithDigit
@@ -2345,7 +2341,7 @@ Headers (`<h1>` to `<h6>` tags) are surrounded by an `<a>` tag. Clicking a heade
 
 It has an unwanted effect as well: assigning `page-break-after: avoid` to any `<h{number}>` tag might not prevent a break because it will then break after the `<a>` tag.
 
-For that reason headers are surrounded by a `<div>` tag with class="h_tag". That allows to define `page-break-after: avoid` for the `<div>`, and it will all work as expected.
+For that reason headers are surrounded by a `<div>` tag with class="h_tag". That allows you to define `page-break-after: avoid` for the `<div>`, and it will all work as expected.
 
 However, there are situations when you might not want this div. By setting `div_h_tag` --- which defaults to 1 --- to 0 you can prevent this from happening.
 
@@ -2465,7 +2461,7 @@ In short, if you want the Markdown to be interpreted according to the standard b
 Enhancements that require specific code in the Markdown are **not** affected:
 
 * Short bookmark links
-* `\` at the end of lines for lines breaks
+* `\` at the end of lines for line breaks
 * Embedded parameters: `[parm]:`
 * Embedded data: `[data]:`
 * Embedded calls to APL functions
@@ -2490,7 +2486,7 @@ An integer or integer vector that defaults to 0, meaning that headers are not nu
 
 #### outputFilename
 
-Note that this is relevant only to APL Programmers.
+Note that this is relevant only to APL programmers.
 
 Defaults to an empty vector. If specified the HTML will be written to this file by the `Markdown2HTML` and the `ConvertMarkdownFile` method; refer to the "MarkAPL for programmers" document for details.
 
@@ -2502,7 +2498,7 @@ Note that in case [`createFullHtmlPage`](#) is not a Boolean but `¯1` (that's t
 
 #### printCSS
 
-The name of the CSS file (or several CSS files separated by commata) for printing. Defaults to `Classic_print.css` since version 16.0. If this is empty no CSS for printing purposes is injected or linked to.
+The name of the CSS file (or several CSS files separated by commas) for printing. Defaults to `Classic_print.css` since version 16.0. If this is empty no CSS for printing purposes is injected or linked to.
 
 
 #### reportLinks
@@ -2541,7 +2537,7 @@ If specified this parameter overwrites the user's preferences in Meddy.
 
 #### screenCSS
 
-The name of the CSS file (or several CSS files separated by commata) for the screen. Defaults to `Classic_screen.css` since version 16.0. If this is empty no CSS for viewing purposes is injected or linked to.
+The name of the CSS file (or several CSS files separated by commas) for the screen. Defaults to `Classic_screen.css` since version 16.0. If this is empty no CSS for viewing purposes is injected or linked to.
 
 #### smoothScrolling
 
@@ -2552,7 +2548,7 @@ Boolean that defaults to 1. It adds `style="scroll-behavior:smooth"` to the `<ht
 
 Integer that defaults to 1. It means that in case [numberHeaders](#) is on, the first number is 1.
 
-This can be useful if you combine multiple independent markdown documents into a single HTML file. In that case you would start with the default, but for the second document you would set this to 2 and so on.
+This can be useful if you combine multiple independent Markdown documents into a single HTML file. In that case you would start with the default, but for the second document you would set this to 2 and so on.
 
 Naturally this parameter is ignored in case `numberHeaders` is 0.
 
@@ -2560,23 +2556,23 @@ Naturally this parameter is ignored in case `numberHeaders` is 0.
 
 Boolean that defaults to 1. If you want to suppress sub TOCs no matter whether there are any included in the Markdown or not then set this to 0.
 
-When set to 0 then any strings `<<SubTOC>>` are removed from the Markdown before processing it. This is mainly needed in order to suppress SubTOCs in blockquotes: those are processed by `MarkAPL` recursively, and you don't want to have any SubTocs injected into a blockquote.
+When set to 0 then any strings `<<SubTOC>>` are removed from the Markdown before processing it. This is mainly needed in order to suppress SubTOCs in blockquotes: those are processed by `MarkAPL` recursively, and you don't want to have any SubTOCs injected into a blockquote.
 
 Note that in case [toc](#) is 0 then no sub topics are inserted, no matter what the actual setting of `subTocs` is.
 
 
 #### syntaxSugar
 
-Boolean that defaults to 1. Set this to 0 if you don't want `MarkAPL` to carry out the operations that are associated with syntactical sugar. That means not exchanging...
+Boolean that defaults to 1. Set this to 0 if you don't want `MarkAPL` to carry out the operations that are associated with syntactical sugar. With 0, `MarkAPL` does not replace:
 
-* `...` by ellipses.
-* `---` by em-dashes. You may or you may not have blanks around them.
-* `--` by en-dashes. You may or you may not have blanks around them.
-* straight quotes by curly quotes.
-* It does not replace `(c)` by the copyright symbol.
-* It does not replace `(tm)` by the trade-mark symbol.
-* It does not replace `<<` and `>>` by Guillemets.
-* Neither `==>` nor `<==` nor `<==>` are replaced by arrows.
+* `...` by an ellipsis
+* `---` by an em dash, with or without blanks around it
+* `--` by an en dash, with or without blanks around it
+* straight double quotes by curly quotes
+* `(c)` by the copyright symbol
+* `(tm)` by the trademark symbol
+* `<<` and `>>` by guillemets
+* `==>`, `<==` and `<==>` by arrows
 
 Note that prior to version 3.4 this was called [`markdownStrict`](#).
 
@@ -2670,7 +2666,7 @@ Please report any bugs to <mailto:kai@aplteam.com>. I appreciate:
 
 ### Unexpected results
 
-Before reporting a bug please check carefully your Markdown. More often than not mistakes in the Markdown are causing the problem.
+Before reporting a bug please carefully check your Markdown. More often than not mistakes in the Markdown are causing the problem.
 
 If you cannot work out why it goes wrong report it to me -- see the previous topic for how to report a problem.
 
