@@ -1986,6 +1986,8 @@ These characters can, depending on the context, have a special meaning in Markdo
 
 It means that these characters can be escaped but at the same time `C:\Temp\MyFoo.txt` becomes just C:\Temp\MyFoo.txt: there is no need to double the backslashes.
 
+An escaped `<` or `>` is shown as such: `\<b>` is text rather than a tag, `\<br>` is no line break and `\<https://aplwiki.com>` no automatic link. `\>` works likewise.
+
 Note that there is an edge case however: if `\"` has a preceding (opening) `"` then it is **not** considered an escape character.
 
 This has two effects:

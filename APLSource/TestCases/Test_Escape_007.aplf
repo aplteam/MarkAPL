@@ -1,0 +1,38 @@
+ R←Test_Escape_007(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ An escaped `<` or `>` is text: `\<b>` shows "<b>" instead of starting bold, `\<br>` is no line break and
+⍝ `\<https://…>` no automatic link. The backslash goes. Before, the tag stayed active and the backslash showed.
+⍝ In code a backslash stays as it is.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'a \<b>bold\</b> c'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>a &lt;b&gt;bold&lt;/b&gt; c</p>'
+
+ md←,⊂'x \> y and a <b>b</b>'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>x &gt; y and a <b>b</b></p>'
+
+ md←,⊂'one\<br>two<br>three'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>one&lt;br&gt;two<br>three</p>'
+
+ md←,⊂'\<https://x.com> and <https://y.com>'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>&lt;https://x.com&gt; and <a href="https://y.com" class="external_link">https://y.com</a></p>'
+
+ md←,⊂'`\<b>` and \<i>'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><code>\&lt;b&gt;</code> and &lt;i&gt;</p>'
+
+ md←'' '\<div> not a block'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>&lt;div&gt; not a block</p>'
+
+ R←T._OK

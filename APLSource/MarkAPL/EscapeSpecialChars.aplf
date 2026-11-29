@@ -35,6 +35,8 @@
              replace,←'(?<!<)<<(?!<)' '(?<!>)>>(?!>)'  ⍝ Otherwise `<Guillemets>` in `<<Guillemets>>` looks like a tag
              replaceBy,←'\&lt;\&lt;' '\&gt;\&gt;'
          :EndIf
+         replace,←'\\<' '\\>'                    ⍝ Escaped: always text, and the "\" goes
+         replaceBy,←'\&lt;' '\&gt;'
          replace,←⊂'(?<!\\)&'                   ⍝ Not "\&" ?
          replace,←⊂'<[a-zA-Z][a-zA-Z0-9]*>'     ⍝ Opening tags pure
          replace,←⊂'<[a-zA-Z][a-zA-Z0-9]*\s[^<>]*>'  ⍝ Opening tags with attributes (no "<" in between: "a<b ... <a href>" is not a tag)
