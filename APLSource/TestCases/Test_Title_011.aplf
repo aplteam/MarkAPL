@@ -1,0 +1,28 @@
+ R←Test_Title_011(stopFlag batchFlag);⎕TRAP;md;ns;html;parms
+⍝ A title taken from the level-1 header loses the tags of any inline markup but keeps the text. Before,
+⍝ it was cut at the first tag: `# Hello *World*` gave "Hello ". A header number stays part of it.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'# Hello *World*' '' 'Text'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ parms←MarkAPL.CreateParms
+ html←parms MarkAPL.MakeHTML_Doc ns.html
+ →T.PassesIf(⊂'<title>Hello World</title>')∊html
+
+ md←'# A `code` & **b**' '' 'Text'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ parms←MarkAPL.CreateParms
+ html←parms MarkAPL.MakeHTML_Doc ns.html
+ →T.PassesIf(⊂'<title>A code &amp; b</title>')∊html
+
+ parms←MarkAPL.CreateParms
+ parms.numberHeaders←1
+ ns←MarkAPL.Init parms('# Hello *World*' '' 'Text')
+ ns←MarkAPL.Process ns
+ html←ns.parms MarkAPL.MakeHTML_Doc ns.html
+ →T.PassesIf(⊂'<title>1. Hello World</title>')∊html
+
+ R←T._OK
