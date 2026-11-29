@@ -1,0 +1,23 @@
+ R←Test_Data_009(stopFlag batchFlag);⎕TRAP;ns;md;parms
+⍝ A data definition may be indented by up to three spaces. Before, the indentation became part of the
+⍝ name, and the definition was reported as invalid. With four spaces the line is an ordinary paragraph.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.verbose←0
+ md←' [data]:one=1' '  [data]:two=''2''' '   [data]:three=3' '' 'This is a para.'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.data≡('one' 1)('two'(,'2'))('three' 3)
+ →T.PassesIf 0=≢ns.report
+ →T.PassesIf ns.html≡,⊂'<p>This is a para.</p>'
+
+ md←'    [data]:four=4' '' 'This is a para.'
+ ns←MarkAPL.Init parms md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 0=≢ns.data
+ →T.PassesIf 0=≢ns.report
+ →T.PassesIf(⊂'<p>[data]:four=4</p>')∊ns.html
+
+ R←T._OK

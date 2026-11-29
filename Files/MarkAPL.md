@@ -2160,7 +2160,7 @@ The statements shown will create this:
 Notes:
 
 * The keyword ("data") is case insensitive.
-* `[data]:` can appear anywhere in the document.
+* `[data]:` can appear anywhere in the document. It must start in the first column, or be indented by up to three spaces.
 * There may be any number of space characters between "[data]:" and the
   name.
 * The name must start with an ASCII letter or an underscore and may otherwise contain ASCII letters, digits and underscores.
