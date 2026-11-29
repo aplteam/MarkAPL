@@ -509,7 +509,7 @@ li > ol {
 li {
     line-height: 1.45;
     margin-left: 1.38em;
-    margin-bottom: 0.3em;
+    margin-bottom: 0.25em;
 }
 
 ul > li {
@@ -528,6 +528,11 @@ li ul {
     margin-left: 0.27em;
 }
 
+/* Two paragraphs that follow each other directly. This must come before "li p", which has its own spacing */
+p + p {
+    padding-top: 0.3em;
+}
+
 li p {
     padding: 1px 0 0 0;
     margin: 0.55em 0 0.27em 0;
@@ -537,7 +542,7 @@ li p {
 ul, ol {
     line-height: 1.45;
     padding: 0;
-    margin: 0.5em;
+    margin: 0.6em 0.5em;
 }
 
 ul ul,
@@ -545,10 +550,19 @@ ul ol,
 ol ol,
 ol ul {
     margin-top: 0.25em;
+    margin-bottom: 0.5em;
+}
+
+/* Two lists that follow each other directly get a gap, so they do not look like one */
+ul + ul,
+ul + ol,
+ol + ul,
+ol + ol {
+    margin-top: 1.2em;
 }
 
 p {
-    line-height: 1.55;
+    line-height: 1.45;
     padding: 0.2em 0 0 0;
     margin: 0;
 }

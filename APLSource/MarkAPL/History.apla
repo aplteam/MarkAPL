@@ -9,6 +9,7 @@
  '    * A ticked check box whose text contained `- [ ]` lost both its tick and the text left of that second box.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
  '  * Check boxes: the class `checkboxes` is no longer added to the `<ul>`; instead every check box `<li>` gets the class `checkbox`, and a ticked one `checked` as well. All style sheets are adjusted; your own CSS for check boxes needs the same change. A check box now takes the place of the bullet, so its text lines up with that of an ordinary item (#52).'
+ '  * Style sheets: two lists that follow each other directly are now separated by a gap, so they no longer look like one. In Classic, Modern and Dark the gap between list items is a bit smaller and the margin above and below a list a bit larger (nested lists are unchanged); in Classic and Modern lines in paragraphs are a bit tighter and the gap between two paragraphs is a bit larger. In Dark print the gap between list items, which was zero, is restored.'
  '* 16.0.0 ⋄ 2026-10-31'
  '  * Breaking change: `Init`, `MakeHTML_Doc` and `ConvertMarkdownFile` no longer change the parameter'
  '    namespace passed to them, so it can be reused for another document. Parameters established by'

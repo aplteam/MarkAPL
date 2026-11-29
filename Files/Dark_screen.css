@@ -527,7 +527,7 @@ li > ol {
 
 li {
     margin-left: 1.38em;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.44em;
 }
 
 ul > li {
@@ -553,7 +553,7 @@ li p {
 
 ul, ol {
     padding: 0 0 0 1.5em;
-    margin: 0.5em -0.6em;
+    margin: 0.62em -0.6em;
 }
 
 ul ul,
@@ -562,6 +562,15 @@ ol ol,
 ol ul {
     margin-top: 0.5em;
     margin-left: -0.6em;
+    margin-bottom: 0.5em;
+}
+
+/* Two lists that follow each other directly get a gap, so they do not look like one */
+ul + ul,
+ul + ol,
+ol + ul,
+ol + ol {
+    margin-top: 1.2em;
 }
 
 p {
