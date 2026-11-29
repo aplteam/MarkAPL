@@ -7,7 +7,7 @@
      ind←noOf+⍸∊'-='IotaSetextHeader¨⊂(1+noOf)⌷¨ns.(withoutBlanks markdown emptyLines)
  :AndIf 0≠≢ind                             ⍝ It's not a Setext header
      ind←⊃ind
-     sa←GetSpecialAttributes(ind-1)⊃ns.markdown
+     sa←ns GetSpecialAttributes(ind-1)⊃ns.markdown
      l←1+'-'=⊃ind⊃ns.leadingChars
      c←CompilePara noOf↑ns.markdown
      c←sa DropSpecialAttributes c

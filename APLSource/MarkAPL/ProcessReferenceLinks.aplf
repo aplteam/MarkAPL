@@ -5,7 +5,7 @@
      id←{1↓⍵↑⍨¯2+⍵⍳':'}⊃ns.markdown
      url←A.DLB A.DTB{⍵↓⍨⍵⍳':'}⊃ns.markdown
  :AndIf {~'='∊⍵↑⍨⌊/⍵⍳'?{'}url   ⍝ `?` parts URL parameter, `{` parts special attributes. Both may carry `=`!
-     sa←GetSpecialAttributes url
+     sa←ns GetSpecialAttributes url
      url←A.DTB sa DropSpecialAttributes url
      :If 2=+/'"'=url
          alt←{¯1↓⍵↓⍨⍵⍳'"'}url

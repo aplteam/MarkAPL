@@ -14,7 +14,7 @@
          :If 1<≢bl
          :AndIf 0≠≢∊1↓bl
          :AndIf 0≠≢'^\s{0,3}:\s'⎕S 0⊣{⍵⊃⍨1⍳⍨0<≢¨⍵}1↓bl
-             sa←GetSpecialAttributes⊃bl
+             sa←ns GetSpecialAttributes⊃bl
              (⊃bl)←sa DropSpecialAttributes⊃bl
              buff←('dt',sa)∘Tag¨1⊃¨ns ProcessInlineMarkUp¨1↑bl
              not←1++/∧\1↓el
@@ -31,7 +31,7 @@
              bl2{v←⍺ ⋄ 0=≢⍵:v ⋄ ((¯1+⊃⍵)⊃v)←A.DMB((¯1+⊃⍵)⊃v),' ',(⊃⍵)⊃v ⋄ ((⊃⍵)⊃v)←'' ⋄ v ∇ 1↓⍵}←⌽⍸':'≠⊃¨A.DLB¨bl2
              bl2←(0<≢¨bl2)/bl2
              bl2←{⍵↓⍨1+⍵⍳':'}¨bl2
-             sa←GetSpecialAttributes¨bl2
+             sa←ns GetSpecialAttributes¨bl2
              bl2←sa DropSpecialAttributes¨bl2
              bl2←⊃¨ns ProcessInlineMarkUp¨bl2
              :If 1=not

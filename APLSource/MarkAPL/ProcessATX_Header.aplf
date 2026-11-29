@@ -3,7 +3,7 @@
  l←+/∧\'#'=1⊃ns.leadingChars                   ⍝ Level
  txt←1⊃ns.markdown
  :If IsAtxHeader txt                           ⍝ Seven or more `#`, for example, make an ordinary paragraph (CommonMark)
-     sa←GetSpecialAttributes txt
+     sa←ns GetSpecialAttributes txt
      txt←sa DropSpecialAttributes txt
      (level c)←txt{(⍵↑⍺)((1+⍵)↓⍺)}⊃⍸'# '⍷txt   ⍝ c=Caption; first eliminate leading `#`
      c←'\s+#+\s*$'⎕R''⊢c                       ⍝ Remove a closing sequence of any length (CommonMark); "\#" stays

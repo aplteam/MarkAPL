@@ -1,6 +1,6 @@
  r←ProcessTableWithoutColTitles ns;specialAttrs;cells;footer;rows;align;hasFooter;html
  r←1
- specialAttrs←GetSpecialAttributes⊃ns.markdown
+ specialAttrs←ns GetSpecialAttributes⊃ns.markdown
  html←⊂{0=≢⍵:'<table>' ⋄ '<table',⍵,'>'}specialAttrs
  cells←SplitTableRowButMaskCode¨{(⊂specialAttrs DropSpecialAttributes⊃⍵),1↓⍵}ns.noOf↑ns.markdown
  cells←{A.DLB∘A.DTB ⍵}¨¨cells

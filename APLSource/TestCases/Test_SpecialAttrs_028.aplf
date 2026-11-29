@@ -1,0 +1,21 @@
+ R←Test_SpecialAttrs_028(stopFlag batchFlag);⎕TRAP;md;ns;msg
+⍝ Special attributes with more than one id are faulty: they remain ordinary text and are reported,
+⍝ once per block. Before, MarkAPL signalled a DOMAIN ERROR and the whole conversion failed.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'A para {.a #b #c}' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf(,⊂'<p>A para {.a #b #c}</p>')≡ns.html
+ msg←'Invalid special attributes in the block starting on line 1 (more than one "id"), ignored: {.a #b #c}'
+ →T.PassesIf(,⊂msg)≡ns.report
+
+ md←'## Head {#x #y}' '' 'Two {#x #y}' ''
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf 1=+/∨/¨'>Head {#x #y}</h2>'∘⍷¨ns.html
+ →T.PassesIf(⊂'<p>Two {#x #y}</p>')∊ns.html
+ →T.PassesIf 2=≢ns.report
+
+ R←T._OK

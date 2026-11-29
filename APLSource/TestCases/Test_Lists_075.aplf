@@ -8,6 +8,6 @@
  md←'* item' '' '  | a | b |{#a #b}' '  |---|---|' '  | 1 | 2 |'
  ns←MarkAPL.Init parms md
  ns←MarkAPL.Process ns
- →T.PassesIf∨/'could not be processed'⍷⊃,/ns.report
+ →T.PassesIf∨/'Invalid special attributes'⍷⊃,/ns.report        ⍝ Until 16.0.1 `{#a #b}` crashed ("could not be processed")
 
  R←T._OK

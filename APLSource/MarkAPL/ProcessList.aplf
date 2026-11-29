@@ -70,7 +70,7 @@
          :Else
              :If IsHtmlList A.DLB⊃bl
                  (drop item)←CollectItem bl
-                 :If 0≠≢sa←GetSpecialAttributes⊃bl
+                 :If 0≠≢sa←ns GetSpecialAttributes⊃bl
                  :AndIf (⊂3↑(≢html)⊃html)∊'<ul' '<ol'      ⍝ Only the first item of a list can carry special attributes
                      ((≢html)⊃html)←(¯1↓((≢html)⊃html)),sa,'>'
                      item←A.DLB A.DTB sa DropSpecialAttributes item
@@ -108,7 +108,7 @@
                  :If lastWasEmpty
                      buff←⊃bl
                      :If 0≠≢cb←(¯1↑indendations)GetCodeBlockFrom bl
-                         sa←GetSpecialAttributes⊃cb
+                         sa←ns GetSpecialAttributes⊃cb
                          infoString←(¯1↑indendations)GetInfoString⊃cb
                          :If (+/∧\' '=⊃cb)≥⊃noOfBlanks                  ⍝ Max number of spaces is the indentation
                              cb←MassageCodeBlock cb noOfBlanks
@@ -170,7 +170,7 @@
                               ⍝ (That's much more likely!)
                              sa←'' ⍝ then any special attributes
                          :Else
-                             sa←GetSpecialAttributes para
+                             sa←ns GetSpecialAttributes para
                          :EndIf
                          para←DropTrailingLineBreak A.DTB sa DropSpecialAttributes para
                          buff←⊃¯1↑html

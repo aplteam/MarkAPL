@@ -12,7 +12,7 @@
      parms.lineNumberOffset←ns.parms.lineNumberOffset+¯1+⊃ns.lineNumbers
      md←ns.noOf↑ns.markdown
      md←StripBlockquoteMarker¨md               ⍝ Up to three blanks may precede the ">"
-     sa←GetSpecialAttributes⊃md
+     sa←ns GetSpecialAttributes⊃md
      (⊃md)←sa DropSpecialAttributes⊃md
      ns2←Init parms md
      ns2←Process ns2

@@ -1,7 +1,7 @@
  r←ProcessTable_ ns;specialAttrs;ind;align;drop;cells;rows;b;head;noOfCols;footer;buff;noOfHtml;qdmx
  noOfHtml←≢ns.html
  :Trap (~ns.parms.debug)/0
-     specialAttrs←GetSpecialAttributes⊃ns.markdown
+     specialAttrs←ns GetSpecialAttributes⊃ns.markdown
      ns.html,←⊂{0=≢⍵:'<table>' ⋄ '<table',⍵,'>'}specialAttrs
      :If IsAlignmentRow 2⊃ns.markdown
          ns.html,←⊂'<thead>'
