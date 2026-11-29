@@ -1,0 +1,22 @@
+ R←Test_Header_052(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Numeric HTML entities are removed from a bookmark name like named ones; before only `&{letters};`
+⍝ was removed, so the digits of `&#169;` ended up in the name. Named entities with digits too.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'## a &#169; b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="a--b"'⍷⊃,/ns.html
+
+ md←,⊂'## a &#x00A9; b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="a--b"'⍷⊃,/ns.html
+
+ md←,⊂'## a &frac12; b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf∨/'id="a--b"'⍷⊃,/ns.html
+
+ R←T._OK
