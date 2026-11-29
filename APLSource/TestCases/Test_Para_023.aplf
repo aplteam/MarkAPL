@@ -1,0 +1,37 @@
+ R←Test_Para_023(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ Check boxes are ordinary list items: a single empty line between items is ignored, while two empty
+⍝ lines or a change of the list marker start a new list. Check boxes and other items can be mixed.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'- [ ] a' '' '- [x] b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a</li>' '<li class="checkbox checked">b</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [ ] a' '' '' '- [x] b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a</li>' '</ul>' '<ul>' '<li class="checkbox checked">b</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [ ] a' '* [x] b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a</li>' '</ul>' '<ul>' '<li class="checkbox checked">b</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [ ] a' '- b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a</li>' '<li>b</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [ ]no blank' '- [y] other'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li>[ ]no blank</li>' '<li>[y] other</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ R←T._OK

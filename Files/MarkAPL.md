@@ -291,11 +291,11 @@ Notes:
 
 Note that for readability the examples here show the `⎵` character to represent a space character.
 
-You may add check boxes with either `- [⎵]⎵` (the space between the two brackets is required to make it an un-ticked check box) or `- [x]⎵` or `- [X]⎵`.
+A list item whose content starts with `[⎵]⎵` becomes an un-ticked check box; the space between the two brackets is required. `[x]⎵` and `[X]⎵` make it a ticked one. The list marker in front may be any of the ones allowed for lists: `-`, `*`, `+` or a number for an ordered list.
 
-A line must start with either of them but might also have up to three leading spaces.
+Apart from the check box, such an item is an ordinary list item, so all the rules for lists apply: check boxes can be nested, they can be mixed with ordinary items, an item may span several lines or carry paragraphs of its own, a single empty line between two items is ignored, and two empty lines or a change of the list marker start a new list.
 
-Apart from the check box such a line is an ordinary paragraph.
+Only the check box at the very start of an item counts; anything that looks like a check box further to the right is ordinary text.
 
 Examples --- this:
 
@@ -303,10 +303,9 @@ Examples --- this:
 - [X] APL
 - [x] K
 - [⎵] Cobol
-⎵- [⎵] Rust `⍝ Up to three...`
-⎵⎵- [⎵] F# `⍝ ...leading spaces...`
-⎵⎵⎵- [⎵] Go `⍝ ...don't hurt...`
-⎵⎵⎵⎵- [⎵] Pascal   `... but four or more do`
+- Interpreted:
+⎵⎵- [x] Python
+⎵⎵- [⎵] Ruby
 ```
 
 leads to this:
@@ -315,15 +314,12 @@ leads to this:
 - [X] APL
 - [x] K
 - [ ] Cobol
-- [ ] Rust `⍝ Up to three...`
-  - [ ] F# `⍝ ...leading spaces...`
-   - [ ] Go `⍝ ...don't hurt...`
-    - [ ] Pascal   `... but four or more do`
+- Interpreted:
+  - [x] Python
+  - [ ] Ruby
 
 
-This is just a specially styled un-ordered list.
-
-Note that `MarkAPL` adds the class name "checkboxes" to the `<ul>`, and the class name "checked" to the `<li>` of any ticked item.
+Note that `MarkAPL` adds the class name "checkbox" to the `<li>` of every check box, and the class name "checked" as well to any ticked one.
 
 
 #### Collapsibles and accordions

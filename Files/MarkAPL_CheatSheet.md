@@ -232,7 +232,7 @@ The result is the same as before.
 
 ## Check boxes
 
-You may add check boxes with either `- [ ] ` (the space between the two brackets is required to make it an un-ticked check box) or `- [x] ` or `- [X] `. A line must start with either of them but might also have up to three leading spaces.
+A list item that starts with `[ ] ` becomes an un-ticked check box (the space between the two brackets is required); `[x] ` or `[X] ` make it a ticked one. The list marker may be `-`, `*`, `+` or a number, and check boxes can be nested like any other list item.
 
 ```
 - [X] APL

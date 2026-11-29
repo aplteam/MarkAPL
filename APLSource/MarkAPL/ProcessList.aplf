@@ -1,8 +1,9 @@
- r←ProcessList ns;bl;type;i;startAt;item;pFlag;noOfBlanks;levels;levelChange;buff;sa;lastType;lastItem;toBeAdded;indentations;html;lastWasEmpty;indendations;cb;drop;para;Max;buff2;ns2;parms;ns3;md;report;infoString;buff3
+ r←ProcessList ns;bl;type;i;startAt;item;pFlag;noOfBlanks;levels;levelChange;buff;sa;lastType;lastItem;toBeAdded;indentations;html;lastWasEmpty;indendations;cb;drop;para;Max;buff2;ns2;parms;ns3;md;report;infoString;buff3;box
 ⍝ Processing lists is more complex than one would think at first glance for several reasons:
 ⍝ * Lists can be nested at any level.
 ⍝ * A nested list can have a different type.
 ⍝ * Changing the bullet char for bulleted lists (+-*) starts a new list!
+⍝ * An item that starts with "[ ] ", "[x] " or "[X] " is a check box.
 ⍝ * Lists may contain independent paragrahs; their level is defined by indenting.
 ⍝ * MarkAPL allows lazy indenting: if a list item spans over several lines only the first
 ⍝   line must be indented properly. All other lines may or may not be indented.
@@ -83,8 +84,9 @@
                  :If ~(⊂{' '~⍨{⍵↑⍨⌊/⍵⍳' >'}{⌽⍵↑⍨⍵⍳'<'}⌽⍵}buff)∊'</ul>' '</ol>' '</li>' '<ul' '<ol' '<ul>' '<ol>'
                      (¯1↑html)←⊂buff,'</li>'
                  :EndIf
-                 buff3←⊃ns ProcessInlineMarkUp{A.DLB ⍵↓⍨⍵⍳' '},item
-                 html,←⊂'<li>',(A.DLB buff3),'</li>'
+                 (box item)←SplitCheckBox{A.DLB ⍵↓⍨⍵⍳' '},item     ⍝ `box` is the class attribute of a check box, or empty
+                 buff3←⊃ns ProcessInlineMarkUp item
+                 html,←⊂'<li',box,'>',(A.DLB buff3),'</li>'
                  lastWasEmpty←0
              :Else
                  noOfBlanks←+/∧\' '=⊃bl

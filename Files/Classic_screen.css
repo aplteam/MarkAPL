@@ -978,30 +978,25 @@ div.collapsible table {
     margin-block-end: 0.1em;
 }
 
-ul.checkboxes {
-  list-style: none;
-  margin-left: 0;
-  padding-left: 0;
-}
-
 li {
   text-indent: 0;
   padding-left: 0;
 }
 
-ul.checkboxes > li::before {
+/* A check box takes the place of the bullet, so its text lines up with that of an ordinary item */
+li.checkbox {
+    list-style: none;
+}
+
+li.checkbox::before {
     content: "☐";
-    margin-right: 0.5em;
+    display: inline-block;
+    width: 1.3em;
+    margin-left: -1.3em;
 }
 
-ul.checkboxes > li.checked::before {
+li.checkbox.checked::before {
     content: "☒";
-    margin-right: 0.5em;
-}
-
-ul.checkboxes > li {
-    margin-left: 0;
-    padding-left: 1em;
 }
 
 pre > button {

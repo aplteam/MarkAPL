@@ -1,0 +1,31 @@
+ R←Test_Para_025(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ Check boxes can be nested, within each other as well as within an ordinary list, and an item may
+⍝ carry more than one line or a paragraph of its own.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'- [ ] a' '  - [x] b' '  - [ ] c' '- [X] d'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a' '<ul>' '<li class="checkbox checked">b</li>' '<li class="checkbox">c</li>' '</ul></li>' '<li class="checkbox checked">d</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- Item' '  - [ ] a' '  - [x] b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li>Item' '<ul>' '<li class="checkbox">a</li>' '<li class="checkbox checked">b</li>' '</ul></li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [ ] a' '  more text'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">a more text</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'- [x] a' '' '  A paragraph.'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox checked">a' '<p>A paragraph.</p></li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ R←T._OK

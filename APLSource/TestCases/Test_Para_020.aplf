@@ -18,8 +18,8 @@
  ns←MarkAPL.Init''md
  ns←MarkAPL.Process ns
 
- expected←'<p>Some programming languages (functional ones are ticked):</p>' '<ul class="checkboxes">' '<li class="checked">APL</li>'
- expected,←'<li>Cobol</li>' '<li>Fortran</li>' '<li class="checked">F#</li>' '<li>Go</li>' '<li class="checked">Smalltalk</li>' '</ul>' '<p>A paragraph.</p>'
+ expected←'<p>Some programming languages (functional ones are ticked):</p>' '<ul>' '<li class="checkbox checked">APL</li>'
+ expected,←'<li class="checkbox">Cobol</li>' '<li class="checkbox">Fortran</li>' '<li class="checkbox checked">F#</li>' '<li class="checkbox">Go</li>' '<li class="checkbox checked">Smalltalk</li>' '</ul>' '<p>A paragraph.</p>'
  →T.PassesIf expected≡ns.html
 
  R←T._OK

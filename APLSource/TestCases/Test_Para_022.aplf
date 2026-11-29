@@ -1,0 +1,24 @@
+ R←Test_Para_022(stopFlag batchFlag);⎕TRAP;md;ns;expected
+⍝ Issue #55: check boxes may be marked up with "*" and "+" as well as with "-", and in ordered lists.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'* [ ] First' '* [x] Second'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox">First</li>' '<li class="checkbox checked">Second</li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'+ [X] First' '+ [ ] *Second*'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ul>' '<li class="checkbox checked">First</li>' '<li class="checkbox"><em>Second</em></li>' '</ul>'
+ →T.PassesIf expected≡ns.html
+
+ md←'1. [ ] First' '2. [x] Second'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ expected←'<ol start="1">' '<li class="checkbox">First</li>' '<li class="checkbox checked">Second</li>' '</ol>'
+ →T.PassesIf expected≡ns.html
+
+ R←T._OK
