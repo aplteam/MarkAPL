@@ -958,11 +958,9 @@ Notes:
 
 1. This example comprises **two** (!) HTML blocks.
 
-1. The beginning of a block is defined by an empty line followed by a line
-  that starts with either  `<` or `</` followed by a tag name. That means that the leading space is important because it prevents a line from being recognized as an HTML block.
+1. The beginning of a block is defined by an empty line followed by a line that starts with either `<` or `</` followed by a tag name, in the very first column. A leading space therefore prevents a line from starting an HTML block: the tag is still passed through, but any Markdown in the lines that follow is processed. Without the empty line, the tag is taken as part of the preceding paragraph.
 
-1. The end of each HTML block (except `<pre>`, `<script>`, `<style>`) is
-  defined by an empty line which therefore is essential.
+1. The end of each HTML block (except `<pre>`, `<script>`, `<style>`) is defined by an empty line, which therefore is essential.
 
 1. Because `**foo**` is an ordinary paragraph located **between** two HTML
    blocks it will be converted into `<strong>foo</strong>`.
