@@ -58,6 +58,7 @@
  '    * Misc/: the documentation reviews of 2026-10-30 and 2026-11-29 are now part of the repository.'
  '    * Embedded function calls: a result that is neither text nor a vector of text vectors (a number, say, or deeper nesting) is now reported and dropped; before, it crashed MarkAPL. An HTML block returned by a call that does not stand on a line of its own is now reported and dropped instead of stopping the conversion.'
  '    * A CSS file that cannot be found is now named in the error message, together with a hint to check the parameters `homeFolder` and `cssURL`.'
+ '    * MarkAPL_for_Programmers.md: quick start added; corrected where it disagreed with the code (CreateParms, CreateHelpParms, Execute, verbose, leadingChars, function calls); `customIDs` documented; typos and broken links fixed.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
