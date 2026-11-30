@@ -1028,10 +1028,10 @@ In order to add [Special attributes](#) use this syntax:
 Example:
 
 ~~~
-![Dots](http://download.aplteam.com/APL_Team_Dots.png "aplteam dots" {height="70" width="70" style="background: silver;"})
+![Dots](https://download.aplteam.com/APL_Team_Dots.png "aplteam dots" {height="70" width="70" style="background: silver;"})
 ~~~
 
-![Dots](http://download.aplteam.com/APL_Team_Dots.png "aplteam dots" {height="70" width="70" style="background: silver;"})
+![Dots](https://download.aplteam.com/APL_Team_Dots.png "aplteam dots" {height="70" width="70" style="background: silver;"})
 
 Note that you can use `<br>` between an image and some text and assign [Special attributes](#) to both the image and the enclosing paragraph. For example, this:
 
@@ -1140,6 +1140,21 @@ This is the result:
 This ~~is~~ was an ordinary paragraph.
 
 Note that `~~` inside a word is ignored: `a~~b~~c` stays as it is.
+
+
+##### Highlight with `<mark>`
+
+To highlight some text with `<mark>` you can enclose that text with `==`:
+
+~~~
+You should ==mark== this word.
+~~~
+
+This is the result:
+
+You should ==mark== this word.
+
+Note that `==` inside a word is ignored (`a==b==c` stays as it is), and so is a `==` with blanks on both sides. An unpaired `==` is shown as it is, and `==>` remains an arrow.
 
 
 ##### Line breaks
@@ -2685,7 +2700,7 @@ Kai Jaeger ⋄ 2026-10-31
 *[Abbreviations]: Text is marked up with the <abbr> tag
 
 ⍝ Links:
-[cheatsheet]: http://download.aplteam.com/MarkAPL_CheatSheet.html "The MarkAPL cheatsheet"{target="_blank"}
+[cheatsheet]: https://download.aplteam.com/MarkAPL_CheatSheet.html "The MarkAPL cheatsheet"{target="_blank"}
 [commonmark_on_html_blocks]: https://spec.commonmark.org/current/#html-blocks "Common mark on HTML blocks"{target="_blank"}
 [git]: https://docs.github.com/en/get-started/writing-on-github "GIT's formatting rules"{target="_blank"}
 [markdown_extra]: https://www.wikiwand.com/en/Markdown_Extra{target="_blank"}
