@@ -51,6 +51,7 @@
  '    * Asterisks in a URL were taken for markup: `[x](https://x.com/a**b**c)` got `href="https://x.com/a<strong>b</strong>c"`. URLs are now left alone, in links, images and the visible text of automatic links. Also, a line break in front of a tag could stop `**`, `~~` or `__` earlier on the same line from working.'
  '    * Escaping `<` did not work: `\<b>bold` was still bold, and the backslash showed. Now `\<` and `\>` give the character as such, also in front of `br` and of an automatic link.'
  '    * An HTML entity given as a hex number, like `&#x00A9;`, was escaped and showed as text.'
+ '    * A SeText header now gets the same bookmark name as an ATX header with the same caption; before, the URL of an automatic link and the result of `--` ended up in it.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'

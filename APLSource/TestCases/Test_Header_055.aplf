@@ -1,0 +1,20 @@
+ R←Test_Header_055(stopFlag batchFlag);⎕TRAP;md1;md2;ns1;ns2;captions
+⍝ A SeText header gets the same bookmark name as an ATX header with the same caption.
+⍝ Before, the name of a SeText header was compiled from the caption after inline markup, so the URL
+⍝ of an automatic link and an en dash made by `--` ended up in it, while an ATX header dropped them.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ captions←'A <http://x.y> b' 'C -- d' 'E *f* g' 'H & i' 'J `k` l' 'M (n) o' 'P [q](http://x.y) r'
+ md1←⊃,/{('## ',⍵)''}¨captions
+ md2←⊃,/{⍵(('-'⍴⍨≢⍵))''}¨captions
+ ns1←MarkAPL.Init''md1
+ ns1←MarkAPL.Process ns1
+ ns2←MarkAPL.Init''md2
+ ns2←MarkAPL.Process ns2
+
+ →T.PassesIf 7=≢ns1.headers
+ →T.PassesIf ns1.headers[;2]≡ns2.headers[;2]
+ →T.PassesIf ns2.headers[;2]≡'a--b' 'c----d' 'e-f-g' 'h--i' 'j-k-l' 'm--o' 'p-q-r'
+
+ R←T._OK
