@@ -27,7 +27,7 @@ Asides or Text Boxes
 : Used to discuss tangential topics or provide advanced information.
 
 Specialties
-
+  
 : Distinct message types combined with icons for various purposes.
 
 `MarkAPL` supports these extensions when the parameter `leanpubExtensions` is 1, and all `MarkAPL` style sheets define styles for them.
@@ -362,6 +362,7 @@ Last update: 2026-11-30
 
 
 [^leanPub]: <https://leanpub.com>
+
 
 
 
