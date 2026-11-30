@@ -1,0 +1,17 @@
+ R←Test_Escape_008(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ An HTML entity given as a hex number (`&#x00A9;`) stays an entity, like one by name or by decimal number.
+⍝ Before, its `&` was escaped and the page showed "&#x00A9;" instead of "©".
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'a &#x00A9; b &#X41; c &#169; d &copy; e & f'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>a &#x00A9; b &#X41; c &#169; d &copy; e &amp; f</p>'
+
+ md←,⊂'not an entity: &#xZZ; and `&#x41;`'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>not an entity: &amp;#xZZ; and <code>&amp;#x41;</code></p>'
+
+ R←T._OK

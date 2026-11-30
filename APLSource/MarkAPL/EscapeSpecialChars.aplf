@@ -25,6 +25,7 @@
          ignore,←⊂'<![CDATA[.+]]>'              ⍝ SGML CDATA section
          ignore,←⊂'\&[a-z][a-z0-9]*;'           ⍝ HTML entities by name
          ignore,←⊂'\&#[0-9][0-9]*;'             ⍝ HTML entities by number
+         ignore,←⊂'\&#[xX][0-9a-fA-F]+;'        ⍝ HTML entities by hex number
          :If ns.parms.syntaxSugar
              ignore,←⊂'(?<!<)<<(?!<)'
              ignore,←⊂'(?<!>)>>(?!>)'
