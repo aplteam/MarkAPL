@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth" >
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkAPL review</title>
+<style media="screen">
+html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display:block;}h1{font-size:2em;margin:0.67em 0;}hr{box-sizing:content-box;height:0;overflow:visible;}pre{font-family:monospace, monospace;font-size:1em;}a{background-color:transparent;}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted;}b,strong{font-weight:bolder;}code,kbd,samp{font-family:monospace, monospace;font-size:1em;}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sub{bottom:-0.25em;}sup{top:-0.5em;}img{border-style:none;}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0;}button,input{overflow:visible;}button,select{text-transform:none;}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0;}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText;}fieldset{padding:0.35em 0.75em 0.625em;}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal;}progress{vertical-align:baseline;}textarea{overflow:auto;}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0;}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto;}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px;}[type="search"]::-webkit-search-decoration{-webkit-appearance:none;}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit;}details{display:block;}summary{display:list-item;}template{display:none;}[hidden]{display:none;}body{margin:0;font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;background-color:#f8f4ea;background-image:linear-gradient(#f8f4ea, #f5f0e2);background-attachment:fixed;font-size:19px;line-height:1.55;max-width:900px;padding:1.5em 1.2em 3em 1.2em;color:#2e2a24;margin-left:auto;margin-right:auto;overflow-wrap:break-word;}h1,h2,h3,h4,h5,h6{color:#402a20;font-weight:700;padding-left:0;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;line-height:1.25;}h1,h2,h3,h4,p{margin-bottom:0.88em;}h1{font-size:2.1em;font-weight:700;text-align:center;margin:0.4em 0 0.9em 0;padding-bottom:0.35em;border-bottom:3px double #b08d57;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:0.9em;background-color:inherit;font-variant:normal;}h2{font-size:1.5em;margin:1.1em 0 0.5em 0;padding-bottom:0.15em;border-bottom:1px solid #cdbb95;}h3{margin:0;margin-top:0.9em;font-size:1.28em;}nav h3{font-size:1.2em;margin:0 0 0.75em 0;}h4{font-size:1.1em;margin:0;margin-top:0.85em;}h5{font-size:1em;margin:0;margin-top:0.65em;padding:0;}h6{font-size:0.95em;color:#6a5a48;margin:0;margin-top:0.6em;padding:0;}a{color:#8b2635;text-decoration:underline;text-decoration-color:#c99aa0;text-underline-offset:2px;margin:0;padding:0;vertical-align:baseline;}a:hover{color:#a83544;text-decoration-color:#a83544;}a:visited{color:#5c4a6b;}a.autoheader_anchor{text-decoration:none;}img{margin-top:0.55em;margin-bottom:0.27em;max-width:100%;}ul{list-style-type:disc;}dd{padding-top:0.25em;}p.first_dd{padding-top:0.25em;}li > ul,li > ol{padding-bottom:0;}li{line-height:1.45;margin-left:1.38em;margin-bottom:0.3em;}ul > li{margin-left:1.5em;}ol > li{margin-left:1.5em;}li ul{margin-left:0.55em;}li ul{margin-left:0.27em;}li p{padding:1px 0 0 0;margin:0.55em 0 0.27em 0;line-height:1.45;}ul, ol{line-height:1.45;padding:0;margin:0.5em;}ul ul,ul ol,ol ol,ol ul{margin-top:0.25em;}p{line-height:1.55;padding:0.2em 0 0 0;margin:0;}pre{position:relative;overflow:auto;padding:0.25em 0.5em;margin:0.9em 0 0.9em 0 !important;background-color:#f2ead8;color:#3a352c;border:1px solid #d8caa8;border-left:4px solid #b08d57;box-shadow:inset 0 0 0.5em rgba(176, 141, 87, 0.12);display:block;line-height:1.25;font-family:APLFont, monospace;font-weight:normal;}pre > code{line-height:1.25;border:0;padding:0;margin:0;background-color:inherit;color:inherit;font-weight:inherit;white-space:pre-wrap;}td code{padding:0;}a code{padding:0;font-size:1em;}nav code{background-color:inherit;font-weight:400;color:inherit;}mark{background-color:yellow;color:black;}code{font-family:APLFont, monospace;font-weight:400;color:#8a2b1b;background-color:#efe7d3;line-height:1.1;font-size:88%;white-space:nowrap;margin:0;padding:0.12em 0.4em;border:1px solid #e0d4b6;border-radius:2px;}tbody tr:nth-child(even){background-color:#f3ecdb;}th{background-color:#e7dcbf;color:#402a20;}th, td{padding:0.28em 0.7em;vertical-align:top;}table td + td{border-left:1px solid #cdbb95;}table th + th{border-left:1px solid #cdbb95;}table{border-color:#b08d57;margin:1em 0;border-collapse:collapse;font-family:APLFont;font-size:0.9em;line-height:1.35;border:1px solid #b08d57;}thead{border-bottom:2px solid #b08d57;}li > table{margin:0.55em 0 0.55em 0;}tr{margin:1.11em;}th{font-weight:bold;}tfoot td{font-weight:bold;border-top:2px solid #b08d57;}blockquote{border-left:3px solid #b08d57;padding:0.1em 1em;margin:1em 0.25em 1em 0.5em;color:#4a4235;font-style:italic;}blockquote p{padding:0 0.25em;}blockquote code{font-style:normal;}blockquote ul li{padding-left:0;}blockquote ol li{padding-left:0;}li > blockquote{margin-left:0;}nav{background-color:#f2ead8;border:1px solid #cdbb95;padding:0.7em 1em;margin:0.5em 0.3em 2em 0.3em;margin-right:0;box-shadow:0.25em 0.25em 0.4em rgba(120, 100, 70, 0.25);overflow:hidden;}nav#main_nav{width:auto;}nav ul{list-style-type:None;margin:0 1em 0.11em 0;padding:0;}nav a{text-decoration:none;}nav a:hover{text-decoration:underline;}nav a:visited{color:#5c4a6b;}nav ul li{margin:0 0 0.16em 0;}nav li p{margin:0;padding:0;line-height:1;}nav li{line-height:1.5;padding:0;margin-top:0;margin-bottom:0;margin-left:2em;}nav p{font-weight:bold;font-size:1em;padding-top:0;margin-bottom:0.5em;}dl{margin-top:0.1em;margin-bottom:0.1em;}dt{margin-top:0.75em;margin-bottom:0.1em;font-weight:700;}.toc-container{height:auto;margin:0;padding:0;}nav h2{font-size:1.4em;margin:0.27em 1em 0.27em 1em;border-bottom:none;}div.toc-container ul{margin-right:1em;padding-left:1em;}[type="checkbox"]{position:absolute;left:-9999px;}label{display:block;width:100%;height:1.1em;cursor:pointer;top:0;padding-left:1em;}div#footnotes_div{margin-top:2em;padding-top:0.5em;font-size:0.92em;}div#footnotes_div p{line-height:1.2;padding-bottom:0;padding-top:0;}div#footnotes_div ol{padding-top:0;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_screen{display:none;}.hide{display:none;}.red{color:#8b2635;}.center{text-align:center;margin-left:auto;margin-right:auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.print_only{display:none;}div.leanpub{padding:0.83em 0.55em 1.11em 0;margin:0.55em 0 0 0.27em;overflow:auto;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1px solid #cdbb95;background-color:#f2ead8;padding:0.55em;margin:1.11em 0 0.83em 0;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:0.27em 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 1.11em 0.27em 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub img{float:left;padding:0;margin:0.55em 1.11em 0 0;clear:both;}div.leanpub tbody *{background-color:transparent;}div.leanpub p{padding:0.17em 0 0 0;margin:0;}span.leanpub_code{color:#8b2635;}div.leanpub p{display:block;padding:0.44em 0 0 0;}div.leanpub > div{margin-left:2.27em;}pre[class*="language-"]{position:relative;margin:5px 0;padding:1.75em 0 1.75em 1em;}details summary{cursor:pointer;}details summary > *{display:inline;}div.accordion{border:1px solid #cdbb95;padding:0;margin:0.5em 0;background-color:#f2ead8;}div.accordion > div{border:1px solid #cdbb95;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}div.collapsible{border:1px solid #cdbb95;padding:0.5em;margin:0.5em 0;background-color:#f2ead8;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:0;padding-left:0;}li{text-indent:0;padding-left:0;}ul.checkboxes > li::before{content:"☐";margin-right:0.5em;}ul.checkboxes > li.checked::before{content:"☒";margin-right:0.5em;}ul.checkboxes > li{margin-left:0;padding-left:1em;}pre > button{position:absolute;top:8px;right:10px;padding:0;line-height:0;color:#a2896a;background-color:transparent;border:none;cursor:pointer;opacity:0.6;transition:opacity 150ms, color 150ms;}pre button:hover{cursor:pointer;background-color:transparent;color:#8b2635;opacity:1;}#main_nav{position:relative;overflow:visible;}#main_nav h2{font-size:1.4em;margin:0;padding:0.5em;border-bottom:1px solid #b08d57;}#toc-toggle{position:absolute;top:1.5em;right:1em;}#toc-list{margin:1em 1em 0.25em 0;}#toc-list.floating{position:absolute;left:12.5%;width:75%;top:100%;z-index:100;max-height:80vh;overflow:auto;margin:0;padding:0.5em 1em;box-sizing:border-box;background-color:#f2ead8;border:1px solid #cdbb95;box-shadow:0.25em 0.25em 0.6em rgba(120, 100, 70, 0.35);}@media (max-width:600px){table{display:block;overflow-x:auto;max-width:100%;}pre{overflow-x:auto;}}
+</style>
+<style media="print">
+@page{margin:25mm 20mm 25mm 20mm;}body{font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;font-size:9pt;line-height:1.2;}h1{font-size:170%;}h2{font-size:110%;}h3{font-size:110%;}h4{font-size:105%;}h5{font-size:100%;}h6{font-size:95%;}h1{margin:0 0 20pt 0;}h2{margin:15pt 0 3pt 0;}h3{margin:10pt 0 0pt 0;}h4{margin:10pt 0 0pt 0;}h5{margin:9pt 0 0pt 0;}h6{margin:9pt 0 0pt 0;}h1,h2,h3,h4,h5,h6{color:black;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;page-break-after:avoid;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:100%;}h2{border-bottom:1pt solid Silver;padding-bottom:2pt;}.h_tag{page-break-after:avoid;break-after:avoid;}abbr[title]{border-bottom:0;text-decoration:none;}a{color:black;margin:0;padding:0;vertical-align:baseline;text-decoration:none;font-style:italic;}a.autoheader_anchor{text-decoration:none;font-style:normal;page-break-after:avoid;break-after:avoid;}ul{list-style-type:square;}ul, ol{padding:0;margin:0;margin-top:10pt;}li > ul,li > ol{padding-bottom:0;padding-top:0;}li{line-height:1.3;margin:2pt 5pt 2pt 13pt;}ul > li{margin-left:15pt;}ol > li{margin-left:15pt;}li ul{margin-left:5pt;}li ul,li ol{margin:0 3pt 0 3pt;}li p{padding:1pt 0 0 0;margin:3pt 0 3pt 0;line-height:1.3;}p,ul,ol{line-height:1.3;padding:4pt 0 0 0;margin:0;color:black;}ul,ol{margin-top:0.5em;}pre{padding:3pt;margin:5pt 0;white-space:pre-wrap;background-color:#FAFAFA;border:1pt Silver solid;display:block;font-family:APLFont, monospace;page-break-inside:avoid;}pre code{background-color:#FAFAFA;color:Black;padding:0;margin:0 0 -6pt 0;line-height:1.1;border:0;white-space:pre-wrap;}mark{background-color:transparent;font-weight:bold;font-style:italic;}code{font-family:APLFont, monospace;line-height:1.2;font-size:9pt;color:black;border:1pt solid silver;padding:0 3pt;white-space:nowrap;}tbody th, tfoot tr{background-color:#e6e6e6;}tbody tr:nth-child(even){background-color:#fafafa;}th{background-color:#F0F0F0;}th, td{padding:1pt 5pt;border:1pt solid #cccccc;vertical-align:top;}table td + td{border-left:1pt solid gray;}table th + th{border-left:1pt solid gray;}table code{font-style:normal;padding-left:0;padding-right:0;}table{margin:0.75em 0;font-family:APLFont;font-size:9pt;padding:0;border:1pt solid #b3b3b3;border-collapse:collapse;}li > table{margin:10pt 0 10pt 0;}tr{margin:20pt;}th{font-weight:bold;}tfoot td{font-weight:bold;}blockquote{border-left:2pt solid #595959;padding-left:5pt;margin:8pt 3pt 8pt 8pt;}nav{background-color:#f8f8f8;border:1pt solid Gray;width:auto;padding:5pt 5pt 5pt 0;margin:5pt 0;overflow:hidden;}nav ul{list-style-type:none;margin:5pt 0 2pt 0;padding:0;}nav ul li{margin-top:2pt;margin-bottom:2pt;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{line-height:1;padding:0;margin-top:0;margin-bottom:0;margin-left:8pt;}dl{margin-top:0;margin-bottom:10pt;}dt{margin-top:10pt;margin-bottom:0;font-weight:800;page-break-inside:avoid;}dd{margin-top:2pt;}label#hide_toc_label{font-size:65%;}.toc-container{background-color:inherit;}.toc-container h3{margin:0 0 2pt 7pt;}[type="checkbox"]{display:none;}label{display:block;width:100%;height:1.1em;top:0;padding-left:10pt;}a.external_link::before{content:" 🔗\FE0E\0020";}a.bookmark_link::before{content:" ➯ ";}a.mailto_link::before{content:" ✉ "}nav a.bookmark_link{font-style:normal;}nav p{margin-left:10pt;font-weight:bold;font-size:9pt;}nav a{font-style:normal;}nav a.bookmark_link::before{content:"";}div#footnotes_div a::before{content:"";}div#footnotes_div a{font-style:normal;}div#footnotes_div{page-break-inside:avoid;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_print{display:none;}.hide{display:none;}.red{color:red;}.center{text-align:center;margin:0 auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.avoid_page_break{page-break-inside:avoid;}.page_break_before{page-break-before:always;}div.leanpub{margin:10pt 0 10pt 8pt;page-break-inside:avoid;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1pt solid black;background-color:#f9f9f9;padding:5pt;margin:10pt 0 10pt 0;page-break-inside:avoid;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:3pt 0 0 0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:3pt 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 10pt 2pt 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub > div > h1:first-child{padding-top:5pt;}div.leanpub img{float:left;padding:0;margin:5pt 10pt 0 0;clear:both;}div.leanpub p{padding:3pt 0 0 0;margin:0;}span.leanpub_code{font-weight:bold;}div.leanpub p{display:block;padding:8pt 0 0 0;}div.leanpub > div{margin-left:35pt;}sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;top:-0.4em;}pre[class*="language-"]{position:relative;margin:5pt 0;padding:1.75rem 0 1.75rem 1rem;}pre[class*="language-"] button{position:absolute;top:5pt;right:5pt;}div.accordion{padding:0;margin:0.5em 0;}div.accordion > div{border:1pt solid silver;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}summary{display:block;}summary::before{content:"\25BE ";}div.collapsible{border:1pt solid silver;padding:0.5em;margin:0.5em 0;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:-2rem;padding-left:1rem;}li{padding-left:0.25rem;text-indent:0;}ul.checkboxes > li::before{content:"☐ ";}ul.checkboxes > li.checked::before{content:"☒ ";}pre > button{display:none;}#toc-toggle{display:none;}#toc-list{display:block !important;}#toc-list,#toc-list li,#toc-list a{font-size:9pt;font-weight:normal;}#toc-list ul{margin-left:12pt;}#main_nav h2{margin:0;padding:0.5em 1em;border-bottom:1pt solid silver;}
+</style>
+<meta name="author" content="kai">
+</head>
+<body>
+<div class="h_tag">
+<a href="#markapl-review-from-2026-11-29" id="markapl-review-from-2026-11-29" class="autoheader_anchor">
+<h1 data-id="MarkAPL-review-from-2026-11-29">MarkAPL review from 2026-11-29</h1>
+</a>
+</div>
+<nav id="main_nav" class="toc">
+<h2 id="toc-heading">Table of contents</h2>
+<button id="toc-toggle" aria-controls="toc-list" aria-expanded="true">Hide</button>
+
+<div class="toc-container">
+<ul id="toc-list" class="print">
+<li class="toc-entry toc-h2"><a href="#reference-review">Reference review</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#1-code-bugs">1. Code bugs</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#11-crashes">1.1 Crashes</a></li>
+<li class="toc-entry toc-h4"><a href="#12-content-lost-without-a-report">1.2 Content lost without a report</a></li>
+<li class="toc-entry toc-h4"><a href="#13-wrong-output">1.3 Wrong output</a></li>
+</ul></li>
+<li class="toc-entry toc-h3"><a href="#2-document-says-something-the-code-doesnt-do">2. Document says something the code doesn't do</a>
+<ul>
+<li class="toc-entry toc-h4"><a href="#introduction-to-footnotes">Introduction to Footnotes (lines 1–711)</a></li>
+<li class="toc-entry toc-h4"><a href="#headers-to-inline-markup">Headers to Inline markup (lines 712–1248)</a></li>
+<li class="toc-entry toc-h4"><a href="#links-to-tables">Links to Tables (lines 1249–1985)</a></li>
+<li class="toc-entry toc-h4"><a href="#escaping-to-the-end">Escaping to the end (lines 1986–2705)</a></li>
+</ul></li>
+<li class="toc-entry toc-h3"><a href="#3-unclear-or-missing">3. Unclear or missing</a></li>
+<li class="toc-entry toc-h3"><a href="#4-typos-and-grammar">4. Typos and grammar</a></li>
+<li class="toc-entry toc-h3"><a href="#5-hard-line-breaks-in-paragraphs-and-list-items">5. Hard line breaks in paragraphs and list items</a></li>
+<li class="toc-entry toc-h3"><a href="#not-verified">Not verified</a></li>
+</ul></li>
+<li class="toc-entry toc-h2"><a href="#cheat-sheet-review">Cheat sheet review</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#1-wrong-or-out-of-line-with-the-reference">1. Wrong, or out of line with the reference</a></li>
+<li class="toc-entry toc-h3"><a href="#2-does-not-belong-in-a-cheat-sheet">2. Does not belong in a cheat sheet</a></li>
+<li class="toc-entry toc-h3"><a href="#3-everyday-things-that-are-missing">3. Everyday things that are missing</a></li>
+<li class="toc-entry toc-h3"><a href="#4-smaller-things">4. Smaller things</a></li>
+<li class="toc-entry toc-h3"><a href="#checked-and-correct">Checked and correct</a>
+</li></ul></li>
+</ul>
+</div>
+</nav>
+<div class="h_tag">
+<a href="#reference-review" id="reference-review" class="autoheader_anchor">
+<h2 data-id="Reference-review">Reference review</h2>
+</a>
+</div>
+<p>Line numbers are file lines of <code>Files/MarkAPL.md</code> as it stands now on <code>dev</code>, with the HTML-block notes already corrected. Every “code” item was checked by running MarkAPL in Dyalog 20.0. The probe input is shown as an APL vector of lines, and <code>→</code> shows what MarkAPL produced.</p>
+<p>Part 1 lists bugs in the code. In most of them the document describes the intended behaviour, so fixing the code is the natural repair. Part 2 lists places where the document is wrong about what the code does, and part 3 what is unclear or missing. Part 4 covers typos and grammar, part 5 hard line breaks.</p>
+<div class="h_tag">
+<a href="#1-code-bugs" id="1-code-bugs" class="autoheader_anchor">
+<h3 data-id="1-Code-bugs">1. Code bugs</h3>
+</a>
+</div>
+<div class="h_tag">
+<a href="#11-crashes" id="11-crashes" class="autoheader_anchor">
+<h4 data-id="11-Crashes">1.1 Crashes</h4>
+</a>
+</div>
+<ul>
+<li><strong>Level-7 header.</strong> <code>'####### seven'</code> → <code>ERROR 11 Invalid header level</code>, and the whole conversion stops (<code>ProcessATX_Header[3]</code>). The document (line 775) says level 7 isn't possible; CommonMark treats such a line as a paragraph, which seems the right fix.</li>
+<li><strong>Two <code>!&gt;</code> lines in a row.</strong> <code>'!&gt; Q1' '!&gt; Q2' '=&gt; A'</code> → <code>ERROR 6 Neither "markdown" nor "inputFilename" defined</code>. So does a trailing <code>!&gt;</code> with no <code>=&gt;</code> after a collapsible (<code>'!&gt; Q1' '=&gt; A1' '!&gt; Q2'</code>). The accordion branch of <code>ProcessMarkAPLExtensions</code> passes an empty list on to <code>ConvertMarkdown2HTML</code>. A lone <code>!&gt; Q1</code> followed by a paragraph just becomes a paragraph, so the fix is to do the same here.</li>
+<li><strong>Two IDs in special attributes.</strong> <code>'A para {.a #b #c}'</code> → <code>ERROR 11 Invalid special attribute: more than one "id"</code>, signalled from <code>GetSpecialAttributes</code>. Line 2048 says a faulty special attribute becomes ordinary data; that's what should happen, plus an entry in <code>ns.report</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#12-content-lost-without-a-report" id="12-content-lost-without-a-report" class="autoheader_anchor">
+<h4 data-id="12-Content-lost-without-a-report">1.2 Content lost without a report</h4>
+</a>
+</div>
+<ul>
+<li><strong>Embedded parameters.</strong> <code>'[parm]:title=''T1''' 'Hello' '[parm]:lang=''de''' '' 'Text'</code> → <code>&lt;p&gt;[parm]:lang='de'&lt;/p&gt;&lt;p&gt;Text&lt;/p&gt;</code>. “Hello” is gone, <code>lang</code> is not set and nothing is reported. <code>ProcessEmbeddedParms[19]</code> counts all matching lines (<code>noOf←+/b1∨b2∨b3</code>) instead of taking the run up to the first non-matching line, and <code>[21]</code> then blanks <code>⍳noOf</code>. The same happens to a <code>[data]:</code> line or a link-reference definition in that position.</li>
+<li><strong><code>[data]:</code> in a blockquote.</strong> <code>'&gt; [data]:inbq=1'</code> → an empty <code>&lt;blockquote&gt;</code>; nothing ends up in <code>ns.data</code> and nothing is reported.</li>
+<li><strong>Indented link-reference definition.</strong> <code>'  [fire]: https://x.com' '' '[][fire]'</code> → the definition vanishes and the reference is reported as not found. In <code>ProcessReferenceLinks</code>, <code>id←{1↓⍵↑⍨¯2+⍵⍳':'}⊃ns.markdown</code> drops a blank instead of the <code>[</code>. Either fix that or document that a definition must start in column 1 (line 1386 says “anywhere”).</li>
+<li><strong>Indented <code>[data]:</code>.</strong> <code>'  [data]:indented=1'</code> → “Data definition on line 8 is invalid”: the test uses the left-trimmed line, the name is taken from the untrimmed one (<code>ProcessDataDefs[4]</code>).</li>
+</ul>
+<div class="h_tag">
+<a href="#13-wrong-output" id="13-wrong-output" class="autoheader_anchor">
+<h4 data-id="13-Wrong-output">1.3 Wrong output</h4>
+</a>
+</div>
+<ul>
+<li><strong>Collapsible summary is not processed.</strong> <code>'!&gt; a &lt; b &amp; **c**' '=&gt; A'</code> → <code>&lt;summary&gt;</code> / <code>a &lt; b &amp; **c**</code> / <code>&lt;/summary&gt;</code>: no inline markup, and <code>&lt;</code> and <code>&amp;</code> go out unescaped. Line 341 says the summary accepts inline markup. Headers in the summary do work.</li>
+<li><strong>Definition list: a second paragraph is merged.</strong> <code>'Term' ': def' '' '  more para'</code> → <code>&lt;dd&gt;def more para&lt;/dd&gt;</code>. Line 603 says such paragraphs get their own <code>&lt;p&gt;</code>.</li>
+<li><strong>Definition list: no <code>&lt;br&gt;</code>.</strong> <code>'Term' ': line one\' '  line two'</code> → <code>&lt;dd&gt;line one\ line two&lt;/dd&gt;</code>, backslash visible. Works in paragraphs, lists, blockquotes, footnotes and cells.</li>
+<li><strong>Table header cells keep their spaces.</strong> <code>'|Name | Meaning|'</code> → <code>&lt;th …&gt;Name &lt;/th&gt;</code>, <code>&lt;th …&gt; Meaning&lt;/th&gt;</code>. Data cells are trimmed (<code>ProcessTable_</code> never trims <code>head</code>). Line 1817 says all cells are trimmed.</li>
+<li><strong>Padding cells hold blanks.</strong> A row with fewer cells is padded, but the padding cells contain blanks (<code>&lt;td&gt; &lt;/td&gt;</code>, as many as the header cell is wide) rather than nothing.</li>
+<li><strong>Bookmark IDs, greedy brackets.</strong> <code>'## a (b) c (d) e'</code> → <code>id="a--e"</code>; text between two pairs of brackets is lost. <code>CompileBookMarkName[10–11]</code> uses <code>'\(.*\)'</code> and <code>'\[.*\]'</code>; the lazy forms <code>'\(.*?\)'</code>, <code>'\[.*?\]'</code> would do what line 813 describes.</li>
+<li><strong>Bookmark IDs, numeric entities.</strong> <code>'## a &amp;#169; b'</code> → <code>id="a-169-b"</code>; only named entities are removed (<code>CompileBookMarkName[8]</code>).</li>
+<li><strong>Bookmark IDs, links.</strong> <code>## See [here](http://x.com) now</code> → <code>see--now</code> as an ATX header, <code>see-here-now</code> as a SeText header: one uses the raw caption, the other the processed one.</li>
+<li><strong>Bookmark IDs, <code>bookmarkMayStartWithDigit←0</code>.</strong> <code>## 1 2 3</code> → <code>id="2-3"</code>, still starting with a digit.</li>
+<li><strong>Escaping <code>*</code> next to <code>**</code>.</strong> <code>'x \**Word**\* y'</code> → <code>x *&lt;em&gt;Word&lt;/em&gt;** y</code>. <code>\*Word\*</code> on its own is fine; the <code>_</code> counterparts at line 1092 work.</li>
+<li><strong>Markup in alt text and titles.</strong> <code>'![*a*](/u.png "*t*")'</code> → <code>alt="&lt;em&gt;a&lt;/em&gt;" title="&lt;em&gt;t&lt;/em&gt;"</code>; a link title behaves the same. The tooltip then shows the tags. Strip markup from these attributes, or say so (line 1065).</li>
+<li><strong>Guillemets with <code>syntaxSugar←0</code>.</strong> <code>&lt;&lt;Guillemets&gt;&gt;</code> → <code>&amp;lt;&lt;Guillemets&gt;&amp;gt;</code>: the inner part is passed on as a tag, and the browser shows <code>&lt;&gt;</code>.</li>
+<li><strong>German quotes for <code>de-CH</code> / <code>de-AT</code>.</strong> <code>SmartQuotes[6]</code> tests for exactly <code>'de' 'at' 'ch'</code>, so <code>lang←'de-CH'</code> gives “hallo”. <code>at</code> and <code>ch</code> aren't language codes at all (they'd end up in <code>&lt;html lang="…"&gt;</code>). Matching on the language subtag (<code>de</code>, <code>de-*</code>) would fix both.</li>
+<li><strong>Footnote warning twice.</strong> <code>'T[^a-b].' '' '[^a-b]: x'</code> → “Warning: invalid footnote: a-b” twice.</li>
+<li><strong>Comments on <code>[parm]:</code> lines.</strong> Line 2224 says comments are reported. That holds only for a numeric default (<code>[parm]:toc=2 ⍝ c</code>). With an unquoted text value the comment becomes part of the value (<code>[parm]:lang=de ⍝ c</code> → <code>de ⍝ c</code>); with a quoted one the generic “invalid” message appears, twice, and the parameter becomes <code>''</code>.</li>
+<li><strong><code>[parm]:viewInBrowser=1</code></strong> is neither applied nor reported: <code>ProcessEmbeddedParms[25]</code> validates against <code>CreateHelpParms.∆List</code>, but <code>ProcessEmbeddedParms_</code> only sets names from <code>CreateParms.∆List</code>.</li>
+<li><strong>Title with inline markup.</strong> <code># Hello *World*</code> → <code>&lt;title&gt;Hello &lt;/title&gt;</code>: <code>MakeHTML_Doc[18]</code> cuts at the first <code>&lt;</code>. With <code>numberHeaders</code> the number is included (<code>&lt;title&gt;1. Hello&lt;/title&gt;</code>); that may be intended.</li>
+</ul>
+<div class="h_tag">
+<a href="#2-document-says-something-the-code-doesnt-do" id="2-document-says-something-the-code-doesnt-do" class="autoheader_anchor">
+<h3 data-id="2-Document-says-something-the-code-doesnt-do">2. Document says something the code doesn't do</h3>
+</a>
+</div>
+<div class="h_tag">
+<a href="#introduction-to-footnotes" id="introduction-to-footnotes" class="autoheader_anchor">
+<h4 data-id="Introduction-to-Footnotes">Introduction to Footnotes (lines 1–711)</h4>
+</a>
+</div>
+<ul>
+<li><strong>84</strong> “Single quotes have no effect.” They do: they become part of the value (<code>para{style='color:red'}</code> → <code>style="'color:red'"</code>). → “Single quotes are not recognised as delimiters; they become part of the attribute value.”</li>
+<li><strong>147</strong> “By setting <code>numberHeaders</code> … to 1 one can force <code>MarkAPL</code> to number all or some headers.” <code>1</code> numbers level-1 headers only. → “<code>numberHeaders</code> is a list of the header levels to be numbered (default 0, meaning none); <code>1 2 3 4 5 6</code> numbers all of them.”</li>
+<li><strong>189</strong> <code>[data]:</code> “can be used to specify meta tags”. MarkAPL creates no <code>&lt;meta&gt;</code> tags from it; it only collects the data in <code>ns.data</code>. → “…a program can read them from <code>ns.data</code>, for example to create meta tags.”</li>
+<li><strong>202</strong> “<code>- [ ] </code> and <code>- [x] </code> and <code>- [X]</code>”: the third lacks the required trailing space, and all list markers work. → “<code>[ ] </code>, <code>[x] </code> and <code>[X] </code> at the start of any list item are converted to check boxes.”</li>
+<li><strong>339</strong> “at least one line that starts with <code>=&gt;⎵</code>”: a bare <code>=&gt;</code> works too (the example at 352 uses it).</li>
+<li><strong>475 / 484</strong> “This is a <strong>lazy</strong> blockquote with two paragraphs”: the example gives two separate blockquotes, because the empty line has no <code>&gt;</code>. Put a <code>&gt;</code> on lines 478 and 487.</li>
+<li><strong>528–529</strong> Code-block indentation: what the code does is remove, from every line, the indentation of the opening fence or that of the least-indented code line, whichever is less (<code>ProcessCodeBlock[16]</code>). It isn't all-or-nothing. → “…as many spaces are removed from every code line as the opening fence is indented by, but never more than the least-indented code line has.”</li>
+<li><strong>577–579</strong> The shown HTML has line breaks around <code>...</code>; the output is one line: <code>&lt;pre tabindex="0"&gt;&lt;code id="foo"&gt;...&lt;/code&gt;&lt;/pre&gt;</code>.</li>
+<li><strong>586–595</strong> “If you need an initial (empty) line or an empty line as the last one you must add it as shown here”: with the example as given both empty lines vanish. An empty last line needs two empty lines before <code>&lt;/code&gt;&lt;/pre&gt;</code>.</li>
+<li><strong>702</strong> “A footnote definition ends at the first line that is not indented by two spaces.” A non-indented line directly below is still taken in (<code>'[^f]: Def.' 'para not indented'</code> → “Def. para not indented”). → “…ends at an empty line followed by a line that is not indented by two spaces.”</li>
+</ul>
+<div class="h_tag">
+<a href="#headers-to-inline-markup" id="headers-to-inline-markup" class="autoheader_anchor">
+<h4 data-id="Headers-to-Inline-markup">Headers to Inline markup (lines 712–1248)</h4>
+</a>
+</div>
+<ul>
+<li><strong>758</strong> “Generally no blank line is required either before or after such a header, but …”: contradicts itself. Text directly above the underline becomes part of the caption, and after a list item the caption and underline are swallowed into the item. → “No blank line is needed after a SeText header. Before it you need one, because any text directly above the underline becomes part of the caption.”</li>
+<li><strong>814</strong> “Remove all punctuation, except underscores and hyphens.” Every character other than ASCII letters, digits, blank, <code>_</code>, <code>-</code>, <code>∆</code>, <code>⍙</code> and <code>⎕</code> is removed, accented letters included (<code>## Über Straße</code> → <code>ber-strae</code>).</li>
+<li><strong>821</strong> “although CSS selectors are case insensitive, HTML attributes are not”. In HTML documents ID and class selectors are case-sensitive. → “Note that IDs are case sensitive, in HTML as well as in CSS selectors.”</li>
+<li><strong>872</strong> An HTML block injecting a header: such a header isn't seen at all: it is neither in the TOC nor numbered. → “A header injected by an HTML block is ignored by MarkAPL: it does not appear in the table of contents and is not numbered.”</li>
+<li><strong>898</strong> “you can inject HTML tags anywhere”: a paragraph that <em>starts</em> with any HTML5 tag after an empty line becomes an HTML block, inline tags such as <code>&lt;b&gt;</code> or <code>&lt;span&gt;</code> included, and its Markdown is not processed (<code>'' '&lt;b&gt;Bold&lt;/b&gt; and *em*'</code> → verbatim). That is the trap; say so.</li>
+<li><strong>912</strong> “There are four different kinds of HTML blocks”: CDATA is a fifth. Only HTML5 tag names and self-defined tags with a hyphen start a block; an unknown tag like <code>&lt;foo&gt;</code> stays inline in a paragraph.</li>
+<li><strong>963</strong> “(except <code>&lt;pre&gt;</code>, <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>)”: HTML comments (end at <code>--&gt;</code>) and CDATA (end at <code>]]&gt;</code>) are exceptions too; line 928 already names comments.</li>
+<li><strong>976</strong> Rulers “After an empty line …”: after a paragraph <code>***</code> and <code>___</code> work without an empty line; it's needed only for <code>-</code> (SeText otherwise) and after a list item.</li>
+<li><strong>978</strong> “at least three such characters”: they must be the same character (<code>-*-</code> is a paragraph); tabs are allowed as well as spaces.</li>
+<li><strong>1075</strong> “You cannot spread it over several lines”: emphasis across lines works (<code>'This is *italic' 'text* here'</code> → <code>&lt;em&gt;italic text&lt;/em&gt;</code>). The example fails for a different reason (a lone <code>_</code> surrounded by spaces).</li>
+<li><strong>1129</strong> A leading underscore must be escaped only when another <code>_</code> follows in the same paragraph.</li>
+<li><strong>1152</strong> “to the right of any opening <code>~~</code> … there must be a non-space character”: not enforced (<code>one~~ two ~~three</code> → <code>one&lt;del&gt; two &lt;/del&gt;three</code>). Also undocumented: <code>~~</code> inside a word is ignored.</li>
+<li><strong>1183</strong> “must be one more than the longest sequence of backticks”: any longer delimiter works. → “must be longer than the longest sequence…”.</li>
+<li><strong>1246</strong> “escaping is not supported for syntax sugar”: <code>\"</code> does work (line 1224 says so). For the other shortcuts the backslash stays visible (<code>\...</code> → <code>\…</code>). → “Apart from double quotes, escaping is not supported for syntax sugar: the backslash would show up. Use backticks instead.”</li>
+</ul>
+<div class="h_tag">
+<a href="#links-to-tables" id="links-to-tables" class="autoheader_anchor">
+<h4 data-id="Links-to-Tables">Links to Tables (lines 1249–1985)</h4>
+</a>
+</div>
+<ul>
+<li><strong>1269</strong> “You cannot use inline markup … in the URL.” It is processed and corrupts the URL (<code>[x](https://x.com/a**b**c)</code> → <code>href="https://x.com/a&lt;strong&gt;b&lt;/strong&gt;c"</code>). → “Do not use inline markup characters such as <code>**</code> in a URL: they are processed and corrupt it.”</li>
+<li><strong>1308–1312</strong> The mailto HTML is shown over three lines; the output is one: <code>&lt;a href="mailto:kai@aplteam.com" class="mailto_link"&gt;kai@aplteam.com&lt;/a&gt;</code>.</li>
+<li><strong>1500</strong> “Same for a line that starts with an asterisk”: any list marker starts a list after a paragraph (<code>-</code>, <code>+</code>, <code>1)</code> verified).</li>
+<li><strong>1676</strong> “Line breaks can be injected anywhere, even within links, but not in code”: they work in code spans too (<code>a </code>x<code>/</code>y<code> b</code> → <code>&lt;code&gt;x y&lt;/code&gt;</code>). Drop “but not in code”.</li>
+<li><strong>1687 vs 1689</strong> Contradictory. 1687 reads as “indented like the list marker”, 1689 (correct, and what the code does) says “to where the content starts”. → 1687: “…indented to the column where the content of the list item they belong to starts.”</li>
+<li><strong>1776</strong> “A table must be separated from other stuff by empty lines.” Directly after a paragraph a row is recognised if it starts with a pipe (<code>para</code> / <code>| a | b |</code> → <code>&lt;p&gt;</code> + <code>&lt;table&gt;</code>).</li>
+<li><strong>1814</strong> Right alignment of numeric columns: the colons sit in the alignment row, not the title. “Numeric” is what <code>⎕VFI</code> accepts: <code>-99.12</code> (ASCII hyphen) or <code>1,000</code> make the column non-numeric, <code>¯99.12</code> works. Empty cells are ignored.</li>
+</ul>
+<div class="h_tag">
+<a href="#escaping-to-the-end" id="escaping-to-the-end" class="autoheader_anchor">
+<h4 data-id="Escaping-to-the-end">Escaping to the end (lines 1986–2705)</h4>
+</a>
+</div>
+<ul>
+<li><strong>1988</strong> The list of escapable characters renders with two backticks at the end, and leaves out <code>&amp;</code> and <code>\</code>. Escaping <code>&lt;</code> does not stop a tag: <code>a \&lt;b&gt;bold\&lt;/b&gt; c</code> → still bold, backslashes visible.</li>
+<li><strong>2044–2045</strong> “Special attributes can only be defined at the end of a line”: for lists, tables and blockquotes it's the <strong>first</strong> line; on the last item or row the attributes stay text or end up in the cell.</li>
+<li><strong>2163</strong> “<code>[data]:</code> can appear anywhere”: inside a paragraph or list item it is text, in a blockquote it vanishes, indented it's rejected (see 1.2). → “…on a line of its own, outside paragraphs, lists and blockquotes, starting in column 1.”</li>
+<li><strong>2166–2168</strong> Only single quotes count (<code>[data]:x="abc"</code> keeps the double quotes); an unquoted value with a <code>'</code> is reported invalid; an invalid name is reported and the entry dropped.</li>
+<li><strong>2219</strong> A <code>[parm]:</code> line further down is shown as text and reported with “line 0”.</li>
+<li><strong>2220</strong> Embedded parameters also override values the caller set. → “…over defaults and over parameters set by the caller”.</li>
+<li><strong>2403–2405</strong> “accordions do not close any already opened collapsible when another one is opened” reads as a JavaScript matter, but accordions never close others, with or without JS. Missing: with <code>javaScript←0</code> collapsibles are not expanded when printing.</li>
+<li><strong>2509</strong> <code>reportLinks</code>: only <strong>external</strong> links are listed. → “a list of all external links”.</li>
+<li><strong>2612</strong> “The main TOC's <code>&lt;nav&gt;</code> tag is embraced by a <code>&lt;div&gt;</code> that gets the ID <code>main_nav</code>”: there's no such div. → “The main TOC's <code>&lt;nav&gt;</code> tag gets the ID <code>main_nav</code> and the class <code>toc</code>.”</li>
+<li><strong>2635</strong> <code>verbose</code>: the report is printed only under a development version of Dyalog (<code>Process[22]</code>).</li>
+<li><strong>2640</strong> <code>width</code> “defaults to <code>900px</code>”: the default is the number 900; it sets the <code>max-width</code> in the screen CSS. With <code>linkToCSS←1</code> the sheets' own values apply (Classic 780px, Modern 820px, Dark 900px).</li>
+<li><strong>2683</strong> “refers to version 16.0”: bump version and date (2685) for the release.</li>
+</ul>
+<div class="h_tag">
+<a href="#3-unclear-or-missing" id="3-unclear-or-missing" class="autoheader_anchor">
+<h3 data-id="3-Unclear-or-missing">3. Unclear or missing</h3>
+</a>
+</div>
+<ul>
+<li><strong>49</strong> “That means that <code>MarkAPL</code> does not seek to restrict itself to what CommonMark defines.” doesn't follow from the sentence before. → “However, <code>MarkAPL</code> does not restrict itself to what CommonMark defines.”</li>
+<li><strong>55</strong> “see the next chapter”: the list is under Enhancements. → <code>see [Enhancements](#)</code>.</li>
+<li><strong>136</strong> “making any header the first line by simply clicking at it” (also 803). → “Clicking a header scrolls it to the top of the window.”</li>
+<li><strong>150</strong> “numbering with CSS does not really work at the time of writing (2017)”: CSS counters have been reliable for years; drop it.</li>
+<li><strong>208</strong> → “A line starting with <code>!&gt; </code> followed by one or more lines starting with <code>=&gt; </code> defines a collapsible.”</li>
+<li><strong>214</strong> “needs to go into the first line of any Markdown document” reads as if every document needed one. → “If a document carries a LeanPub encoding directive …, it must be on the very first line.”</li>
+<li><strong>244</strong> “A single line might carry more than one X in case it got enhanced.” → “A row carries an X for every flavour that supports the feature.”</li>
+<li><strong>276</strong> (unverified) Pandoc has a <code>task_lists</code> extension; its <code>abbreviations</code> extension only skips the definitions. The table also omits MarkAPL-only features (<code>⍝</code> comments, embedded parameters, <code>[data]:</code>).</li>
+<li><strong>343</strong> Accordions: “…in succession, without empty lines in between.”</li>
+<li><strong>391</strong> Expanding collapsibles for print is done by JavaScript, so it needs <code>javaScript←1</code> and a full page.</li>
+<li><strong>395</strong> A <code>⍝</code> with leading blanks is not a comment; lamp lines are removed in <code>&lt;div&gt;</code> blocks but kept in <code>&lt;pre&gt;</code>.</li>
+<li><strong>420</strong> Abbreviations are not applied in headers or link texts, and only whole words match.</li>
+<li><strong>458</strong> The third paragraph's second line has only one <code>&gt;</code>; it works through laziness, but use <code>&gt; &gt;</code> on both lines.</li>
+<li><strong>490</strong> Headers in a blockquote don't appear in the TOC either.</li>
+<li><strong>551</strong> The copy button needs a full HTML page with <code>javaScript←1</code>.</li>
+<li><strong>601</strong> The first <code>&lt;dd&gt;</code> paragraph gets <code>class="first_dd"</code>; only visible in the sample at 670.</li>
+<li><strong>603</strong> “sub-definition” means two things: a further <code>: </code> line (601) and a continuation paragraph (603).</li>
+<li><strong>704–706</strong> Other invalid footnote identifiers are reported too (as “Warning: invalid footnote”).</li>
+<li><strong>734 / 745</strong> The underline may have up to three leading blanks and spaces between the characters.</li>
+<li><strong>813</strong> Greedy bracket removal (see 1.3): say so if the code stays.</li>
+<li><strong>818</strong> Each space becomes a hyphen: <code>Foo  Bar</code> → <code>foo--bar</code>.</li>
+<li><strong>822</strong> <code>_</code> also stops the removal from the left, and “digit” applies only while <code>bookmarkMayStartWithDigit</code> is 1.</li>
+<li><strong>842</strong> <code>autoheader_anchor</code> goes on the anchors that wrap headers; bookmark <em>links</em> get <code>bookmark_link</code>.</li>
+<li><strong>858</strong> Special attributes go to <code>&lt;h{number}&gt;</code> also for any header above <code>bookmarkLink</code>, not only with 0.</li>
+<li><strong>877</strong> For SeText the caption may be indented any amount; only the underline is limited to three.</li>
+<li><strong>896</strong> The CommonMark link points to spec 0.24; consider <code>https://spec.commonmark.org/current/#html-blocks</code>.</li>
+<li><strong>904–910</strong> The “NO HTML block” example yields <code>&lt;p&gt;</code> inside <code>&lt;p&gt;</code>; use an inline tag or plain text.</li>
+<li><strong>1008</strong> Images also work in headers and definition lists. Reference-style images (<code>![alt][ref]</code>) are not supported → <code>!&lt;a …&gt;alt&lt;/a&gt;</code>; worth stating.</li>
+<li><strong>1046</strong> The second set of special attributes goes to the enclosing paragraph, not “the text”.</li>
+<li><strong>1157</strong> Line breaks also work in blockquotes; not in definition lists (see 1.3).</li>
+<li><strong>1169</strong> Inline code also works in headers and definition lists.</li>
+<li><strong>1191</strong> One space is stripped on each side of a code span.</li>
+<li><strong>1226</strong> A single double quote also produces a warning in <code>ns.report</code>.</li>
+<li><strong>1237–1238</strong> <code>(C)</code> and <code>(TM)</code> are converted too; none of these directly after a letter or digit.</li>
+<li><strong>1241</strong> <code>[&lt;&lt;SubTOC&gt;&gt;](#subTocs)</code> links to the parameter; the directive is explained under “Sub topics”.</li>
+<li><strong>1244</strong> With <code>syntaxSugar←0</code> guillemets break (see 1.3).</li>
+<li><strong>1285</strong> → <code>See also [Automated links (Autolinks)](#).</code></li>
+<li><strong>1298</strong> <code>file://</code> and an explicit <code>mailto:</code> work too.</li>
+<li><strong>1319</strong> Other characters are removed silently, not rejected; text in <code>()</code> and <code>[]</code> is dropped too.</li>
+<li><strong>1384 / 1397</strong> The alt text of a link reference is also emitted as <code>title</code>.</li>
+<li><strong>1388–1395</strong> Link-reference IDs are case sensitive.</li>
+<li><strong>1490</strong> It's one to nine digits; bulleted markers need white space too.</li>
+<li><strong>1510</strong> A switch between bulleted and numbered starts a new list; switching <code>.</code> and <code>)</code> does not.</li>
+<li><strong>1523–1532</strong> The Lists section never mentions check boxes. → <code>An item that starts with `[ ]`, `[x]` or `[X]` becomes a check box; see [Check boxes](#).</code></li>
+<li><strong>1534</strong> The empty line before is needed for tables, blockquotes and images too.</li>
+<li><strong>1594</strong> “The digit(s) in the first row”: → “The number of the first item defines the starting point; for the remaining items any number will do.”</li>
+<li><strong>1603–1615</strong> Source shows <code>1) 2) 3)</code>, the rendered demo <code>1) 1) 1)</code>.</li>
+<li><strong>1734</strong> On items after the first, special attributes stay visible as text; a sub-paragraph can carry them.</li>
+<li><strong>1739</strong> → “Consecutive lines that carry no Markdown syntax of their own form a single paragraph; it ends at an empty line or at a line that starts something else.”</li>
+<li><strong>1741</strong> “see there” has no target. → <code>see [Inline markup](#)</code>.</li>
+<li><strong>1778 / 1966</strong> A pipe inside a code span doesn't count and needs no escaping in a cell.</li>
+<li><strong>1812</strong> “a second row with a hyphen” → “at least one hyphen per column”.</li>
+<li><strong>1952</strong> Say that a row with fewer cells is padded.</li>
+<li><strong>2001</strong> The <code>~</code> problem has nothing to do with the second case. → “However, the first case is common while the second is unlikely to cause trouble. Paths need care in a different situation: when a <code>~</code> follows a backslash.”</li>
+<li><strong>2052</strong> “The space is redundant.” → “optional”.</li>
+<li><strong>2232</strong> Say which parameters can't be set as embedded parameters, and the value rules (single quotes stripped, double kept, <code>⎕NULL</code>, numeric defaults reject unquoted text, no nested values).</li>
+<li><strong>2250</strong> Unclear why a sub-topic would need this; explain or drop.</li>
+<li><strong>2262</strong> Drop “For example”.</li>
+<li><strong>2329</strong> <code>cssURL</code> defaults to <code>&lt;homeFolder&gt;/Files/</code>; with an empty <code>homeFolder</code> that's relative to the current directory.</li>
+<li><strong>2338</strong> Name all three: <code>checkLinks</code>, <code>checkFootnotes</code>, <code>verbose</code>.</li>
+<li><strong>2345</strong> “no parent selector in CSS”: <code>:has()</code> exists now.</li>
+<li><strong>2389</strong> “No default.” → the default is an empty vector.</li>
+<li><strong>2440</strong> Name them: <code>compressCSS</code> and <code>width</code>.</li>
+<li><strong>2449</strong> “parameters” → “attributes”.</li>
+<li><strong>2564–2566</strong> SubTOC placement rules belong under “Sub topics”; an indented <code>&lt;&lt;SubTOC&gt;&gt;</code> silently becomes <code>&lt;p&gt;«SubTOC»&lt;/p&gt;</code>.</li>
+<li><strong>2624 / 2628</strong> Say which state each caption is for (“Show” while the TOC is hidden).</li>
+<li><strong>2297–2305, 2622–2628</strong> Only these five parameter headings use backticks, and they're not in alphabetical order.</li>
+<li>Parameters chapter: mention that <code>CreateParms</code> takes values from the command line and that embedded parameters override them.</li>
+</ul>
+<div class="h_tag">
+<a href="#4-typos-and-grammar" id="4-typos-and-grammar" class="autoheader_anchor">
+<h3 data-id="4-Typos-and-grammar">4. Typos and grammar</h3>
+</a>
+</div>
+<ul>
+<li><strong>27</strong> “Git” → “GitHub”. <strong>506</strong> “the ”Git“ style” → “the GitHub style”.</li>
+<li><strong>32</strong> → “Some therefore consider the original Markdown abandonware”.</li>
+<li><strong>45</strong> <code>CommonMark [^commonmark]</code> → no space before the reference.</li>
+<li><strong>82, 85, 196</strong> missing full stops.</li>
+<li><strong>88</strong> “followed by a space line” → “blank line”.</li>
+<li><strong>106 / 174</strong> “with good reasons” vs “with good reason”.</li>
+<li><strong>165–166</strong> “n-dash”, “m-dash” → “en dash”, “em dash”.</li>
+<li><strong>193</strong> “document - see” → <code>---</code>.</li>
+<li><strong>204</strong> indented three spaces, the rest of the item two.</li>
+<li><strong>222</strong> → “The CSS style sheets that come with <code>MarkAPL</code> contain rules for these extensions”.</li>
+<li><strong>288</strong> “extension” → “extensions”.</li>
+<li><strong>472</strong> “the &gt; before” → “<code>&gt;</code>”.</li>
+<li><strong>558</strong> missing colon.</li>
+<li><strong>566</strong> sentence without main clause. → “There is no other way: a special attribute assigned to a fenced block like this: … goes <em>not</em> to the <code>&lt;pre&gt;</code> tag but to the inner <code>&lt;code&gt;</code> tag:”.</li>
+<li><strong>794</strong> → “contributes to the readability”. <strong>797</strong> “in case” → “if”.</li>
+<li><strong>801</strong> <code>(&lt;h\{number\}&gt;)</code> renders the backslashes; → <code>&lt;h{number}&gt;</code>. “embraces headers … by” → “wraps headers in”.</li>
+<li><strong>941</strong> → “Before version 12, the most common use of HTML blocks was wrapping some Markdown in an opening tag such as <code>&lt;div&gt;</code> and its closing <code>&lt;/div&gt;</code>.”</li>
+<li><strong>970</strong> “in so far as” → “insofar as”.</li>
+<li><strong>972 ff.</strong> “ruler” → “rule” (author's choice).</li>
+<li><strong>1046</strong> “to both, the image” → “to both the image”.</li>
+<li><strong>1063</strong> → “Inline markup never touches code, be it inline code or a code block.”</li>
+<li><strong>1164</strong> → “according to the original Markdown implementation”.</li>
+<li><strong>1175</strong> → “use two backticks to start and end the code”.</li>
+<li><strong>1222–1238</strong> “exchanged against” → “replaced by”.</li>
+<li><strong>1317</strong> → “This character tells <code>MarkAPL</code> that…”. <strong>1319</strong> “compiled of” → “composed of”; “characters set” → “character set”.</li>
+<li><strong>1459–1462</strong> garbled. → “In the first expression the link text is code: the backticks are ignored when the bookmark is worked out, and the link text is still marked up with <code>&lt;code&gt;</code>.”</li>
+<li><strong>1467</strong> → “…all links except those that use a link reference”.</li>
+<li><strong>1497</strong> → “this often makes life easier”. <strong>1500</strong> “<code>&lt;enter&gt;</code>” vs “<code>&lt;return&gt;</code>” at 1743.</li>
+<li><strong>1502</strong> → “In real life, however, this rarely happens, and people are far more likely to expect a list to start straight after a paragraph.”</li>
+<li><strong>1543</strong> “contents … is” → “content … is”. <strong>1549</strong> → “<code>MarkAPL</code> <strong>always</strong> adds”. <strong>1551</strong> → “(whose rules are inconsistent)”. <strong>1553</strong> double space. <strong>1562</strong> comma after “freely”.</li>
+<li><strong>1577</strong> empty line before the closing fence renders as a trailing empty line in the code block.</li>
+<li><strong>1655 / 1667</strong> “vitae,risus” → “vitae, risus”.</li>
+<li><strong>1814</strong> “the contents is” → “the content is”.</li>
+<li><strong>2001</strong> → “unless a <code>~</code> is part of the path”. <strong>2023</strong> drop “However”. <strong>2109</strong> “a chance for” → “a chance of”. <strong>2138</strong> “Programmers” → “programmers”.</li>
+<li><strong>2232</strong> <code>**_Mark_APL_**</code> renders with a visible underscore → <code>`MarkAPL`</code>.</li>
+<li><strong>2243, 2604</strong> double spaces. <strong>2343</strong> “clicking at it” → “on it”. <strong>2347</strong> → “allows you to define”. <strong>2467</strong> “lines breaks” → “line breaks”.</li>
+<li><strong>2504, 2543</strong> “commata” → “commas”. <strong>2554</strong> “markdown” → “Markdown”. <strong>2562</strong> “SubTocs” → “SubTOCs” (the document mixes four spellings).</li>
+<li><strong>2573–2582</strong> make every item the same form.</li>
+<li><strong>2675</strong> → “carefully check your Markdown”.</li>
+</ul>
+<div class="h_tag">
+<a href="#5-hard-line-breaks-in-paragraphs-and-list-items" id="5-hard-line-breaks-in-paragraphs-and-list-items" class="autoheader_anchor">
+<h3 data-id="5-Hard-line-breaks-in-paragraphs-and-list-items">5. Hard line breaks in paragraphs and list items</h3>
+</a>
+</div>
+<p>71–72, 76–77, 79–80, 84–85, 87–88, 94–95, 99–100, 120–121, 123–124, 133–136, 138–139 (renders as “Internal links ( bookmarks)”), 141–142, 144–145, 147–148, 180–181, 188–189, 193–194, 434–435, 438–439, 528–529, 531–532, 584–587, 704–708, 822–823, 965–966, 976–982 (981–982 breaks inside the link text <code>[Special attributes](#)</code>), 1089–1090, 1437–1439, 1459–1462, 1492–1549 (twelve items; 1541 also indented by two instead of three), 1677–1682, 1819–1820, 1996–1999, 2044–2051, 2137–2138, 2164–2174, 2220–2221, 2318–2321.</p>
+<div class="h_tag">
+<a href="#not-verified" id="not-verified" class="autoheader_anchor">
+<h3 data-id="Not-verified">Not verified</h3>
+</a>
+</div>
+<p>Meddy statements (2234, 2523–2538), IE/WebBrowser-control behaviour (2360), external URLs, the Pandoc column of the comparison table, the “version 1.3.0” claim at 1164.</p>
+<div class="h_tag">
+<a href="#cheat-sheet-review" id="cheat-sheet-review" class="autoheader_anchor">
+<h2 data-id="Cheat-sheet-review">Cheat sheet review</h2>
+</a>
+</div>
+<p>Line numbers are file lines of <code>Files/MarkAPL_CheatSheet.md</code> on <code>dev</code> as of 2026-11-30. Doubtful claims were checked by running MarkAPL in Dyalog 20.0. The cheat sheet is meant to be a short version of the reference covering the bits people usually use, so besides correctness this review looks for content that does not belong there and for everyday examples that are missing.</p>
+<p>One finding concerns the reference: <code>==mark==</code> is in the cheat sheet (413–419) and the code supports it (<code>ProcessEquals</code>), but the reference does not mention it.</p>
+<div class="h_tag">
+<a href="#1-wrong-or-out-of-line-with-the-reference" id="1-wrong-or-out-of-line-with-the-reference" class="autoheader_anchor">
+<h3 data-id="1-Wrong-or-out-of-line-with-the-reference">1. Wrong, or out of line with the reference</h3>
+</a>
+</div>
+<ul>
+<li><strong>45</strong> “before and after such a header a <strong>blank line is required</strong>”: only before. <code>'Head' '----' 'para'</code> gives an <code>&lt;h2&gt;</code> followed by a <code>&lt;p&gt;</code>. The example also has an empty line before its closing fence (43).</li>
+<li><strong>464</strong> “you must specify a protocol …, otherwise it is not going to be converted”: that holds for automatic links only. <code>[w](www.x.com)</code> → <code>&lt;a href="www.x.com" class="external_link"&gt;</code>, a relative link that is probably broken.</li>
+<li><strong>494</strong> <code>[{Link text}]({Caption})</code>: the <code>#</code> is missing and the braces are confusing. → <code>[Link text](#bookmark-id)</code>, as in the reference.</li>
+<li><strong>376</strong> “enclose any code span between one more backticks than you want to show”: the reference now says the delimiter must be longer than the longest sequence of backticks inside.</li>
+<li><strong>270</strong> Accordions: the collapsibles must follow each other without empty lines in between; the sheet doesn't say so.</li>
+<li><strong>400–401, 405–406</strong> “m-dash”, “n-dash”, “Guillemets” → “em dash”, “en dash”, “guillemets”.</li>
+<li><strong>425</strong> “exchanged against” → “replaced by”. <strong>432</strong> “the HTML parameter <code>lang</code>” → “the parameter <code>lang</code>”.</li>
+<li><strong>191, 220</strong> “Standard markdown fencing … requires 3 tilde characters” and “Git” style: both fences are standard and need at least three characters; the reference now says “GitHub style”.</li>
+</ul>
+<div class="h_tag">
+<a href="#2-does-not-belong-in-a-cheat-sheet" id="2-does-not-belong-in-a-cheat-sheet" class="autoheader_anchor">
+<h3 data-id="2-Does-not-belong-in-a-cheat-sheet">2. Does not belong in a cheat sheet</h3>
+</a>
+</div>
+<ul>
+<li><strong>590–642</strong> Helpers (<code>Matrix2MarkdownList</code>, <code>Matrix2MarkdownTable</code>): APL programmer API, belongs in “MarkAPL for Programmers”. The list example shows no output either.</li>
+<li><strong>644–655</strong> Inject data: of use only to a program that reads <code>ns.data</code>. Drop it, or keep one line with the link.</li>
+<li><strong>509–510</strong> <code>ns.report</code>: a programmer detail in the middle of the internal-links section.</li>
+<li><strong>165</strong> “since version 3.0”, <strong>413</strong> “Since version 15.0”: version history.</li>
+<li><strong>345</strong> The paragraph on <code>&lt;em&gt;</code>/<code>&lt;strong&gt;</code> and CSS: one sentence would do.</li>
+<li><strong>324</strong> The full character set for footnote identifiers is reference material; “letters, digits and <code>_</code>” is enough here.</li>
+<li><strong>47–51</strong> “APL code”: no content of its own, only two links.</li>
+<li><strong>216–217</strong> “Info string and special attributes”: an empty section; its only example (<code>~~~language-apl</code>, 209) sits in the section above.</li>
+</ul>
+<div class="h_tag">
+<a href="#3-everyday-things-that-are-missing" id="3-everyday-things-that-are-missing" class="autoheader_anchor">
+<h3 data-id="3-Everyday-things-that-are-missing">3. Everyday things that are missing</h3>
+</a>
+</div>
+<ul>
+<li><strong>Line breaks:</strong> <code>\</code> at the end of a line, or <code>&lt;br&gt;</code>. Two trailing spaces do nothing, the most common surprise for people coming from other Markdown flavours (line 13 of the sheet ends in two spaces).</li>
+<li><strong>Escaping</strong> with <code>\</code> (<code>\*</code>, <code>\_</code>, <code>\`</code>). It is mentioned only for double quotes (434), as “an issue more complex than you might think”.</li>
+<li><strong>Comment lines</strong> starting with <code>⍝</code>. The sheet uses one itself (678) without explaining it.</li>
+<li><strong>A header with its own ID</strong> (<code>## Title {#intro}</code>) and a link to it. Line 512 recommends this but shows no example.</li>
+<li><strong>Table of contents:</strong> <code>[parm]:toc=2 3</code> and <code>&lt;&lt;SubTOC&gt;&gt;</code>, the most common reasons to embed a parameter at all.</li>
+<li><strong>A code block inside a list item</strong>, with the fence indented to the item's content: a classic trap.</li>
+<li><strong>Smaller:</strong> an explicit mailto example (<code>&lt;kai@example.com&gt;</code>); a result for “Automated links”, which shows the source only; a table without a header, which 98 says is possible but doesn't show.</li>
+</ul>
+<div class="h_tag">
+<a href="#4-smaller-things" id="4-smaller-things" class="autoheader_anchor">
+<h3 data-id="4-Smaller-things">4. Smaller things</h3>
+</a>
+</div>
+<ul>
+<li>Source and result differ: external links (452 “on GitHub” versus 460 without it); link references (540 “the APL Journal” versus 543 “The APL Journal”; the definitions at 679–681 carry a different title from the example at 532–534: “once well-respected”); blockquote (175–176 has a hard line break and a trailing space).</li>
+<li>Hard line breaks at 464–465 and 509–510; double space in 509.</li>
+<li><strong>278</strong> “citations” → “blockquotes”.</li>
+<li>15 empty lines at the end (683–698), trailing blanks in the check-box and table results, <code>http://</code> URLs to download.aplteam.com where <code>https://</code> would be better.</li>
+<li><strong>674–676</strong> Version and date: a release matter.</li>
+</ul>
+<div class="h_tag">
+<a href="#checked-and-correct" id="checked-and-correct" class="autoheader_anchor">
+<h3 data-id="Checked-and-correct">Checked and correct</h3>
+</a>
+</div>
+<p>The tables (one column without header, footer row), lazy blockquotes, the nested list (<code>10.</code> start, sub-paragraphs), the footnote rules, <code>[headers](# "Link text")</code>, special attributes on the line after a paragraph and inside <code>&lt;…&gt;</code>, the <code>Matrix2MarkdownTable</code> output, and the links into <code>MarkAPL.html</code> (<code>#data</code>, <code>#embedding-parameters-with</code>).</p>
+
+<script>
+
+// Show/Hide the TOC. It starts in normal flow (open); once toggled it becomes
+// an out-of-flow overlay (`.floating`) so further toggles do not re-composite
+// the whole page (which made the mouse erratic on large documents). Driven by
+// an inline style, so it also works when the stylesheet did not load.
+(function () {
+  var button = document.querySelector("#toc-toggle");
+  var content = document.querySelector("#toc-list");
+  if (!button || !content) { return; }
+  var open = !content.classList.contains("hide");
+  content.classList.remove("hide");
+  function setLabel(state) {
+    button.innerText = state ? "Hide" : "Show";
+    button.setAttribute("aria-expanded", state);
+  }
+  function setOpen(state) {
+    content.classList.add("floating");   // out-of-flow overlay: cheap to toggle
+    content.style.display = state ? "block" : "none";
+    setLabel(state);
+  }
+  if (open) { setLabel(true); } else { setOpen(false); }   // leave it in flow on load
+  button.addEventListener("click", function () {
+    setOpen(content.style.display === "none");
+  });
+  content.addEventListener("click", function (evt) {
+    if (evt.target.closest("a")) { setOpen(false); }   // close after picking an entry
+  });
+})();
+
+</script>
+
+</body>
+</html>

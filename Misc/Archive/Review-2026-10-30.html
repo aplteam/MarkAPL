@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth" >
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meddy</title>
+<style media="screen">
+html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display:block;}h1{font-size:2em;margin:0.67em 0;}hr{box-sizing:content-box;height:0;overflow:visible;}pre{font-family:monospace, monospace;font-size:1em;}a{background-color:transparent;}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted;}b,strong{font-weight:bolder;}code,kbd,samp{font-family:monospace, monospace;font-size:1em;}small{font-size:80%;}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline;}sub{bottom:-0.25em;}sup{top:-0.5em;}img{border-style:none;}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0;}button,input{overflow:visible;}button,select{text-transform:none;}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0;}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText;}fieldset{padding:0.35em 0.75em 0.625em;}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal;}progress{vertical-align:baseline;}textarea{overflow:auto;}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0;}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto;}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px;}[type="search"]::-webkit-search-decoration{-webkit-appearance:none;}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit;}details{display:block;}summary{display:list-item;}template{display:none;}[hidden]{display:none;}body{margin:0;font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;background-color:#f8f4ea;background-image:linear-gradient(#f8f4ea, #f5f0e2);background-attachment:fixed;font-size:19px;line-height:1.55;max-width:none;padding:1.5em 1.2em 3em 1.2em;color:#2e2a24;margin-left:auto;margin-right:auto;overflow-wrap:break-word;}h1,h2,h3,h4,h5,h6{color:#402a20;font-weight:700;padding-left:0;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;line-height:1.25;}h1,h2,h3{font-variant:small-caps;letter-spacing:0.02em;}h1,h2,h3,h4,p{margin-bottom:0.88em;}h1{font-size:2.1em;font-weight:700;text-align:center;margin:0.4em 0 0.9em 0;padding-bottom:0.35em;border-bottom:3px double #b08d57;letter-spacing:0.04em;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:0.9em;background-color:inherit;font-variant:normal;}h2{font-size:1.5em;margin:1.1em 0 0.5em 0;padding-bottom:0.15em;border-bottom:1px solid #cdbb95;}h3{margin:0;margin-top:0.9em;font-size:1.28em;}nav h3{font-size:1.2em;margin:0 0 0.75em 0;}h4{font-size:1.1em;margin:0;margin-top:0.85em;}h5{font-size:1em;margin:0;margin-top:0.65em;padding:0;}h6{font-size:0.95em;color:#6a5a48;margin:0;margin-top:0.6em;padding:0;}a{color:#8b2635;text-decoration:underline;text-decoration-color:#c99aa0;text-underline-offset:2px;margin:0;padding:0;vertical-align:baseline;}a:hover{color:#a83544;text-decoration-color:#a83544;}a:visited{color:#5c4a6b;}a.autoheader_anchor{text-decoration:none;}img{margin-top:0.55em;margin-bottom:0.27em;max-width:100%;}ul{list-style-type:disc;}dd{padding-top:0.25em;}p.first_dd{padding-top:0.25em;}li > ul,li > ol{padding-bottom:0;}li{line-height:1.45;margin-left:1.38em;margin-bottom:0.3em;}ul > li{margin-left:1.5em;}ol > li{margin-left:1.5em;}li ul{margin-left:0.55em;}li ul{margin-left:0.27em;}li p{padding:1px 0 0 0;margin:0.55em 0 0.27em 0;line-height:1.45;}ul, ol{line-height:1.45;padding:0;margin:0.5em;}ul ul,ul ol,ol ol,ol ul{margin-top:0.25em;}p{line-height:1.55;padding:0.2em 0 0 0;margin:0;}pre{position:relative;overflow:auto;padding:0.25em 0.5em;margin:0.9em 0 0.9em 0 !important;background-color:#f2ead8;color:#3a352c;border:1px solid #d8caa8;border-left:4px solid #b08d57;box-shadow:inset 0 0 0.5em rgba(176, 141, 87, 0.12);display:block;line-height:1.25;font-family:APLFont, monospace;font-weight:normal;}pre > code{line-height:1.25;border:0;padding:0;margin:0;background-color:inherit;color:inherit;font-weight:inherit;white-space:pre-wrap;}td code{padding:0;}a code{padding:0;font-size:1em;}nav code{background-color:inherit;font-weight:400;color:inherit;}mark{background-color:yellow;color:black;}code{font-family:APLFont, monospace;font-weight:400;color:#8a2b1b;background-color:#efe7d3;line-height:1.1;font-size:88%;white-space:nowrap;margin:0;padding:0.12em 0.4em;border:1px solid #e0d4b6;border-radius:2px;}tbody tr:nth-child(even){background-color:#f3ecdb;}th{background-color:#e7dcbf;color:#402a20;}th, td{padding:0.28em 0.7em;vertical-align:top;}table td + td{border-left:1px solid #cdbb95;}table th + th{border-left:1px solid #cdbb95;}table{border-color:#b08d57;margin:1em 0;border-collapse:collapse;font-family:APLFont;font-size:0.9em;line-height:1.35;border:1px solid #b08d57;}thead{border-bottom:2px solid #b08d57;}li > table{margin:0.55em 0 0.55em 0;}tr{margin:1.11em;}th{font-weight:bold;}tfoot td{font-weight:bold;border-top:2px solid #b08d57;}blockquote{border-left:3px solid #b08d57;padding:0.1em 1em;margin:1em 0.25em 1em 0.5em;color:#4a4235;font-style:italic;}blockquote p{padding:0 0.25em;}blockquote code{font-style:normal;}blockquote ul li{padding-left:0;}blockquote ol li{padding-left:0;}li > blockquote{margin-left:0;}nav{background-color:#f2ead8;border:1px solid #cdbb95;padding:0.7em 1em;margin:0.5em 0.3em 2em 0.3em;margin-right:0;box-shadow:0.25em 0.25em 0.4em rgba(120, 100, 70, 0.25);overflow:hidden;}nav#main_nav{width:auto;}nav ul{list-style-type:None;margin:0 1em 0.11em 0;padding:0;}nav a{text-decoration:none;}nav a:hover{text-decoration:underline;}nav a:visited{color:#5c4a6b;}nav ul li{margin:0 0 0.16em 0;}nav li p{margin:0;padding:0;line-height:1;}nav li{line-height:1.5;padding:0;margin-top:0;margin-bottom:0;margin-left:2em;}nav p{font-weight:bold;font-size:1em;padding-top:0;margin-bottom:0.5em;}dl{margin-top:0.1em;margin-bottom:0.1em;}dt{margin-top:0.75em;margin-bottom:0.1em;font-weight:700;}.toc-container{height:auto;margin:0;padding:0;}nav h2{font-size:1.4em;font-variant:small-caps;margin:0.27em 1em 0.27em 1em;border-bottom:none;}div.toc-container ul{margin-right:1em;padding-left:1em;}[type="checkbox"]{position:absolute;left:-9999px;}label{display:block;width:100%;height:1.1em;cursor:pointer;top:0;padding-left:1em;}div#footnotes_div{border-top:1px solid #cdbb95;margin-top:2em;padding-top:0.5em;font-size:0.92em;}div#footnotes_div p{line-height:1.2;padding-bottom:0;padding-top:0;}div#footnotes_div ol{padding-top:0;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_screen{display:none;}.hide{display:none;}.red{color:#8b2635;}.center{text-align:center;margin-left:auto;margin-right:auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.print_only{display:none;}div.leanpub{padding:0.83em 0.55em 1.11em 0;margin:0.55em 0 0 0.27em;overflow:auto;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1px solid #cdbb95;background-color:#f2ead8;padding:0.55em;margin:1.11em 0 0.83em 0;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:0.27em 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:0.27em 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 1.11em 0.27em 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub img{float:left;padding:0;margin:0.55em 1.11em 0 0;clear:both;}div.leanpub tbody *{background-color:transparent;}div.leanpub p{padding:0.17em 0 0 0;margin:0;}span.leanpub_code{color:#8b2635;}div.leanpub p{display:block;padding:0.44em 0 0 0;}div.leanpub > div{margin-left:2.27em;}pre[class*="language-"]{position:relative;margin:5px 0;padding:1.75em 0 1.75em 1em;}details summary{cursor:pointer;}details summary > *{display:inline;}div.accordion{border:1px solid #cdbb95;padding:0;margin:0.5em 0;background-color:#f2ead8;}div.accordion > div{border:1px solid #cdbb95;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}div.collapsible{border:1px solid #cdbb95;padding:0.5em;margin:0.5em 0;background-color:#f2ead8;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:0;padding-left:0;}li{text-indent:0;padding-left:0;}ul.checkboxes > li::before{content:"☐";margin-right:0.5em;}ul.checkboxes > li.checked::before{content:"☒";margin-right:0.5em;}ul.checkboxes > li{margin-left:0;padding-left:1em;}pre > button{position:absolute;top:8px;right:10px;padding:0;line-height:0;color:#a2896a;background-color:transparent;border:none;cursor:pointer;opacity:0.6;transition:opacity 150ms, color 150ms;}pre button:hover{cursor:pointer;background-color:transparent;color:#8b2635;opacity:1;}#main_nav{position:relative;overflow:visible;}#main_nav h2{font-size:1.4em;font-variant:small-caps;margin:0;padding:0.5em;border-bottom:1px solid #b08d57;}#toc-toggle{position:absolute;top:1.5em;right:1em;}#toc-list{margin:1em 1em 0.25em 0;}#toc-list.floating{position:absolute;left:0;right:0;top:100%;z-index:100;max-height:80vh;overflow:auto;margin:0;padding:0.5em 1em;box-sizing:border-box;background-color:#f2ead8;border:1px solid #cdbb95;box-shadow:0.25em 0.25em 0.6em rgba(120, 100, 70, 0.35);}@media (max-width:600px){table{display:block;overflow-x:auto;max-width:100%;}pre{overflow-x:auto;}}
+</style>
+<style media="print">
+@page{margin:25mm 20mm 25mm 20mm;}body{font-family:Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Garamond, "Times New Roman", serif;font-size:9pt;line-height:1.2;}h1{font-size:170%;}h2{font-size:110%;}h3{font-size:110%;}h4{font-size:105%;}h5{font-size:100%;}h6{font-size:95%;}h1{margin:0 0 20pt 0;}h2{margin:15pt 0 3pt 0;}h3{margin:10pt 0 0pt 0;}h4{margin:10pt 0 0pt 0;}h5{margin:9pt 0 0pt 0;}h6{margin:9pt 0 0pt 0;}h1,h2,h3,h4,h5,h6{color:black;font-family:"Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;page-break-after:avoid;}h1 > code,h2 > code,h3 > code,h4 > code,h5 > code,h6 > code{font-size:100%;}h2{border-bottom:1pt solid Silver;padding-bottom:2pt;}.h_tag{page-break-after:avoid;break-after:avoid;}abbr[title]{border-bottom:0;text-decoration:none;}a{color:black;margin:0;padding:0;vertical-align:baseline;text-decoration:none;font-style:italic;}a.autoheader_anchor{text-decoration:none;font-style:normal;page-break-after:avoid;break-after:avoid;}ul{list-style-type:square;}ul, ol{padding:0;margin:0;margin-top:10pt;}li > ul,li > ol{padding-bottom:0;padding-top:0;}li{line-height:1.3;margin:2pt 5pt 2pt 13pt;}ul > li{margin-left:15pt;}ol > li{margin-left:15pt;}li ul{margin-left:5pt;}li ul,li ol{margin:0 3pt 0 3pt;}li p{padding:1pt 0 0 0;margin:3pt 0 3pt 0;line-height:1.3;}p,ul,ol{line-height:1.3;padding:4pt 0 0 0;margin:0;color:black;}ul,ol{margin-top:0.5em;}pre{padding:3pt;margin:5pt 0;white-space:pre-wrap;background-color:#FAFAFA;border:1pt Silver solid;display:block;font-family:APLFont, monospace;page-break-inside:avoid;}pre code{background-color:#FAFAFA;color:Black;padding:0;margin:0 0 -6pt 0;line-height:1.1;border:0;white-space:pre-wrap;}mark{background-color:transparent;font-weight:bold;font-style:italic;}code{font-family:APLFont, monospace;line-height:1.2;font-size:9pt;color:black;border:1pt solid silver;padding:0 3pt;white-space:nowrap;}tbody th, tfoot tr{background-color:#e6e6e6;}tbody tr:nth-child(even){background-color:#fafafa;}th{background-color:#F0F0F0;}th, td{padding:1pt 5pt;border:1pt solid #cccccc;vertical-align:top;}table td + td{border-left:1pt solid gray;}table th + th{border-left:1pt solid gray;}table code{font-style:normal;padding-left:0;padding-right:0;}table{margin:0.75em 0;font-family:APLFont;font-size:9pt;padding:0;border:1pt solid #b3b3b3;border-collapse:collapse;}li > table{margin:10pt 0 10pt 0;}tr{margin:20pt;}th{font-weight:bold;}tfoot td{font-weight:bold;}blockquote{border-left:2pt solid #595959;padding-left:5pt;margin:8pt 3pt 8pt 8pt;}nav{background-color:#f8f8f8;border:1pt solid Gray;width:auto;padding:5pt 5pt 5pt 0;margin:5pt 0;overflow:hidden;}nav ul{list-style-type:none;margin:5pt 0 2pt 0;padding:0;}nav ul li{margin-top:2pt;margin-bottom:2pt;}nav li p{margin:0;padding:0;line-height:1;margin:0;padding:0;}nav li{line-height:1;padding:0;margin-top:0;margin-bottom:0;margin-left:8pt;}dl{margin-top:0;margin-bottom:10pt;}dt{margin-top:10pt;margin-bottom:0;font-weight:800;page-break-inside:avoid;}dd{margin-top:2pt;}label#hide_toc_label{font-size:65%;}.toc-container{background-color:inherit;}.toc-container h3{margin:0 0 2pt 7pt;}[type="checkbox"]{display:none;}label{display:block;width:100%;height:1.1em;top:0;padding-left:10pt;}a.external_link::before{content:" 🔗\FE0E\0020";}a.bookmark_link::before{content:" ➯ ";}a.mailto_link::before{content:" ✉ "}nav a.bookmark_link{font-style:normal;}nav p{margin-left:10pt;font-weight:bold;font-size:9pt;}nav a{font-style:normal;}nav a.bookmark_link::before{content:"";}div#footnotes_div a::before{content:"";}div#footnotes_div a{font-style:normal;}div#footnotes_div{page-break-inside:avoid;}@font-face{font-family:"APLFont";src:local("APL385 Unicode"), url("https://misc.aplteam.com/apl385.ttf") format("truetype");}.no_print{display:none;}.hide{display:none;}.red{color:red;}.center{text-align:center;margin:0 auto;}.left{text-align:left;margin-right:0;}.right{text-align:right;margin-left:0;}.avoid_page_break{page-break-inside:avoid;}.page_break_before{page-break-before:always;}div.leanpub{margin:10pt 0 10pt 8pt;page-break-inside:avoid;display:grid;grid-template-columns:auto 1fr;grid-gap:10px;align-items:center;}div.leanpub_A{border:1pt solid black;background-color:#f9f9f9;padding:5pt;margin:10pt 0 10pt 0;page-break-inside:avoid;}div.leanpub h3,div.leanpub_A h3{font-size:1.2em;padding:3pt 0 0 0;margin:0;}div.leanpub h4,div.leanpub_A h4{font-size:1.1em;padding:3pt 0 0 0;margin:0;}div.leanpub h5,div.leanpub h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub_A h5,div.leanpub_A h5{font-size:1.0em;padding:3pt 0 0 0;margin:0;}div.leanpub img{padding:0;margin:0 10pt 2pt 0;}div.leanpub_A > p:first-child{padding-top:0;margin-top:0;}div.leanpub > div > h1:first-child{padding-top:5pt;}div.leanpub img{float:left;padding:0;margin:5pt 10pt 0 0;clear:both;}div.leanpub p{padding:3pt 0 0 0;margin:0;}span.leanpub_code{font-weight:bold;}div.leanpub p{display:block;padding:8pt 0 0 0;}div.leanpub > div{margin-left:35pt;}sup{font-size:0.75em;line-height:0;position:relative;vertical-align:baseline;top:-0.4em;}pre[class*="language-"]{position:relative;margin:5pt 0;padding:1.75rem 0 1.75rem 1rem;}pre[class*="language-"] button{position:absolute;top:5pt;right:5pt;}div.accordion{padding:0;margin:0.5em 0;}div.accordion > div{border:1pt solid silver;padding:0.5em;margin:0 0;}div.accordion > div p,div.accordion > div ul,div.accordion > div ol,div.accordion > div img,div.accordion > div table{margin-block-end:0.1em;}summary{display:block;}summary::before{content:"\25BE ";}div.collapsible{border:1pt solid silver;padding:0.5em;margin:0.5em 0;}div.collapsible p,div.collapsible ul,div.collapsible ol,div.collapsible img,div.collapsible table{margin-block-end:0.1em;}ul.checkboxes{list-style:none;margin-left:-2rem;padding-left:1rem;}li{padding-left:0.25rem;text-indent:0;}ul.checkboxes > li::before{content:"☐ ";}ul.checkboxes > li.checked::before{content:"☒ ";}pre > button{display:none;}#toc-toggle{display:none;}#toc-list{display:block !important;}#toc-list,#toc-list li,#toc-list a{font-size:9pt;font-weight:normal;}#toc-list ul{margin-left:12pt;}#main_nav h2{margin:0;padding:0.5em 1em;border-bottom:1pt solid silver;}
+</style>
+<meta name="author" content="kai">
+</head>
+<body>
+<div class="h_tag">
+<a href="#documentation-review--results" id="documentation-review--results" class="autoheader_anchor">
+<h1 data-id="Documentation-review--results">Documentation review — results</h1>
+</a>
+</div>
+<p>Review of the documentation against the code on <code>dev</code>, ahead of 16.0.0 (2026-10-30). Line numbers refer to lines in the <code>.md</code> files (counting from 1); function lines are APL line numbers (header = line 0).</p>
+<p>Categories: WRONG = contradicts the code; OUTDATED = made obsolete by a change; UNCLEAR = misleading or incomplete; BROKEN-LINK; MISSING = not documented.</p>
+<div class="h_tag">
+<a href="#code-bugs--found-along-the-way" id="code-bugs--found-along-the-way" class="autoheader_anchor">
+<h2 data-id="Code-bugs--found-along-the-way">Code bugs <a href="https://tatin.dev" class="external_link">https://tatin.dev</a> found along the way</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li class="checked"><code>[parm]:toc=2  ⍝ comment</code> crashed <code>Init[24]</code> with a DOMAIN ERROR instead of being reported. Fixed in b530651: any non-numeric value for a numeric parameter is now reported, the default is kept.</li>
+<li class="checked"><code>[parm]:</code> was case sensitive although <code>MarkAPL.md:2220</code> says it is not; <code>[PARM]:toc=2</code> was silently ignored. Fixed in 54664b8.</li>
+<li class="checked"><code>bookmarkMayStartWithDigit←0</code> did not affect header IDs (<code>## 1abc</code> got <code>id="1abc"</code>, the link <code>#abc</code>), and <code>ProcessLinks</code> did not pass <code>⍺</code> on in its recursive call, so every link but the first in a paragraph used the default 1. Fixed in d5e85f2.</li>
+<li class="checked">(CommonMark rule adopted, <code>\#</code> escapable; not committed yet) Closing <code>#</code> on an ATX header is removed only when it has exactly as many <code>#</code> as the opening sequence and the line has no leading blanks: <code>## x #</code> → “x #”, <code>   ## z ##</code> → “z ##” (<code>ProcessATX_Header[11–14]</code>). <code>MarkAPL.md:793</code> says trailing <code>#</code> are “simply ignored”. Fix the code or the doc.</li>
+<li class="checked">A paragraph line that starts with <code>&lt;&lt;SubTOC&gt;&gt;</code> followed by more text disappears completely, with no report (<code>GetRegExPatternForSubToc[2]</code> matches the start of the line, <code>ProcessSubTOC</code> drops the line). Fixed: reported, and the line is treated as a paragraph (<code>Test_SubToc_013</code>; not committed).</li>
+<li class="checked">A failing link reference (<code>a [][typo] b</code>) is left as is and not reported, even with <code>checkLinks←1</code>; <code>MarkAPL.md:1437–1439</code> claims it is reported. Fixed: reported when <code>checkLinks</code> is 1; doc :1437–1439 and <code>checkLinks</code> adjusted (<code>Test_Links_051</code>).</li>
+<li class="checked"><code>EstablishDefaultHomeFolder[5]</code> calls <code>Get_Home</code>, which does not exist. Currently unreachable (only when <code>homeFolder</code> is <code>⎕NULL</code>, which <code>CreateParms</code> never sets). Fixed: the function and its four calls removed.</li>
+<li class="checked"><code>&lt;&lt;SubTOC {.centerin}&gt;&gt;</code> produces <code>&lt;nav class="centerin" class="sub-toc"&gt;</code>: two <code>class</code> attributes, invalid HTML; browsers keep the first, so <code>sub-toc</code> is lost. Fixed: now <code>&lt;nav class="sub-toc centerin"&gt;</code> (<code>AddClassName</code>, <code>Test_SubToc_014</code>).</li>
+<li class="checked">A short bookmark link <code>[Some head](#)</code> to a header carrying <code>{#xyz}</code> links to <code>#some-head</code> and is reported invalid; it does not follow the custom ID. Confirmed and fixed (<code>RegisterCustomID</code>, <code>RedirectToCustomIDs</code>, <code>Test_Header_048</code>).</li>
+<li class="checked"><code>[data]:</code> keeps duplicate names (both <code>copies 2</code> and <code>copies 3</code> end up in <code>ns.data</code>) and does not validate names (<code>[data]:a-b=1</code> accepted), contrary to <code>MarkAPL.md:2167</code> and <code>:2173</code>. Code fixed: the last definition wins with a warning, an invalid name is reported and ignored, a name starts with a letter or <code>_</code> and may contain letters, digits and <code>_</code>; doc :2167 and :2173 adjusted (<code>Test_Data_008</code>; not committed).</li>
+<li class="checked"><code>Matrix2MarkdownList[9]</code> checked <code>(⊃mat)∊0 1</code>, i.e. the list type in <code>mat[1;1]</code>, not the nesting level the error message talks about. Fixed: the level is checked; <code>[10]</code> allows any non-negative integer as list type and has its own message (<code>IsNonNegativeInteger</code>, <code>Test_List2Markdown_004</code>; not committed).</li>
+<li class="checked">A <code>[^]</code> reference produces an empty “Warning: invalid footnote:” line in <code>ns.report</code>, one per occurrence (not two, as first stated). Fixed: the warning names the problem, and a <code>[^</code> without a <code>]</code> of its own is no longer reported (<code>Test_Footnotes_021</code>; not committed).</li>
+<li>Headers may contain links, but the resulting <code>&lt;a&gt;</code> is nested inside the autoheader <code>&lt;a&gt;</code>, which is invalid HTML.</li>
+</ul>
+<div class="h_tag">
+<a href="#out-of-date-because-of-160" id="out-of-date-because-of-160" class="autoheader_anchor">
+<h2 data-id="Out-of-date-because-of-160">Out of date because of 16.0</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li class="checked">Version 15.0 and its date: <code>MarkAPL.md:2697–2699</code>, <code>MarkAPL_for_Programmers.md:595–597</code>, <code>MarkAPL_CheatSheet.md:672–674</code>, <code>LeanPubExtensions.md:310–314</code>, plus the date in <code>QuickIntro.md:109</code>. Now 16.0 / 2026-10-30. (<code>Styles.md</code> carries no version, contrary to the original finding.) <code>Test_ZZZ_994</code>…<code>996</code> pass; <code>Test_Misc_100</code> checks the online copy and fails until the new MarkAPL.html is uploaded.</li>
+<li>Default theme named as <code>Dark</code>: <code>MarkAPL.md:2521</code> and <code>:2560</code> (printCSS/screenCSS), <code>Styles.md:19</code>, the <code>∆List</code> listing in <code>MarkAPL_for_Programmers.md</code>. Default is now <code>Classic_screen.css</code>/<code>Classic_print.css</code>.</li>
+<li><code>MarkAPL_CheatSheet.md:324</code>: “footnote identifiers must be ASCII characters”. Since 16.0: ASCII letters, digits, <code>_</code>, <code>∆</code>, <code>⍙</code>; an empty <code>[^]:</code> is rejected. Copy the wording from <code>MarkAPL.md:705–707</code>.</li>
+<li><code>MarkAPL.md:2200–2207</code>: the parameter block said to be at the top of the document no longer matches (actual: <code>toc = 2 3 4 5 6</code>, <code>numberHeaders = 1 2 3 4 5 6</code>, plus <code>smoothScrolling</code> and <code>saveHTML</code>).</li>
+<li><code>MarkAPL.md:2618</code>: “<code>bookmarkLink</code> must have at least the same value as <code>toc</code>” — <code>Init</code> now raises it automatically to <code>⌈/toc</code>.</li>
+<li><code>MarkAPL.md:1745</code>: trailing backslash for a line break — could add “(ignored on the last line of a paragraph or list item)”.</li>
+</ul>
+<div class="h_tag">
+<a href="#markaplmd" id="markaplmd" class="autoheader_anchor">
+<h2 data-id="MarkAPLmd">MarkAPL.md</h2>
+</a>
+</div>
+<div class="h_tag">
+<a href="#lines-1700" id="lines-1700" class="autoheader_anchor">
+<h3 data-id="Lines-1700">Lines 1–700</h3>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :421 — Abbreviation syntax <code>*[HTML] Hyper Text Markup Language</code> lacks the colon; it is rejected (“Invalid abbreviation”). Must be <code>*[HTML]: Hyper Text Markup Language</code> (the second example at :431 has it right).</li>
+<li>WRONG :555 — Parameter is <code>copy2ClipboardBtn</code>, not <code>copyToClipboardBtn</code>.</li>
+<li>WRONG :326 — Class is <code>checkboxes</code>, not <code>checkbox</code>. Ticked items also get <code>&lt;li class="checked"&gt;</code>.</li>
+<li>WRONG :126 — “A list item can contain paragraphs, code blocks and sub-lists but nothing else”: tables and blockquotes in list items work too (no report).</li>
+<li>WRONG :345 — “but no collapsibles”: nested collapsibles (<code>=&gt; !&gt; inner</code> / <code>=&gt; =&gt; x</code>) work.</li>
+<li>WRONG :647–650, :674–678 — Definition-list example uses 4 spaces before <code>:</code>, breaking the “maximum of three” rule (:607); as written it renders as paragraphs. The claimed HTML lacks <code>&lt;p class="first_dd"&gt;</code> (with sub-definitions all definitions get <code>&lt;p&gt;</code>, and the first <code>&lt;dd&gt;</code> paragraph carries <code>class="first_dd"</code>). Use 3 spaces and show the real HTML.</li>
+<li>WRONG :246–278 — Comparison table: Original Markdown has no footnotes, definition lists or tables (remove those X's); Markdown Extra does have abbreviations (add X).</li>
+<li>UNCLEAR :114 — “Since version 12.0 …” implies HTML tags no longer survive in paragraphs; they do (well-formed tags pass through, only a stray <code>&lt;</code> is escaped). Reword.</li>
+<li>UNCLEAR :76–77 — Anything after the closing <code>&gt;</code> of an HTML block “would be ignored”: it is passed through verbatim, unprocessed.</li>
+<li>UNCLEAR :218–224 — LeanPub extensions: does not say they require <code>leanpubExtensions←1</code> (default 0).</li>
+<li>OUTDATED :548, :581 — Sample HTML lacks <code>tabindex="0"</code> on <code>&lt;pre&gt;</code>.</li>
+<li>UNCLEAR :443 — Allowed characters in <code>*[…]</code> omit digits and <code>.</code> (<code>*[H2O]:</code>, <code>*[e.g.]:</code> work).</li>
+<li>UNCLEAR :611 — “exactly one space after the colon”: two spaces are accepted (<code>&lt;dd&gt; def&lt;/dd&gt;</code>). Doc too strict or code too lenient.</li>
+<li>UNCLEAR :466–474, :488–490 — “This is the result” copies differ from the source (<code>_viverra_</code>, “consec tetuer”, “fringilla in, laoreet vitae, risus.”).</li>
+<li>UNCLEAR :434 — Abbreviation tooltip shows literal backticks (“Text is marked up with the `<abbr>` tag”); drop the backticks in the definition (:2706, :431).</li>
+<li>UNCLEAR :20 — <code>[cheatsheet]</code> reference (:2709) points to <code>…/MarkAPL_CheatSheet.htm</code>, the file is <code>.html</code>. (URL not fetched.)</li>
+</ul>
+<div class="h_tag">
+<a href="#lines-7001339" id="lines-7001339" class="autoheader_anchor">
+<h3 data-id="Lines-7001339">Lines 700–1339</h3>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :1096–1125 — <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> sections are swapped: <code>**</code>/<code>__</code> give <code>&lt;strong&gt;</code>, <code>*</code>/<code>_</code> give <code>&lt;em&gt;</code>. The <code>{#emphasize-with-strong}</code> ID (:1112) then belongs to the other section.</li>
+<li>WRONG :836–850 — Bookmark example: shown HTML lacks <code>&gt;</code> and <code>href=</code> and the <code>&lt;div class="h_tag"&gt;</code> wrapper and <code>data-id</code>; an h2 with <code>bookmarkLink←1</code> gets no anchor at all; the <code>bookmarkLink←0</code> output shows <code>&lt;h1&gt;</code> instead of <code>&lt;h2&gt;</code>. Default (6) produces <code>&lt;div class="h_tag"&gt;&lt;a href="#second-level-2-header" id="second-level-2-header" class="autoheader_anchor"&gt;&lt;h2 data-id="Second-level-2-Header"&gt;…&lt;/h2&gt;&lt;/a&gt;&lt;/div&gt;</code>.</li>
+<li>WRONG :1046–1055 — Image example with <code>{.Picture15em}</code> after the <code>)</code> does not work (attributes stay as literal text); only the syntax inside the parentheses (:1035) works. Output is <code>&lt;img … alt=""&gt;</code>, not <code>&lt;img …/&gt;</code>.</li>
+<li class="checked">WRONG :793 — Trailing <code>#</code> “simply ignored”: see code bug above. Doc extended (any number, space required, <code>\#</code>); <code>#</code> added to the escapable list at :1989.</li>
+<li>UNCLEAR :864–866 — “you cannot make an image or a link part of a header” contradicts :1065 and the code (links are processed, but produce invalid nested anchors).</li>
+<li>UNCLEAR :809 — <code>page-break: avoid</code> is not a CSS property (<code>page-break-after</code>/<code>break-after</code>).</li>
+<li>UNCLEAR :811 — <code>&lt;div class="h_tag"</code> lacks its closing <code>&gt;</code>.</li>
+<li>UNCLEAR :1319 — Allowed characters for bookmark names omit <code>_</code> and <code>-</code> (and blanks become hyphens).</li>
+<li>UNCLEAR :1241 — Warning about <code>&lt;&lt;SubTOC&gt;&gt;</code> is accurate, but see code bug above (line vanishes).</li>
+</ul>
+<div class="h_tag">
+<a href="#lines-13402719" id="lines-13402719" class="autoheader_anchor">
+<h3 data-id="Lines-13402719">Lines 1340–2719</h3>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :1346, :1354–1357 — ID of “This is (really) chapter 5-2” is <code>this-is--chapter-5-2</code> (text in <code>()</code> is removed), not <code>this-is-really-chapter-5-2</code>; that link is reported invalid.</li>
+<li>WRONG :1384 — <code>[ID]: url "alt text"{target:"_blank"}</code> — colon must be <code>=</code>; otherwise the tail becomes part of the href.</li>
+<li>WRONG :1437–1439 — Failing link reference “will also be reported”: see code bug above.</li>
+<li>WRONG :1459–1460 — <code>[`FunctionName`](#)</code> is marked up with <code>&lt;code&gt;</code> only, no <code>&lt;pre&gt;</code>.</li>
+<li>WRONG :2138–2139, :2144 — <code>ns.data</code> is a vector of (name value) pairs, not variables in a namespace; <code>Display ⊃ns.data</code> shows only the first pair at ⎕ML 1, needs <code>↑ns.data</code>.</li>
+<li>WRONG :2173–2174, :2167 — Duplicate <code>[data]:</code> names: both kept, “last one wins” is wrong; names are not validated. See code bug above.</li>
+<li>WRONG :2179 — <code>&lt;&lt;SubTopic&gt;&gt;</code> should be <code>&lt;&lt;SubTOC&gt;&gt;</code>.</li>
+<li class="checked">WRONG :2220 — “<code>[parm]</code> part is case insensitive”: was not; code fixed (54664b8), doc now correct.</li>
+<li>WRONG :2308–2310 — There is no parameter <code>data</code>; remove, or document <code>ns.data</code> in the programmers' guide.</li>
+<li>WRONG :2329–2333 — <code>cssURL</code> defaults to <code>⎕NULL</code>, resolved to <code>&lt;homeFolder&gt;/Files/</code>; there is no search for <code>screenCSS</code>.</li>
+<li>WRONG :2358–2364 — <code>enforceEdge</code> is a Boolean (default 1) that injects <code>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</code>, not a string.</li>
+<li>WRONG :2384–2397 — <code>homeFolder</code> search strategy (<code>_tatin</code>/<code>∆HOME</code>, current dir, <code>Files\</code>, SALT) does not exist: it is <code>TatinVars.HOME</code> when loaded by Tatin, otherwise empty.</li>
+<li>WRONG :2466 — <code>lowercaseID</code> default is already 1; setting it to 0 prevents lowercasing. Related: :823 strikes through “Convert all alphabetic characters to lower case” although they are lowercased by default.</li>
+<li>WRONG :2511 — <code>MarkDown2HTML</code> → <code>Markdown2HTML</code> (case matters); <code>ConvertMarkdownFile</code> writes <code>outputFilename</code> too.</li>
+<li>WRONG :2633 — <code>tocCaption</code> “has an effect only when the CSS is injected”: <code>CreateTOC</code> writes it into the HTML regardless.</li>
+<li>OUTDATED :2537 — <code>reportLinksCaption</code> default is <code>Link report</code>, without colon.</li>
+<li>MISSING — <code>smoothScrolling</code> is not documented in the parameters chapter (between screenCSS and startHeaderNoWith); default 1, adds <code>style="scroll-behavior:smooth"</code> to <code>&lt;html&gt;</code>.</li>
+<li>UNCLEAR :1788–1793 — “minimum table” — a single line <code>data 1a | data 1b</code> already is a table.</li>
+<li>UNCLEAR :2181 — “when the toc parameter is 1”: <code>toc</code> is a vector of levels; condition is “not 0”.</li>
+<li>UNCLEAR :2222 — “You cannot have comments on a line defining an embedded parameter”: now reported (b530651); could say so.</li>
+<li>UNCLEAR :1989 — Escapable-character list not fully accurate for <code>"</code>: a lone <code>a \"b</code> keeps its backslash. (Not fully checked.)</li>
+<li>UNCLEAR :2280–2284 — <code>compressCSS</code>: doc says two lines (screen and print), <code>CompressCSS</code> says it produces one. (Not resolved.)</li>
+</ul>
+<div class="h_tag">
+<a href="#markapl_for_programmersmd" id="markapl_for_programmersmd" class="autoheader_anchor">
+<h2 data-id="MarkAPL_for_Programmersmd">MarkAPL_for_Programmers.md</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :180 — <code>parms←MarkAPL.CreateParms''</code> — <code>CreateParms</code> is niladic; this creates a strand. Use <code>MarkAPL.CreateParms</code>.</li>
+<li>WRONG/OUTDATED :188–229 — <code>∆List</code> listing: <code>createFullHtmlPage</code> is <code>¯1</code>; <code>cssURL</code> and <code>title</code> are <code>[Null]</code>; <code>homefolder</code> → <code>homeFolder</code> (<code>''</code> or <code>TatinVars.HOME</code>); <code>printCSS</code>/<code>screenCSS</code> are <code>Classic_*</code>; <code>tocCaption</code> is <code>Table of contents</code>; <code>verbose</code> defaults to <code>debug</code>; quoting of <code>lang</code> inconsistent; missing <code>copyCaption</code>, <code>copiedCaption</code>, <code>startHeaderNoWith</code>, <code>tocHideCaption</code>, <code>tocShowCaption</code>. Regenerate from <code>parms.∆List</code>.</li>
+<li>WRONG :524, :545 — <code>Matrix2MarkdownTable</code> examples pass a vector (error “not a matrix”); the output shown is not what the function produces (no outer pipes, no blanks; column 2 is <code>-:</code>; <code>Nice `|` </code> is not in the input). Use <code>↑(…)</code> and paste the real output.</li>
+<li>WRONG :497 — <code>Matrix2MarkdownList⊃m</code> — at ⎕ML 1 <code>⊃</code> is first; use <code>↑m</code>.</li>
+<li>WRONG :445–448 — <code>subToc</code> items have four parts: <code>level row depth specialAttrs</code>.</li>
+<li>WRONG :453–459 — <code>toc</code> items have four parts: level, caption (with header number), id, line number. Drop the strikethrough and the 2.8 note.</li>
+<li>WRONG :359–363 — <code>footnoteDefs</code> is a 2-column matrix (id, text).</li>
+<li>WRONG :375–382 — <code>headers</code> always has 4 columns, levels start at 1, column 4 is empty when not numbered.</li>
+<li>WRONG :330 — <code>abbreviations</code> is a 2-column matrix.</li>
+<li>WRONG :143 — <code>Markdown2HTML</code>: <code>inputFilename</code> is read only when the right argument is empty (not “trumps”).</li>
+<li>WRONG :58 — <code>ConvertMarkdownFile</code>: signals only when <code>inputFilename</code> is non-empty and differs from <code>⍵</code>; with empty <code>⍵</code> <code>inputFilename</code> is used; the shy result (<code>ns.report</code>) is not documented.</li>
+<li>WRONG :172 — <code>Version</code> returns only the version string (e.g. <code>16.0.0+376</code>), or <code>''</code> when not loaded by Tatin.</li>
+<li>WRONG/OUTDATED :84–96 — <code>Help</code> lists all <code>*.html</code> and lets the user pick one (<code>CommTools.Select</code>); returns <code>ns</code> (shy). Same for <code>Reference</code>.</li>
+<li>WRONG :316 — <code>parms.html</code> → <code>ns.html</code>; :318 <code>lineNumber</code> → <code>lineNumbers</code>.</li>
+<li>OUTDATED :433 — <code>ns.parms</code> is a copy of the parameters passed to <code>Init</code>, with embedded parameters applied and adjustments made; pass it to <code>MakeHTML_Doc</code>.</li>
+<li>WRONG :438 — “by calling <code>CreateParms</code>” → <code>Init</code>.</li>
+<li>OUTDATED :336–349 — <code>embeddedParms</code> example output: order follows the file; title is <code>MarkAPL for programmers</code>; <code>leanPubExtensions</code> misspelled and misaligned.</li>
+<li>MISSING — <code>CompressCSS</code> and <code>History</code> are in <code>Public</code> but have no section.</li>
+<li>MISSING — <code>ns.data</code> has no entry under “The ns namespace in detail”.</li>
+<li>UNCLEAR :257 — Inline markup and typographic sugar in function results only when <code>syntaxSugar</code> is 1.</li>
+<li>UNCLEAR :260, :268 — Text after the function name goes to the left argument, so the function must accept one; a monadic tradfn called that way is reported as “did crash”.</li>
+<li>UNCLEAR :65 — “from the command line or environment variables”: only the command line is read.</li>
+<li>UNCLEAR :92, :163 — It is the <code>.md</code> files that carry embedded parameters, not the <code>.html</code> files.</li>
+<li>UNCLEAR :31–32 — <code>1 T.RunThese 'Examples'</code> from <code>#</code> works only when the session is in <code>TestCases</code>. (Not verified.)</li>
+<li>UNCLEAR :600–601, :605–609 — Footnotes <code>abandon</code> and <code>commonmark</code> are not referenced; link references <code>cheatsheet</code>, <code>commonmark_on_html_blocks</code>, <code>git</code>, <code>markdown_extra</code>, <code>pandoc</code> are unused. Delete?</li>
+</ul>
+<div class="h_tag">
+<a href="#quickintromd" id="quickintromd" class="autoheader_anchor">
+<h2 data-id="QuickIntromd">QuickIntro.md</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :49–50 — <code>&lt;a id="markapl" class="autoheaderlink"&gt;&lt;h1&gt;MarkAPLstrong&gt;&lt;/p&gt;</code> is not what the code produces; paste the real output (better <code>⍪html</code>).</li>
+<li>WRONG :69–73, :87–91 — Lines 2–4 of a full page are <code>&lt;html lang="en" style="scroll-behavior:smooth" &gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;</code>.</li>
+<li>UNCLEAR :19 — “Tatin comes with 19.0 … needs ]activate; 18.2 must be installed” — may be dated for 20.0/21.0.</li>
+</ul>
+<div class="h_tag">
+<a href="#stylesmd" id="stylesmd" class="autoheader_anchor">
+<h2 data-id="Stylesmd">Styles.md</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :184, :256–279 — <code>.hide</code> is not screen-only: <code>Classic_print.css</code> and <code>Modern_print.css</code> hide it in print too, <code>Dark_print.css</code> does not (themes disagree; Classic/Modern also mark <code>.no_print</code> as deprecated). The demo tables at :268/:274 do not carry <code>.hide</code>, so “:279 You cannot see the table on screen” is false; the table appears twice.</li>
+<li>WRONG :284 — <code>.no_display</code> does not exist in any style sheet; use <code>.hide</code>.</li>
+<li>OUTDATED :19 — Default is Classic (since 16.0), not Dark.</li>
+<li>WRONG :62, :57–59 — <code>cssURL</code> default is <code>⎕NULL</code>, resolved to <code>homeFolder/Files/</code>, so the example produces a broken link; add <code>[parm]:cssURL=''</code> and correct the sentence.</li>
+<li>WRONG :91 — <code>[parm]:linkToCSS</code> without a value is rejected; use <code>[parm]:linkToCSS=1</code>.</li>
+<li>WRONG :27 — “less than 12KB”: the Classic CSS is about 16KB (Dark more).</li>
+<li>WRONG :128–136 — <code>external_link_report</code> and <code>footnotes_div</code> are IDs, not classes; the ID is not “external_link_collection” (it is <code>id="external_link_report" class="print_only"</code>); the link report appears only with <code>reportLinks←1</code> and only in print; only external links are listed; no style sheet has a rule for <code>#external_link_report</code>.</li>
+<li>WRONG :306 — <code>first_dd</code> sits on the <code>&lt;p&gt;</code> (<code>&lt;dd&gt;&lt;p class="first_dd"&gt;</code>); <code>&lt;td&gt;Foo&lt;/dt&gt;</code> should be <code>&lt;dt&gt;</code>.</li>
+<li>UNCLEAR :158, :162, :209–251 — Collapsible structure: <code>&lt;summary&gt;</code> is inside <code>&lt;details&gt;</code>; the <code>&lt;hr&gt;</code> is the first child of <code>div.collapsible-content</code>/<code>div.accordion-content</code>; summary content is not wrapped in <code>&lt;p&gt;</code>; accordion example lacks the <code>&lt;hr&gt;</code>.</li>
+<li>UNCLEAR :151 — “If <code>toc</code> is 1”: <code>toc</code> is a list of levels; the <code>&lt;nav&gt;</code> also gets <code>class="toc"</code>.</li>
+<li>UNCLEAR :103–107 — <code>CreateDoc</code> is a project function, not part of MarkAPL, and calls itself “probably not really useful anymore”. Say where it lives, or drop it.</li>
+<li>UNCLEAR — Duplicate headers “Collapsibles” and “Accordions” (:201/:156, :223/:165) cause “ambiguous name; number added”.</li>
+</ul>
+<div class="h_tag">
+<a href="#markapl_cheatsheetmd" id="markapl_cheatsheetmd" class="autoheader_anchor">
+<h2 data-id="MarkAPL_CheatSheetmd">MarkAPL_CheatSheet.md</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>BROKEN-LINK :510 — <code>MarkAPL.html#report</code> does not exist; <code>report</code> is documented in <code>MarkAPL_for_Programmers.html#report</code>.</li>
+<li>BROKEN-LINK :653 — “Inject data” links to <code>#embedding-parameters-with</code> (the <code>[parm]</code> section); should be <code>MarkAPL.html#data</code>.</li>
+<li>WRONG :32 — “headers may contain only text and code”: inline markup is processed (links work but produce invalid nested anchors).</li>
+<li>UNCLEAR :597–610 — Text says “matrix with three columns” but the example passes a vector of vectors; needs <code>Matrix2MarkdownList ↑m</code>.</li>
+<li>UNCLEAR :237–250 — <code>☐ Go</code> indented as if nested, but check boxes do not nest (output is flat).</li>
+<li>UNCLEAR :497 vs :500 — Link text must be “<strong>exactly</strong> the caption”, but matching is case insensitive (<code>[headers](#)</code> works).</li>
+<li>UNCLEAR :79 — “no alignment”: numeric cells come out right-aligned.</li>
+<li>UNCLEAR :382 — Double-backtick example keeps a leading blank inside <code>&lt;code&gt;</code>.</li>
+<li>UNCLEAR :564 vs :568–570 — Example source and rendered markup differ (width 60/70, font-size 70%/60%).</li>
+<li>UNCLEAR :470 — Title “brings you to the APL wiki” is on a GitHub link.</li>
+</ul>
+<div class="h_tag">
+<a href="#leanpubextensionsmd" id="leanpubextensionsmd" class="autoheader_anchor">
+<h2 data-id="LeanPubExtensionsmd">LeanPubExtensions.md</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>WRONG :124–126 — Every <code>#</code>/<code>##</code> header in an aside becomes <code>&lt;h3&gt;</code>, not just one on the first line.</li>
+<li>WRONG/OUTDATED :304, :308 — Not a one-line HTML block: multi-line, empty lines become <code>&amp;nbsp;</code>, no <code>&lt;br&gt;</code> involved; a code block inside <code>I&gt;</code> keeps real newlines.</li>
+<li>OUTDATED :145 — Struck-through paragraph about <code>leanpubIconsUrl</code> (retired in 12.0); delete.</li>
+<li>WRONG :136–141 — List of specialties omits Tips (<code>T&gt;</code>).</li>
+<li>UNCLEAR :63 — “when printed it is bold” — true for Classic/Modern; Dark uses <code>font-weight: normal</code> with a border.</li>
+</ul>
+<div class="h_tag">
+<a href="#not-verified" id="not-verified" class="autoheader_anchor">
+<h2 data-id="Not-verified">Not verified</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>External URLs (download.aplteam.com and others).</li>
+<li>Meddy-specific statements (<code>Styles.md:74–80</code>, Ctrl+F5, F10, WebBrowser control) and <code>saveHTML</code>.</li>
+<li>Browser behaviour in print (“collapsibles are expanded for printing”, <code>MarkAPL.md:395</code>).</li>
+<li>“Dyalog 18.0 or better” (<code>MarkAPL.md:60</code>) — 18.0 is not installed; works with 18.2.</li>
+<li>Abbreviations being case sensitive (<code>MarkAPL.md:441</code>); German/Swiss/Austrian quotes; <code>startHeaderNoWith</code>.</li>
+</ul>
+<div class="h_tag">
+<a href="#typos-and-grammar" id="typos-and-grammar" class="autoheader_anchor">
+<h2 data-id="Typos-and-grammar">Typos and grammar</h2>
+</a>
+</div>
+<ul class="checkboxes">
+<li>MarkAPL.md: :32 “has not put work into” → “has not put any further work into”; :34 “Git-flavoured” → “GitHub-flavoured”; :95, :196, :298 double spaces; :214 “<code>[parms]:</code>” → “<code>[parm]:</code>”; :216 “A encoding directive” → “An”; :220 “LeanPub extension which are” → “extensions”; :222 “is coming with” → “comes with”; :286 “Extra Markdown” → “Markdown Extra”; :452 “consec tetuer”; :523 “a another”; :605 “enclosed between a <code>&lt;p&gt;</code> tag” → “enclosed in”; :609 “neither a term and not indented” → “neither … nor”.</li>
+<li>MarkAPL.md: :805 “lesser than” → “less than”; :875 “you defines”; :896 “in you Markdown”; :939 “the most important syntax is” → “was”; :1090 “Ii<em>tali</em>c”; :1228 “an ellipses” → “an ellipsis”; :1296 “results is” → “results in”; :1300 stray comma after “(http://, https://, ftp://…)”.</li>
+<li>MarkAPL.md: :1490 “were” → “where”; :1500 “if your insert”; :1502 “this a)” → “this: a)”; :1553 “CommanMark”; :1560, :1596 “might by”; :1594 “a parentheses” → “a parenthesis”; :1780 “devider”; :1795 “un-escape” → “un-escaped”; :2024 “HML”; :2098 stray <code>'</code> after <code>}</code>; :2179 “principle” → “principal”; :2213 “does not start with neither … or” → “starts with neither … nor”; :2272 “If its defined”; :2349 “so that is does”; :2394 “homefolder”; :2406 “the the”; :2408 “imageuRL”; :2495 “the set” → “then set”; :2577 “stand in its own” → “on”; :2585 “want MarkAPL carry out” → “to carry out”; :2618 missing space in “<code>bookmarkLink</code>must”; :2053 “<code>{.centerin}</code>” → “<code>{.centering}</code>”.</li>
+<li>MarkAPL_for_Programmers.md: :94 “Markdown_CheatSheet.html” → “MarkAPL_CheatSheet.html”; :112 “warnigns”; :130 heading “<code>MarkDown2HTML</code>” → “<code>Markdown2HTML</code>” (:147 uses both); :143 “and write it” → “writes”; :147 “undefiend”; :183 “cen be used”; :305 heading ends with “.”; :308 “Overview{#OV4}” no space before <code>{</code>; :459 “forth” → “fourth”.</li>
+<li>Styles.md: :25 “contain have”; :35 “in wins”; :58–59, :68–69 “MySyles”; :62 “therefor”; :82 unfinished sentence (“…saved on disk with the Markdown”); :158 “a … tags”; :281 “there cell content” → “so cell content”; :295 <code>&lt;dll&gt;</code>.</li>
+<li>MarkAPL_CheatSheet.md: :103 “List may”; :345 “all browser”; :355 “result in”; :376 “then” → “than”, “code block” → “code span”; :404 “ellipses” → “ellipsis”; :464 “a <code>@</code> characters”; :557 “can assigned”; :581 “how … would look like”.</li>
+<li>LeanPubExtensions.md: unbalanced APL in examples at :44 <code>{…⊂⍵)</code> and :92, :112, :227 <code>{(+⌿⍵}÷≢⍵}</code>; :124 “recommends to not use”; :240 “Errors exists”; :263 “it unlikely”; :308 “loose”.</li>
+</ul>
+</body>
+</html>
