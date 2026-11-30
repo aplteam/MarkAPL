@@ -60,6 +60,7 @@
  '    * A CSS file that cannot be found is now named in the error message, together with a hint to check the parameters `homeFolder` and `cssURL`.'
  '    * MarkAPL_for_Programmers.md: quick start added; corrected where it disagreed with the code (CreateParms, CreateHelpParms, Execute, verbose, leadingChars, function calls); `customIDs` documented; typos and broken links fixed.'
  '    * Misc/Review-2026-11-30.md: review of the programmers'' guide added; two findings corrected.'
+ '    * QuickIntro.md: `Help 0` described correctly; when `outputFilename` creates a complete page clarified; a section on `ConvertMarkdownFile` added; wording fixed.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
