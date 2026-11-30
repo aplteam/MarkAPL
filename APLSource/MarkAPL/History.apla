@@ -53,6 +53,7 @@
  '    * An HTML entity given as a hex number, like `&#x00A9;`, was escaped and showed as text.'
  '    * A SeText header now gets the same bookmark name as an ATX header with the same caption; before, the URL of an automatic link and the result of `--` ended up in it.'
  '    * MarkAPL.md: highlighting with `==` (`<mark>`) is now documented; links to download.aplteam.com use https.'
+ '    * MarkAPL_CheatSheet.md: corrected and brought in line with the reference; programmer topics moved out, everyday features added (line breaks, escaping, comments, header IDs, code blocks in lists, table of contents).'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
