@@ -1,0 +1,17 @@
+ R←Test_Escape_009(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ `=` is escapable: `\==not\==` shows "==not==" without backslashes and without <mark>.
+⍝ Before, the backslashes stayed visible.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'\==not\== and ==yes== and a \= b'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>==not== and <mark>yes</mark> and a = b</p>'
+
+ md←,⊂'`\==x\==` stays'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><code>\==x\==</code> stays</p>'
+
+ R←T._OK

@@ -1154,7 +1154,7 @@ This is the result:
 
 You should ==mark== this word.
 
-Note that `==` inside a word is ignored (`a==b==c` stays as it is), and so is a `==` with blanks on both sides. An unpaired `==` is shown as it is, and `==>` remains an arrow.
+Note that `==` inside a word is ignored (`a==b==c` stays as it is), and so is a `==` with blanks on both sides. An unpaired `==` is shown as it is, and `==>` remains an arrow. To show a pair of `==` as they are, escape both: `\==not marked\==`.
 
 
 ##### Line breaks
@@ -1989,7 +1989,7 @@ This is the result:
 
 #### Escaping
 
-These characters can, depending on the context, have a special meaning in Markdown: `` "_*|<~{}(#`&\ ``. They can be escaped with a `\` character which takes the special meaning away from that character.
+These characters can, depending on the context, have a special meaning in Markdown: `` "_*|<~{}(#`&\= ``. They can be escaped with a `\` character which takes the special meaning away from that character.
 
 It means that these characters can be escaped but at the same time `C:\Temp\MyFoo.txt` becomes just C:\Temp\MyFoo.txt: there is no need to double the backslashes.
 
