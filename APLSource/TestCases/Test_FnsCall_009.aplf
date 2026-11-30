@@ -36,11 +36,8 @@
  md←''
  md,←⊂'This is the result: ⍎⍎#.TEMP.MyFns⍎⍎'
  ns←MarkAPL.Init''md
- :Trap 0
-     ns←MarkAPL.Process ns
-     →T.FailsIf 1
- :Else
-     →T.FailsIf'Called function returned an HTML block but does not stand on its own'≢1⊃⎕DM
- :EndTrap
+ ns←MarkAPL.Process ns                                 ⍝ Reported, and the block is dropped: no longer signalled
+ →T.PassesIf ns.html≡,⊂'<p>This is the result: </p>'
+ →T.PassesIf(⊂'External function <#.TEMP.MyFns> returned an HTML block but does not stand on a line of its own')∊ns.report
 
  R←T._OK

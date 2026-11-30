@@ -1,0 +1,18 @@
+ R←Test_FnsCall_028(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Problems with the result of an embedded function are reported, not signalled, and the call is dropped:
+⍝ a number or a vector nested too deeply used to crash MarkAPL (DOMAIN ERROR).
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ #.⎕SHADOW'TEMP'
+ 'TEMP'#.⎕NS''
+ #.TEMP.Num←{42}
+ #.TEMP.Deep←{⊂⊂'x' 'y'}
+
+ md←,⊂'a ⍎⍎#.TEMP.Num⍎⍎ b ⍎⍎#.TEMP.Deep⍎⍎ c'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p>a  b  c</p>'
+ →T.PassesIf 2=+/∨/¨'returned an invalid result'∘⍷¨ns.report
+
+ R←T._OK
