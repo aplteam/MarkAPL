@@ -60,7 +60,29 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 <li class="toc-entry toc-h3"><a href="#pg-unclear">3. Unclear or missing</a></li>
 <li class="toc-entry toc-h3"><a href="#pg-typos">4. Typos and grammar</a></li>
 <li class="toc-entry toc-h3"><a href="#pg-line-breaks">5. Hard line breaks in paragraphs and list items</a></li>
-<li class="toc-entry toc-h3"><a href="#pg-checked">Checked and correct</a>
+<li class="toc-entry toc-h3"><a href="#pg-checked">Checked and correct</a></li>
+</ul></li>
+<li class="toc-entry toc-h2"><a href="#quickintro-review">QuickIntro review</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#qi-wrong">1. Wrong</a></li>
+<li class="toc-entry toc-h3"><a href="#qi-unclear">2. Unclear</a></li>
+<li class="toc-entry toc-h3"><a href="#qi-missing">3. Missing</a></li>
+<li class="toc-entry toc-h3"><a href="#qi-wording">4. Wording</a></li>
+<li class="toc-entry toc-h3"><a href="#qi-checked">Checked and correct</a></li>
+</ul></li>
+<li class="toc-entry toc-h2"><a href="#styles-review">Styles review</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#st-wrong">1. Wrong</a></li>
+<li class="toc-entry toc-h3"><a href="#st-structure">2. Structure</a></li>
+<li class="toc-entry toc-h3"><a href="#st-smaller">3. Smaller things</a></li>
+<li class="toc-entry toc-h3"><a href="#st-checked">Checked and correct</a></li>
+</ul></li>
+<li class="toc-entry toc-h2"><a href="#leanpub-extensions-review">LeanPub extensions review</a>
+<ul>
+<li class="toc-entry toc-h3"><a href="#lp-wrong">1. Wrong</a></li>
+<li class="toc-entry toc-h3"><a href="#lp-unclear">2. Unclear</a></li>
+<li class="toc-entry toc-h3"><a href="#lp-typos">3. Typos and wording</a></li>
+<li class="toc-entry toc-h3"><a href="#lp-checked">Checked and correct</a>
 </li></ul></li>
 </ul>
 </div>
@@ -412,9 +434,9 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </a>
 </div>
 <ul>
-<li><strong>Invalid result of a function call.</strong> A call returning <code>⊂⊂'x' 'y'</code> (depth 3) crashes with a bare <code>DOMAIN ERROR</code> in <code>CheckForHtmlBlock[7]</code>; one returning <code>⊂⊂⊂'x'</code> (depth 4) is rendered as “x” without any complaint. The document (326) says that anything other than depth 0, 1 or 2 throws an error.</li>
+<li><strong>Invalid result of a function call.</strong> A call returning <code>⊂⊂'x' 'y'</code> (depth 3) crashes with a bare <code>DOMAIN ERROR</code> in <code>CheckForHtmlBlock[7]</code>, and so does a number (<code>{42}</code>). The document (326) says that anything other than depth 0, 1 or 2 throws an error. (Correction: <code>⊂⊂⊂'x'</code>, first listed here as depth 4, is identical to <code>'x'</code>, because enclosing a simple scalar changes nothing; “x” was the right output.)</li>
 <li><strong>Signalled instead of reported.</strong> An HTML block returned by a call that does not stand on a line of its own, and the “invalid result” case, are <code>⎕SIGNAL</code>led (<code>ProcessFunctionCalls</code>), which stops the whole conversion. Every other failure of a call is reported in <code>ns.report</code>: unknown function, niladic function, crash, missing <code>⍺</code>.</li>
-<li><strong>Leading blanks don't prevent an HTML block.</strong> A call on a line of its own returning <code>'  &lt;b&gt;x&lt;/b&gt;'</code> comes out exactly like <code>'&lt;b&gt;x&lt;/b&gt;'</code>: raw, without <code>&lt;p&gt;</code>. Line 322 says leading blanks prevent that.</li>
+<li><del><strong>Leading blanks don't prevent an HTML block.</strong></del> Withdrawn: they do. With a leading blank the result is processed as inline Markdown (<code>Test_FnsCall_019</code>), but it is not wrapped in <code>&lt;p&gt;</code>, because a result that contains tags is taken to be the function's own HTML. The probe had no Markdown in it, so the difference didn't show. The document now says so.</li>
 <li><strong><code>MakeHTML_Doc</code> fails with a bare <code>FILE NAME ERROR</code></strong> when it cannot find the CSS files. It reads them from <code>homeFolder/Files/</code>, and <code>homeFolder</code> is empty unless MarkAPL was loaded by Tatin (Cider, Link). The message doesn't name the file. <code>Markdown2HTML</code> with <code>outputFilename</code> set and <code>ConvertMarkdownFile</code> fail the same way.</li>
 </ul>
 <div class="h_tag">
@@ -470,6 +492,149 @@ html{line-height:1.15;-webkit-text-size-adjust:100%;}body{margin:0;}main{display
 </a>
 </div>
 <p>The outputs of <code>CompressCSS</code>, <code>Version</code>, <code>Matrix2MarkdownList</code> and <code>Matrix2MarkdownTable</code>; the <code>createFullHtmlPage</code> rule; <code>inputFilename</code> with an empty right argument; the names listed by <code>∆List</code>; the <code>embeddedParms</code> example; the shapes of <code>headers</code>, <code>toc</code>, <code>subToc</code>, <code>linkRefs</code>, <code>data</code>, <code>footnoteDefs</code> and <code>abbreviations</code>; unqualified and niladic functions being reported; the <code>⍬</code> left argument for a dyadic tradfn.</p>
+<div class="h_tag">
+<a href="#quickintro-review" id="quickintro-review" class="autoheader_anchor">
+<h2 data-id="QuickIntro-review">QuickIntro review</h2>
+</a>
+</div>
+<p>Line numbers are file lines of <code>Files/QuickIntro.md</code> on <code>dev</code> as of 2026-11-30. The three examples were run through MarkAPL in Dyalog 20.0 and produce exactly the output shown; the document renders without warnings.</p>
+<div class="h_tag">
+<a href="#qi-wrong" id="qi-wrong" class="autoheader_anchor">
+<h3 data-id="qi-wrong">1. Wrong</h3>
+</a>
+</div>
+<ul>
+<li><strong>103</strong> “For the cheat sheet call <code>MarkAPL.Help 0</code>”: <code>Help</code> opens a dialog listing every HTML document in <code>Files/</code> (cheat sheet, programmers' guide, QuickIntro, Styles, LeanPub extensions) and shows the one picked.</li>
+<li><strong>40</strong> “There are two possible scenarios:” stands on its own and is followed by three sections. The two ways it seems to mean (a parameter namespace or embedded parameters) are listed only at 62-63.</li>
+</ul>
+<div class="h_tag">
+<a href="#qi-unclear" id="qi-unclear" class="autoheader_anchor">
+<h3 data-id="qi-unclear">2. Unclear</h3>
+</a>
+</div>
+<ul>
+<li><strong>68 and 81</strong> “either specify <code>outputFilename</code> or set <code>createFullHtmlPage</code> to 1” holds only while <code>createFullHtmlPage</code> keeps its default ¯1; set to 0, <code>outputFilename</code> gets just the body.</li>
+<li><strong>83</strong> “<code>parms</code> is a namespace that stores default values”: by then the example has changed <code>createFullHtmlPage</code>, and <code>∆List</code> shows current values.</li>
+</ul>
+<div class="h_tag">
+<a href="#qi-missing" id="qi-missing" class="autoheader_anchor">
+<h3 data-id="qi-missing">3. Missing</h3>
+</a>
+</div>
+<ul>
+<li>Converting a Markdown file, probably the most common everyday use, has no example: <code>MarkAPL.ConvertMarkdownFile 'C:/path/doc.md'</code> writes <code>doc.html</code> next to it.</li>
+</ul>
+<div class="h_tag">
+<a href="#qi-wording" id="qi-wording" class="autoheader_anchor">
+<h3 data-id="qi-wording">4. Wording</h3>
+</a>
+</div>
+<ul>
+<li><strong>62 and 66</strong> “parameter space” → “parameter namespace”.</li>
+<li><strong>66 and 86</strong> “Creating a fully fledged …” against “Create a fully fledged …”.</li>
+<li><strong>27</strong> “In order to give <code>MarkAPL</code> a try” is an unfinished sentence.</li>
+<li><strong>30 and 81</strong> end in blanks.</li>
+<li><strong>114</strong> “Last update” needs bumping with any change.</li>
+</ul>
+<div class="h_tag">
+<a href="#qi-checked" id="qi-checked" class="autoheader_anchor">
+<h3 data-id="qi-checked">Checked and correct</h3>
+</a>
+</div>
+<p>The outputs of all three examples; the Tatin note on line 19 (confirmed by Kai); Dyalog 18.2 as the minimum version; <code>outputFilename</code> or <code>createFullHtmlPage</code> making <code>Markdown2HTML</code> create a complete page; <code>Reference 0</code>.</p>
+<div class="h_tag">
+<a href="#styles-review" id="styles-review" class="autoheader_anchor">
+<h2 data-id="Styles-review">Styles review</h2>
+</a>
+</div>
+<p>Line numbers are file lines of <code>Files/Styles.md</code> on <code>dev</code> as of 2026-11-30. Claims were checked against MarkAPL in Dyalog 20.0, the six CSS files and Meddy's source; the document renders without warnings.</p>
+<div class="h_tag">
+<a href="#st-wrong" id="st-wrong" class="autoheader_anchor">
+<h3 data-id="st-wrong">1. Wrong</h3>
+</a>
+</div>
+<ul>
+<li><strong>77 and 276</strong> “View HTML in default browser” is in Meddy's “View” menu, not “Edit” (<code>∆Menu.apla</code>). F10 is right.</li>
+<li><strong>294</strong> “There is no selector available … to style the <code>&lt;p&gt;</code> in the first <code>&lt;dd&gt;</code>”: <code>dt + dd &gt; p</code> does it. The class “first_dd” is assigned only when a term has more than one definition.</li>
+<li><strong>87 and 276</strong> “Chrome, the only browser which offers a Print Preview” is outdated: Firefox has one too, and Edge is Chromium. All three can emulate print media in their developer tools, which covers most of what the trick at 89-100 is for.</li>
+</ul>
+<div class="h_tag">
+<a href="#st-structure" id="st-structure" class="autoheader_anchor">
+<h3 data-id="st-structure">2. Structure</h3>
+</a>
+</div>
+<ul>
+<li><strong>115-130</strong> A section called “Footnotes” lists both IDs and describes the link report, then a “Link report” section says the same again.</li>
+<li><strong>150-167 and 192-249</strong> “Collapsibles”, “Accordions” and “Special cases” describe the same structure twice.</li>
+<li><strong>265-285</strong> Two tables are rendered; the second (centered column) matches no Markdown shown, and the code at 280-285 uses <code>:---</code>, left-aligned.</li>
+<li><strong>75</strong> One long, tangled sentence about Ctrl+F5, Meddy's preview and the WebBrowser control.</li>
+</ul>
+<div class="h_tag">
+<a href="#st-smaller" id="st-smaller" class="autoheader_anchor">
+<h3 data-id="st-smaller">3. Smaller things</h3>
+</a>
+</div>
+<ul>
+<li><strong>183</strong> <code>.red</code> is dark red (<code>#8b2635</code> in Classic), not “red”.</li>
+<li><strong>163</strong> stray blank inside backticks: <code>` &lt;div class=“accordion”&gt;`</code>.</li>
+<li><strong>136</strong> “assigned .” has a stray blank.</li>
+<li><strong>35</strong> “can also  point” has a double blank.</li>
+<li><strong>194</strong> “a number of special cases which usually means” is ungrammatical.</li>
+<li><strong>178-182</strong> trailing full stops in the table are inconsistent.</li>
+<li><strong>Hard line breaks</strong> at 136-142 and 253-254; <strong>trailing blanks</strong> at 44, 78, 119, 165 and 263.</li>
+</ul>
+<div class="h_tag">
+<a href="#st-checked" id="st-checked" class="autoheader_anchor">
+<h3 data-id="st-checked">Checked and correct</h3>
+</a>
+</div>
+<p>The three theme sets with Classic as default; LeanPub styles in all sets; line counts (screen 1093-1168, print 549-573); compressed Classic CSS of 16,094 bytes; every class in the table in the stated domain; <code>footnote_link</code>, <code>footnote_anchor</code>, <code>bookmark_link</code>, <code>external_link</code>, <code>mailto_link</code>, <code>autoheader_anchor</code>, <code>nav#main_nav.toc</code>, <code>external_link_report.print_only</code> and <code>footnotes_div</code> emitted as described; the collapsible and accordion structures including the <code>&lt;hr&gt;</code>; <code>width</code> being ignored with linked CSS; Ctrl+F5 in Meddy's preview.</p>
+<div class="h_tag">
+<a href="#leanpub-extensions-review" id="leanpub-extensions-review" class="autoheader_anchor">
+<h2 data-id="LeanPub-extensions-review">LeanPub extensions review</h2>
+</a>
+</div>
+<p>Line numbers are file lines of <code>Files/LeanPubExtensions.md</code> on <code>dev</code> as of 2026-11-30. Claims were checked against MarkAPL in Dyalog 20.0 and the CSS files; the document renders without warnings.</p>
+<div class="h_tag">
+<a href="#lp-wrong" id="lp-wrong" class="autoheader_anchor">
+<h3 data-id="lp-wrong">1. Wrong</h3>
+</a>
+</div>
+<ul>
+<li><strong>305</strong> “If necessary additional empty lines are inserted in order to keep the rows in line with the original ones”: the code records the original line numbers in <code>ns.lineNumbers</code> instead.</li>
+<li><strong>155-177</strong> The sources are wrapped in an extra fence, so the displayed Markdown shows <code>~~~</code> lines that are not part of it; the source of the complex example (169-175) does not match its result (181-187).</li>
+</ul>
+<div class="h_tag">
+<a href="#lp-unclear" id="lp-unclear" class="autoheader_anchor">
+<h3 data-id="lp-unclear">2. Unclear</h3>
+</a>
+</div>
+<ul>
+<li>The empty-line rule appears three times in different words: 37 (first line), 71 (asides) and 136 (specialties).</li>
+<li>The six “More complex:” examples show only the result, not the Markdown.</li>
+<li><strong>146</strong> “provided in the text” means “below”.</li>
+<li><strong>33 and 148</strong> “Starting from version 3.6”, “With version 12.0”: version history.</li>
+</ul>
+<div class="h_tag">
+<a href="#lp-typos" id="lp-typos" class="autoheader_anchor">
+<h3 data-id="lp-typos">3. Typos and wording</h3>
+</a>
+</div>
+<ul>
+<li><strong>280</strong> “Question can be asked.” → “Questions can be asked.”; <strong>281</strong> “advertise you as a moron” is rude to the reader.</li>
+<li>Headings “Exercise” and “Warning” are singular, the other specialties plural.</li>
+<li><strong>247</strong> “E&gt;  There” has a stray leading blank.</li>
+<li><strong>43 and 53</strong> <code>leanpub-start-insert</code> is not in code markup.</li>
+<li><strong>126</strong> “screenreaders” → “screen readers”; “you are in charge to give them” → “it is up to you to give them”.</li>
+<li><strong>318</strong> <code>http://LeanPub.com</code> → <code>https://leanpub.com</code>; <strong>315</strong> “Last Update” → “Last update”.</li>
+<li><strong>Trailing blanks</strong> at 53, 169, 181, 226 and 305.</li>
+</ul>
+<div class="h_tag">
+<a href="#lp-checked" id="lp-checked" class="autoheader_anchor">
+<h3 data-id="lp-checked">Checked and correct</h3>
+</a>
+</div>
+<p>An extension is ignored on line 1 or without an empty line before it; an aside at the very end of a document works; <code>\leanpub-start-insert</code> shows without the backslash; <code>&lt;h1&gt;</code> and <code>&lt;h2&gt;</code> in an aside become <code>&lt;h3&gt;</code>; headers in asides do not reach the TOC; empty lines inside an extension become <code>&amp;nbsp;</code>, also in code blocks; icons are injected as SVG with alt text; the eight extension letters match the list; highlighted lines are coloured on screen, bold in print, with a border in Dark print.</p>
 
 <script>
 
