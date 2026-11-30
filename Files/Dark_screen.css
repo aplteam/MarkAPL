@@ -1082,13 +1082,6 @@ pre button:hover {
   color: #FFFFFF;   /* brighten the icon on hover; background stays put */
 }
 
-/* The copy-button icon uses currentColor, so it must not get the light backing */
-/* that the global svg rule adds for the (black-drawn) LeanPub icon.             */
-pre > button svg {
-  background-color: transparent;
-  padding: 0;
-}
-
 #main_nav {
   position: relative;
   overflow: visible;   /* let the TOC overlay escape the nav box */
@@ -1136,21 +1129,6 @@ pre > button svg {
 
 sup, sub {
     text-decoration: none;
-}
-
-svg {
-    padding: 0.5em;
-    background-color: #CCCCFF;
-}
-
-/* The LeanPub icon is drawn in black; recolour it light so it needs no light box. */
-div.leanpub > svg {
-    padding: 0;
-    background-color: transparent;
-}
-
-div.leanpub > svg g {
-    fill: #DDD;
 }
 
 /* Narrow viewports (phones): the layout is already fluid, so only tame the few

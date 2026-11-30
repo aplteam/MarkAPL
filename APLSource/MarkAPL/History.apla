@@ -65,6 +65,7 @@
  '    * Styles.md: Meddy menu and print preview corrected; `first_dd` explained correctly; duplicated sections on footnotes, link report, collapsibles and accordions merged; examples made consistent.'
  '    * LeanPubExtensions.md: the empty-line rule stated once; all examples show their Markdown; "Behind the scenes" corrected; version history removed; wording and tone polished.'
  '    * Misc/Review-2026-11-30.md: reviews of Styles and LeanPub extensions added.'
+ '    * LeanPub specialties: the icons are now taken from Lucide (ISC licence, see LICENSE). They take the colour of the surrounding text, so Dark_screen.css no longer needs rules for them; its global `svg` rule, which gave every inline SVG a light box, is gone.'
  '    * Dark, screen and print: the gap between a paragraph and a following blockquote was much smaller than the gap after '
  '      the blockquote.'
  '    * An empty command line setting like `RIDE_INIT=` now becomes an empty character vector rather than `⍬`.'
