@@ -99,6 +99,16 @@ leanpub-end-insert
 
 Now you can check the impact of your print style sheet, and you can also take advantage of the browser's development tools.
 
+#### Wide images
+
+The print style sheets never let an image get wider than the page: a wide image is scaled down to fit. With a diagram that can make the text in it too small to read. In that case assign the class `landscape` to the image, inside the parentheses:
+
+~~~
+![Overview](Overview.svg {.landscape})
+~~~
+
+The image is then printed on a page of its own in landscape. The browser starts a new page before it and another one after it, and the paper size chosen in the print dialog is kept. The class works with other block elements as well, a wide table for example. Browsers that do not support named pages ignore the class and print the image in portrait, scaled down to the width of the page.
+
 
 ## Styling
 
@@ -199,6 +209,7 @@ An accordion is two or more collapsibles in succession. They are embraced by a `
 |`.no_print`         |print |Prevents the element from printing      |
 |`.avoid_page_break` |print |Avoids page breaks if possible          |
 |`.page_break_before`|print |Enforces a page break before the element|
+|`.landscape`        |print |Prints the element on a landscape page  |
 |`.red`              |both  |Sets the colour to (dark) red           |
 
 The "Domain" column explains in which style sheet a class is defined.

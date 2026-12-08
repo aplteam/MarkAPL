@@ -6,6 +6,10 @@
     margin: 25mm 20mm 25mm 20mm;
 }
 
+img {
+    max-width: 100%;  /* Never wider than the page */
+}
+
 body  {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
     font-size: 9pt;
@@ -138,6 +142,7 @@ pre {
     padding: 3pt;
     margin: 5pt 0;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     background-color: #FAFAFA;
     border: 1pt Silver solid;
     display: block;
@@ -153,6 +158,7 @@ pre code {
      line-height: 1.1;
      border: 0;
      white-space: pre-wrap;
+     overflow-wrap: anywhere;
 }
 
 mark {
@@ -354,6 +360,14 @@ div#footnotes_div {page-break-inside: avoid;}
 .avoid_page_break {page-break-inside: avoid;}
 
 .page_break_before {page-break-before: always;}
+
+/* Named page: an element with this class is printed on a page of its own in landscape. */
+/* "page" applies to block-level boxes only, so an image is made a block.               */
+@page landscape {size: landscape;}
+
+.landscape {page: landscape;}
+
+img.landscape {display: block;}
 
 
 /* LeanPub extensions */

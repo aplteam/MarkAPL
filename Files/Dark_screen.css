@@ -506,6 +506,7 @@ a.autoheader_anchor {
 img {
     margin-top: 0.55em;
     margin-bottom: 0.27em;
+    max-width: 100%;
 }
 
 ul {

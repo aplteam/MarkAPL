@@ -5,6 +5,10 @@
     margin: 25mm 20mm 25mm 20mm;
 }
 
+img {
+    max-width: 100%;  /* Never wider than the page */
+}
+
 body  {
     font-family: Verdana, Arial, "Liberation Sans", sans-serif;
     font-size: 10pt;
@@ -151,7 +155,7 @@ pre {
     display: block;
     font-family: APLFont, monospace;
     page-break-inside: avoid;
-    overflow: hidden;
+    overflow-wrap: anywhere;
     line-height: 1;
 }
 
@@ -380,6 +384,14 @@ div#footnotes_div {page-break-inside: avoid;}
 .avoid_page_break {page-break-inside: avoid;}
 
 .page_break_before {page-break-before: always;}
+
+/* Named page: an element with this class is printed on a page of its own in landscape. */
+/* "page" applies to block-level boxes only, so an image is made a block.               */
+@page landscape {size: landscape;}
+
+.landscape {page: landscape;}
+
+img.landscape {display: block;}
 
 
 /* LeanPub extensions */

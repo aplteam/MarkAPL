@@ -1,4 +1,13 @@
 (
+ '* 16.0.2 ⋄ 2026-12-08'
+ '  * All print layouts had problems with extremely long lines in a `<pre>`:'
+ '    * "Modern" and "Classic" reduced the overall size in order to make the line fit, possibly resulting '
+ '      in something illegible'
+ '    * "Dark" cut the incriminating line short'
+ '  * Images wider than the page ran off the paper in all print layouts; now they are scaled down to the width of the page.'
+ '    The same was true on screen for the "Dark" theme.'
+ '  * New class `landscape` in the print style sheets: an element with this class, typically a wide image, is printed'
+ '    on a page of its own in landscape. For an image put it inside the parentheses: `![alt](wide.svg {.landscape})`.'
  '* 16.0.1 ⋄ 2026-11-30'
  '  * Bug fixes'
  '    * When something like filename=''"foo.txt'' was specified on the command line, it crashed MarkAPL.'
