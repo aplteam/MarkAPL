@@ -2700,9 +2700,9 @@ If you cannot work out why it goes wrong report it to me -- see the previous top
 Version information
 -------------------
 
-This document refers to version 16.0 of `MarkAPL`.
+This document refers to version 16.1 of `MarkAPL`.
 
-Kai Jaeger ⋄ 2026-10-31
+Kai Jaeger ⋄ 2026-12-08
 
 ⍝ Footnotes:
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>

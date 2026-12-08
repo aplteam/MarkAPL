@@ -20,5 +20,5 @@
   source: "APLSource/MarkAPL",
   tags: "markdown,converter",
   userCommandScript: "",
-  version: "16.0.2-beta-1+388",
+  version: "16.1.0-beta-1+388",
 }

@@ -682,9 +682,9 @@ For details refer to the [`MarkAPL` reference document](https://download.aplteam
 
 ## Version
 
-This document refers to version 16.0 of `MarkAPL`.
+This document refers to version 16.1 of `MarkAPL`.
 
-Kai Jaeger ⋄ Last update 2026-10-31
+Kai Jaeger ⋄ Last update 2026-12-08
 
 ⍝ The link references:
 [1]:      https://aplwiki.com

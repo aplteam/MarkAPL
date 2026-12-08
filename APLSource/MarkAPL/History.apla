@@ -1,5 +1,5 @@
 (
- '* 16.0.2 ⋄ 2026-12-08'
+ '* 16.1.0 ⋄ 2026-12-08'
  '  * All print layouts had problems with extremely long lines in a `<pre>`:'
  '    * "Modern" and "Classic" reduced the overall size in order to make the line fit, possibly resulting '
  '      in something illegible'
