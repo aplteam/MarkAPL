@@ -1,0 +1,37 @@
+ R←Test_Images_18(stopFlag batchFlag);⎕TRAP;md;ns
+⍝ Special attributes after an image that is the only content of a paragraph go onto the paragraph.
+⍝ Before, they remained visible as text. Attributes inside the parentheses still go onto the image.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←,⊂'![a](x.svg) {.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p class="c"><img src="x.svg" alt="a" title="a"></p>'
+
+ md←,⊂'![a](x.svg){.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p class="c"><img src="x.svg" alt="a" title="a"></p>'
+
+ md←'![a](x.svg)' '{.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p class="c"><img src="x.svg" alt="a" title="a"></p>'
+
+ md←,⊂'![a](x.svg {.i}) {#p .c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p class="c" id="p"><img src="x.svg" class="i" alt="a" title="a"></p>'
+
+ md←,⊂'![a](x.svg) and ![b](y.svg) {.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p class="c"><img src="x.svg" alt="a" title="a"> and <img src="y.svg" alt="b" title="b"></p>'
+
+ md←,⊂'![a](x.svg) \{.c\}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ →T.PassesIf ns.html≡,⊂'<p><img src="x.svg" alt="a" title="a"> {.c}</p>'
+
+ R←T._OK

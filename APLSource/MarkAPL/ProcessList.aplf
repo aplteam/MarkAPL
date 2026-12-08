@@ -163,17 +163,7 @@
                      :Else
                          (drop para)←CollectItemPara bl
                          i←i+drop-1
-                         :If '!['{⍺≡(≢⍺)↑⍵}A.DLB buff
-                         :AndIf '![CDATA['{⍺≢(≢⍺)↑⍵}A.DLB buff
-                         :AndIf 1
-                              ⍝ Regular expression needed that catches the image.
-                              ⍝ If nothing is left then any special attributes belong to the image rather than the paragraph.
-                              ⍝ OR: The definition of images is wrong and special attributes MUST be specified inside the ()!!!!
-                              ⍝ (That's much more likely!)
-                             sa←'' ⍝ then any special attributes
-                         :Else
-                             sa←ns GetSpecialAttributes para
-                         :EndIf
+                         sa←ns GetSpecialAttributes para
                          para←DropTrailingLineBreak A.DTB sa DropSpecialAttributes para
                          buff←⊃¯1↑html
                          :If '</li>'≡({{⌽⍵↑⍨⍵⍳'<'}⌽⍵}buff)

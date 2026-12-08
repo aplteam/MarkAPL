@@ -1045,6 +1045,18 @@ results in this HTML:
 <p class="caption right"><img src="MyPic.png" class="Picture15em" alt=""> <br> Figure 3. Random</p>
 ~~~
 
+Special attributes after the closing parenthesis go onto the paragraph, also when the image is all the paragraph holds:
+
+~~~
+![](MyPic.png {.Picture15em}) {.center}
+~~~
+
+results in this HTML:
+
+~~~
+<p class="center"><img src="MyPic.png" class="Picture15em" alt=""></p>
+~~~
+
 
 #### Inline markup
 

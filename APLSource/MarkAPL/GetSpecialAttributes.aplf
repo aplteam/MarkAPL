@@ -8,7 +8,6 @@
  ⍝ `ns`; the problem is then reported in `ns.report`.
      ⍺←⍬
      md←A.DTB ⍵
-     ('!['≡2⍴md)∧0=(+/'<<br>>'⍷md)++/'<br>'⍷md:''  ⍝ Might be a stand-alone image!
      '}'≠¯1↑md:''
      '\'=1↑¯2↑md:'' ⍝ Escaped?
      ~'{'∊md:''

@@ -1312,6 +1312,10 @@ _ _    _
 <pre tabindex="0"><code>![](MyPic.png {.Picture15em}) &lt;br&gt; Figure 3. Random {.caption .right}</code></pre>
 <p>results in this HTML:</p>
 <pre tabindex="0"><code>&lt;p class="caption right"&gt;&lt;img src="MyPic.png" class="Picture15em" alt=""&gt; &lt;br&gt; Figure 3. Random&lt;/p&gt;</code></pre>
+<p>Special attributes after the closing parenthesis go onto the paragraph, also when the image is all the paragraph holds:</p>
+<pre tabindex="0"><code>![](MyPic.png {.Picture15em}) {.center}</code></pre>
+<p>results in this HTML:</p>
+<pre tabindex="0"><code>&lt;p class="center"&gt;&lt;img src="MyPic.png" class="Picture15em" alt=""&gt;&lt;/p&gt;</code></pre>
 <div class="h_tag">
 <a href="#inline-markup" id="inline-markup" class="autoheader_anchor">
 <h4 data-id="Inline-markup">1.3.1.14. Inline markup</h4>

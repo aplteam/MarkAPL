@@ -1,0 +1,25 @@
+ R←Test_Images_19(stopFlag batchFlag);⎕TRAP;md;ns;html
+⍝ Special attributes go onto a paragraph in a list item even when that paragraph starts with an image.
+⍝ Before, they remained visible as text.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ md←'* item' '' '  ![a](x.svg) {.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p class="c"><img src="x.svg" alt="a" title="a"></p></li>'⍷html
+
+ md←'* item' '' '  ![a](x.svg) more {.c}'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p class="c"><img src="x.svg" alt="a" title="a"> more</p></li>'⍷html
+
+ md←'* item' '' '  ![a](x.svg {.i})'
+ ns←MarkAPL.Init''md
+ ns←MarkAPL.Process ns
+ html←⊃,/ns.html
+ →T.PassesIf∨/'<p><img src="x.svg" class="i" alt="a" title="a"></p></li>'⍷html
+
+ R←T._OK
