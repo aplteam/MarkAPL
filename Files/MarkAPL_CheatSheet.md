@@ -624,6 +624,8 @@ Note that [Special attributes](#) can be defined in the definition part but not 
 
 ![Dots](https://download.aplteam.com/APL_Team_Dots.png "APL Team's dots")
 
+When printed, an image is never wider than the page. `![](Wide.svg {.landscape})` prints a wide image on a landscape page of its own; see "Wide images" in the "Styles" document.
+
 ## Special attributes
 
 Sometimes one wants to assign special attributes to a certain element. Typical candidates are images, links and tables, although special attributes can be assigned to most tags.

@@ -1057,6 +1057,8 @@ results in this HTML:
 <p class="center"><img src="MyPic.png" class="Picture15em" alt=""></p>
 ~~~
 
+When printed, an image is never wider than the page. To print a wide image on a landscape page of its own, assign the class `landscape` to it: `![](Wide.svg {.landscape})`. See "Wide images" in the "Styles" document for details.
+
 
 #### Inline markup
 
