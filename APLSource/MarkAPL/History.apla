@@ -11,6 +11,8 @@
  '  * Special attributes after an image that was all a paragraph held, like `![alt](pic.png) {.center}`, remained visible'
  '    as text. Now they go onto the paragraph, as they do when there is text as well. The same applies to a paragraph'
  '    in a list item that starts with an image: its special attributes were lost even when text followed the image.'
+ '  * Deprecated: `<<br>>` still injects a line break, as `<br>` does, but it will be removed in the next major release.'
+ '    Use `<br>` instead.'
  '* 16.0.1 ⋄ 2026-11-30'
  '  * Bug fixes'
  '    * When something like filename=''"foo.txt'' was specified on the command line, it crashed MarkAPL.'

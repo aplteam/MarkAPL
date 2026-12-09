@@ -1,3 +1,4 @@
 (
- ''
+ '`<<br>>` was announced as deprecated with 12.0. '
+ 'It shall be removed from the code with the next major relase: 17.0'
 )
