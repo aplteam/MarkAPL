@@ -43,6 +43,7 @@
      M.RecreateFolder path
      M.##.MarkAPL←##.MarkAPL  ⍝ Make sure that the docs are created with the most recent version of MarkAPL!
      (##.CiderConfig.HOME,'/Files/')M.ConvertMarkdownToHtml5 2⍴⊂##.CiderConfig.HOME,'/Files'
+     CreateTestDocs 1
      {}⎕SE.Tatin.CreateAPIfromCFG ##.MarkAPL cfg
      parms←⎕SE.Tatin.CreateBuildParms C.HOME
      parms.targetPath←C.CIDER.distributionFolder

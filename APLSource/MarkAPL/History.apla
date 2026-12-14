@@ -1,4 +1,12 @@
 (
+ '* 16.2.0 ⋄ 2026-12-14'
+ '  * Two new table classes in the screen style sheets, for tables wider than the window, where the browser'
+ '    otherwise breaks short values like `2024-04-01` at every hyphen (#57). Both leave header cells alone,'
+ '    and in print the cells wrap as before:'
+ '    * `wrap_last_only`: only the cells of the last column may wrap'
+ '    * `no_wrap`: no cell may wrap'
+ '  * A parameter namespace that holds a name which is not a parameter, a misspelt one for example, now makes'
+ '    `Init` (and so `ConvertMarkdownFile`) signal a DOMAIN ERROR that names it. Before, such a name was ignored.'
  '* 16.1.0 ⋄ 2026-12-08'
  '  * All print layouts had problems with extremely long lines in a `<pre>`:'
  '    * "Modern" and "Classic" reduced the overall size in order to make the line fit, possibly resulting '
