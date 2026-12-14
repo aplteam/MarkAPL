@@ -354,14 +354,14 @@ Because HTML blocks are left alone when the actual Markdown is processed that wo
 
 That includes empty lines in a code block within a LeanPub extension; all its other lines stay as they are.
 
-This document refers to version 16.1 of `MarkAPL`.
+This document refers to version 16.2 of `MarkAPL`.
 
-Kai Jaeger ⋄ 2026-12-08
-
-Last update: 2026-11-30
+Last update: 2026-12-14
 
 
 [^leanPub]: <https://leanpub.com>
+
+
 
 
 

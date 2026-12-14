@@ -96,6 +96,7 @@ Notes:
 * Leading and closing `|` are optional except for a one-column table.
 * A table without a header is possible.
 * The (optional) `:` in the line after the header defines the column alignment.
+* `{.wrap_last_only}` at the end of the first row lets only the last column wrap on screen; `{.no_wrap}` lets no column wrap.
 
 ## Lists
 
@@ -684,11 +685,13 @@ For details refer to the [`MarkAPL` reference document](https://download.aplteam
 
 ## Version
 
-This document refers to version 16.1 of `MarkAPL`.
+This document refers to version 16.2 of `MarkAPL`.
 
-Kai Jaeger ⋄ Last update 2026-12-08
+Last update 2026-12-14
 
 ⍝ The link references:
 [1]:      https://aplwiki.com
 [git]:    https://github.com "Linus' brain child"{target="_blank"}
 [vector]: https://vector.org.uk "The once well-respected Journal of the British APL Association"
+
+

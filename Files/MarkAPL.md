@@ -1996,6 +1996,19 @@ This is the result:
 |-|-|
 
 
+##### Tables that must not wrap
+
+When a table is wider than the window, the browser makes it fit by breaking the contents of its cells wherever it may, so even a short value like the date 2024-04-01 breaks at every hyphen. The class `wrap_last_only` lets only the cells of the last column wrap, the class `no_wrap` lets no cell wrap at all:
+
+~~~
+| Function | Lines | Last changed | Note | {.wrap_last_only}
+|---|---|---|---|
+| `GetRegistryID` | 23 | 2024-04-01 | A long note that may wrap as much as it likes. |
+~~~
+
+Both classes are defined in the screen style sheets of the themes that come with MarkAPL; in print the cells wrap as usual. See "Tables that must not wrap" in the "Styles" document for details.
+
+
 ### Misc
 
 <<SubTOC>>
@@ -2702,9 +2715,9 @@ If you cannot work out why it goes wrong report it to me -- see the previous top
 Version information
 -------------------
 
-This document refers to version 16.1 of `MarkAPL`.
+This document refers to version 16.2 of `MarkAPL`.
 
-Kai Jaeger ⋄ 2026-12-08
+Last update: 2026-12-14
 
 ⍝ Footnotes:
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>
@@ -2719,6 +2732,8 @@ Kai Jaeger ⋄ 2026-12-08
 [git]: https://docs.github.com/en/get-started/writing-on-github "GIT's formatting rules"{target="_blank"}
 [markdown_extra]: https://www.wikiwand.com/en/Markdown_Extra{target="_blank"}
 [pandoc]: https://pandoc.org/MANUAL.html{target="_blank"}
+
+
 
 
 

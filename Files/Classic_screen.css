@@ -860,6 +860,13 @@ div#footnotes_div ol {
     display: none;
 }
 
+/* Tables whose cells must not wrap; header cells still may. The print style sheets
+   leave these out on purpose: paper cannot scroll, so there the cells wrap as usual. */
+table.no_wrap td,
+table.wrap_last_only td:not(:last-child) {
+    white-space: nowrap;
+}
+
 
 /* LeanPub extensions */
 

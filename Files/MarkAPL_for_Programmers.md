@@ -96,6 +96,8 @@ The namespace returned by the `CreateParms` method has a built-in method `∆Lis
 
 Note that a value of `¯1` means that there is not really a default available, but a reasonable value will be determined at a later stage, usually depending on the context.
 
+Add no names of your own to the namespace: `Init`, and with it `ConvertMarkdownFile`, signals a DOMAIN ERROR when the namespace holds a name that is not a parameter, so that a misspelt name does not go unnoticed. The only exception is `viewInBrowser`, which [`CreateHelpParms`](#) adds. On the command line, names that are not parameters are ignored, because the command line also carries arguments meant for Dyalog and for your application.
+
 
 ### `CreateHelpParms`
 
@@ -638,13 +640,15 @@ Before reporting a bug please carefully check your Markdown. More often than not
 
 If you cannot work out why it goes wrong report it to me -- see the previous topic for how to report a problem.
 
-This document refers to version 16.1 of `MarkAPL`.
+This document refers to version 16.2 of `MarkAPL`.
 
-Kai Jaeger ⋄ Last update 2026-12-08
+Last update 2026-12-14
 
 [^meddy]: The Markdown editor Meddy on GitHub:<br><https://github.com/aplteam/Meddy>
 
 *[Abbreviations]: Text is marked up with the <abbr> tag
+
+
 
 
 

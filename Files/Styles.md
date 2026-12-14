@@ -211,12 +211,46 @@ An accordion is two or more collapsibles in succession. They are embraced by a `
 |`.page_break_before`|print |Enforces a page break before the element|
 |`.landscape`        |print |Prints the element on a landscape page  |
 |`.red`              |both  |Sets the colour to (dark) red           |
+|`.wrap_last_only`   |screen|Table: only the last column may wrap    |
+|`.no_wrap`          |screen|Table: no column may wrap               |
 
 The "Domain" column explains in which style sheet a class is defined.
 
 I> Why do tables not avoid page breaks by default? Because it could well be that as a result very little would go onto the page where the table would start without avoiding page breaks, something that would be particularly ridiculous in case the table needs to break anyway because of its size.
 I>
 I> It's therefore better to assign the class `avoid_page_break` when appropriate. That's far from perfect but then CSS is not for print.
+
+#### Tables that must not wrap
+
+When a table is wider than the window, the browser makes it fit by breaking the contents of its cells wherever it may. Short values break as well: a date like 2024-04-01 breaks after each hyphen and may end up on three lines, only because a long text in another column takes up the space.
+
+Two classes prevent this. With `wrap_last_only` only the cells of the last column may wrap, which suits the common case of a table whose last column holds a note or a description:
+
+~~~
+| Function | Lines | Last changed | Note | {.wrap_last_only}
+|---|---|---|---|
+| `GetRegistryID` | 23 | 2024-04-01 | A long note that may wrap as much as it likes. |
+~~~
+
+Compare a table without the class with the same table with it. Make the window narrow enough to see the difference:
+
+| Function | Lines | Last changed | Note |
+|---|---|---|---|
+| `GetRegistryID` | 23 | 2024-04-01 | Returns the ID under which the application is registered. The ID is read from the registry on Windows and from a configuration file on all other platforms. |
+| `SetRegistryID` | 31 | 2023-11-17 | Writes a new ID. The old one is kept in a backup that can be restored with `RestoreRegistryID` as long as no other ID has been written since. |
+
+| Function | Lines | Last changed | Note | {.wrap_last_only}
+|---|---|---|---|
+| `GetRegistryID` | 23 | 2024-04-01 | Returns the ID under which the application is registered. The ID is read from the registry on Windows and from a configuration file on all other platforms. |
+| `SetRegistryID` | 31 | 2023-11-17 | Writes a new ID. The old one is kept in a backup that can be restored with `RestoreRegistryID` as long as no other ID has been written since. |
+
+With `no_wrap` no cell may wrap at all. Such a table cannot get any narrower than its longest row, so on a wide screen it may extend beyond the text, and on a narrow screen you have to scroll it horizontally.
+
+Notes:
+
+* Both classes act on the data cells only: a header cell may still wrap.
+* Both are defined in the screen style sheets only. Paper cannot be scrolled, so in print the cells wrap as usual rather than run off the page.
+* The classes are part of the themes that come with MarkAPL. With your own style sheets they have no effect unless you define them there.
 
 
 ### Examples
