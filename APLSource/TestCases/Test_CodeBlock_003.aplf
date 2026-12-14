@@ -4,7 +4,6 @@
  R←T._Failed
 
  parms←MarkAPL.CreateParms
- parms.fenceStyle←'Extra'
  md←'~~~' '{{⍵/⍨2=+⌿0=⍵∘.|⍵}⍳⍵}' '~~~'                              ⍝ Three lines
  ns←MarkAPL.Init parms md
  ns←MarkAPL.Process ns

@@ -1,0 +1,30 @@
+ R←Test_Misc_104(stopFlag batchFlag);⎕TRAP;parms;ns;qdmx
+⍝ A parameter namespace holding a name that is not a parameter makes Init signal a DOMAIN ERROR.
+⍝ Before, a misspelt name like printnCSS was silently ignored. viewInBrowser (from CreateHelpParms) is accepted.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ parms←MarkAPL.CreateParms
+ parms.printnCSS←'Dark_print.css'
+ :Trap 11
+     ns←MarkAPL.Init parms(,⊂'Text')
+     →T.FailsIf 1
+ :Else
+     qdmx←⎕DMX
+     →T.PassesIf'Unknown parameter: "printnCSS"'≡qdmx.EM
+ :EndTrap
+
+ parms.foo←1
+ :Trap 11
+     ns←MarkAPL.Init parms(,⊂'Text')
+     →T.FailsIf 1
+ :Else
+     qdmx←⎕DMX
+     →T.PassesIf'Unknown parameters: "foo", "printnCSS"'≡qdmx.EM
+ :EndTrap
+
+ parms←MarkAPL.CreateHelpParms
+ ns←MarkAPL.Init parms(,⊂'Text')
+ →T.PassesIf 1≡ns.parms.viewInBrowser
+
+ R←T._OK
