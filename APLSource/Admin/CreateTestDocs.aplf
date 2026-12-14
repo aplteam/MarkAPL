@@ -1,19 +1,29 @@
- {r}←{targetPath}CreateTestDocs flag;M;noOf;C;targetPath;path;MarkAPL;parms;markdownFiles;markdownFile;style;styles
-⍝ Creates "MarkAPL_{theme}.html for all themese found in Files/
+ {r}←{targetPath}CreateTestDocs flag;noOf;C;targetPath;path;MarkAPL;parms;markdownFiles;markdownFile;style;styles
+⍝ Renders every Markdown document in Files/ and in Tests/TestDocs/ once for each theme found in Files/,
+⍝ as {targetPath}/{theme}/{document}.html. Tests/TestDocs/ holds documents that are not shipped.
+⍝ `targetPath` (optional) defaults to TestDocs/ in the project folder. It is recreated, so all its contents are lost.
+⍝ Does nothing unless `flag` is 1.
+⍝ Returns 1 when the documents were created and 0 otherwise.
  r←0
- targetPath←{0<⎕NC ⍵:⍎⍵ ⋄ './TestDocs'}'targetPath'
+ targetPath←{0<⎕NC ⍵:⍎⍵ ⋄ ##.CiderConfig.HOME,'/TestDocs'}'targetPath'
  :If flag
-     :If 0=⎕SE.⎕NC'MakeHelpers'
-         noOf←⎕SE.Tatin.LoadPackages'MakeHelpers'⎕SE
-         'Could not load the package "MakeHelpers"'⎕SIGNAL 6/⍨0=noOf
+     :If 9=⎕NC'M'
+         'M does not point to MakeHelpers?!'Assert 3=⌊M.⎕NC⊂'RecreateFolder'  ⍝ We use the caller's MakeHelpers when there is one
+     :Else
+         ⎕SHADOW'M'
+         :If 0=⎕SE.⎕NC'MakeHelpers'
+             noOf←⎕SE.Tatin.LoadPackages'MakeHelpers'⎕SE
+             'Could not load the package "MakeHelpers"'Assert 0<noOf
+         :EndIf
+         M←⎕SE.MakeHelpers
+         ⎕←'Using "MakeHelpers" version ',⎕SE.MakeHelpers.Version
      :EndIf
-     M←⎕SE.MakeHelpers
-     ⎕←'Using "MakeHelpers" version ',⎕SE.MakeHelpers.Version
      C←##.CiderConfig
      MarkAPL←M.##.MarkAPL←##.MarkAPL  ⍝ Make sure that the docs are created with the most recent version of MarkAPL!
      M.RecreateFolder targetPath
      path←C.HOME,'/Files'
-     markdownFiles←(1+≢path)↓¨MarkAPL.FilesAndDirs.ListFiles2 path,'/*.md'
+     markdownFiles←MarkAPL.FilesAndDirs.ListFiles2 path,'/*.md'
+     markdownFiles,←MarkAPL.FilesAndDirs.ListFiles2 C.HOME,'/Tests/TestDocs/*.md'
      parms←MarkAPL.CreateParms
      parms.leanpubExtensions←1
      parms.createFullHtmlPage←1
@@ -24,13 +34,13 @@
          :For style :In styles
              parms.title←(2⊃⎕NPARTS markdownFile),' - ',style
              parms.screenCSS←'./',style,'_screen.css'
-             parms.printnCSS←'./',style,'_print.css'
-             parms.inputFilename←path,'/',markdownFile
+             parms.printCSS←'./',style,'_print.css'
+             parms.inputFilename←markdownFile
              parms.outputFilename←targetPath,'/',style,'/',(2⊃⎕NPARTS markdownFile),'.html'
              parms MarkAPL.ConvertMarkdownFile''
          :EndFor
      :EndFor
-     ⎕←'*** Documents created'
+     ⎕←'*** Test/demo documents created'
      r←1
  :EndIf
 ⍝Done
