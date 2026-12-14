@@ -1,8 +1,14 @@
- parms←CompileParms parms
+ parms←CompileParms parms;unknown
+⍝ Returns a copy of the parameter namespace `parms`, completed and normalised.
+⍝ Signals an error when `parms` holds a name that is not a parameter, a misspelt one for example.
+⍝ The names allowed are those of `CreateHelpParms`: all of `CreateParms` plus `viewInBrowser`.
  :If 0=≢parms
      parms←CreateParms
  :Else
      parms←⎕NS parms                    ⍝ Work on a copy: the caller's namespace must stay untouched
+     :If 0<≢unknown←(parms.⎕NL-2 9)~CreateHelpParms.∆List[;1]
+         ('Unknown parameter',((1<≢unknown)/'s'),': ',⊃{⍺,', ',⍵}/'"',¨unknown,¨'"')⎕SIGNAL 11
+     :EndIf
  :EndIf
  :If ⎕NULL≡parms.cssURL
      parms.cssURL←'file://',F.NormalizePath({0=≢⍵:'.',⍵ ⋄ ⍵}parms.homeFolder),'/Files/'
