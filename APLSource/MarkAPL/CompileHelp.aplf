@@ -1,5 +1,8 @@
- ns←CompileHelp(filename recompileFlag parms);ps;fn;b
-⍝ Called by `Help` and `Reference`.
+ ns←CompileHelp(filename recompileFlag parms);fn
+⍝ Compiles the help document `filename` into `parms.outputFilename` when `recompileFlag` is not 0.
+⍝ Sets `parms.inputFilename`, and `parms.outputFilename` when it is empty.
+⍝ Signals 22 when the file does not exist.
+⍝ Returns the namespace created by `Markdown2HTML`, or `⍬` when nothing was compiled.
  ns←⍬
  :If ⎕NULL≡parms.cssURL
  :AndIf {0=≢⍵:0 ⋄ (~':'∊⍵)∧'/'≠1⍴⍵}parms.screenCSS
@@ -13,23 +16,12 @@
  :Else
      fn←filename
  :EndIf
+ ('File "',fn,'" not found; set "homeFolder"')⎕SIGNAL 22/⍨~F.IsFile fn
  parms.inputFilename←fn
- :If 0=≢parms.inputFilename
- :AndIf 0=F.IsFile parms.inputFilename←(⊃,/2↑⎕NPARTS fn),(1+recompileFlag)⊃'.html' '.md'
-     ('Could not find "',parms.inputFilename,'"')⎕SIGNAL 6
- :EndIf
  :If 0=≢parms.outputFilename
      parms.outputFilename←(⊃,/2↑⎕NPARTS fn),'.html'
  :EndIf
  :If |recompileFlag
-     :If 0=F.Exists parms.inputFilename
-         6 ⎕SIGNAL⍨'File "',parms.inputFilename,'" not found; set "homeFolder"'
-     :EndIf
-     :If 0=≢parms.outputFilename
-         parms.outputFilename←fn
-     :Else
-         fn←parms.outputFilename
-     :EndIf
      ns←2⊃parms Markdown2HTML''
  :EndIf
  :If 0=parms.⎕NC'viewInBrowser'

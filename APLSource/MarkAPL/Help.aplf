@@ -27,6 +27,6 @@
  ns←CompileHelp filename recompileFlag parms
  :If ¯1≠×recompileFlag  ⍝ This syntax is used only by `Make` and test cases, therefore it is not documented.
  :AndIf parms.viewInBrowser
-     ns ShowHtml(⊃,/2↑⎕NPARTS filename),'.html'
+     ns ShowHtml parms.outputFilename
  :EndIf
 ⍝Done
