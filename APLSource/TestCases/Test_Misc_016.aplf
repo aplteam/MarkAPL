@@ -8,9 +8,8 @@
  parms.bookmarkLink←2
  parms.toc←0
  parms.verbose←0
- parms.outputFilename←FilesAndDirs.GetTempPath,'\MarkAPL_Tests\',(⊃⎕SI),'\MarkAPL_CheatSheet.html'
+ parms.outputFilename←'MarkAPL_CheatSheet.html'∆FilenameInTempSubDir⊃⎕SI
  parms.homeFolder←##.MarkAPL.TatinVars.HOME
- 'Create!'FilesAndDirs.CheckPath ¯1↓⊃⎕NPARTS parms.outputFilename
 
  #.MarkAPL.MarkAPL.CommTools.AddAutomation'Select' 'SelHelpDocForView@' 'MarkAPL_CheatSheet'
  ns←parms ##.MarkAPL.Help 1

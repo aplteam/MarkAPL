@@ -8,9 +8,8 @@
  parms←MarkAPL.CreateParms
  parms.createFullHtmlPage←1
  parms.compressCSS←1
- tempFilename←FilesAndDirs.GetTempPath,'\MarkAPL_Tests\',(⊃⎕SI),'\MarkAPL.html'
+ tempFilename←∆FilenameInTempSubDir⊃⎕SI
  parms.outputFilename←tempFilename
- 'Create!'FilesAndDirs.CheckPath⊃⎕NPARTS parms.outputFilename
  html←1⊃parms MarkAPL.Markdown2HTML md
  start←html∊'<style media="screen">' '<style media="print">'
  end←html≡¨⊂'</style>'

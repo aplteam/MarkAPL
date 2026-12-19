@@ -1,0 +1,5 @@
+ r←{filename}∆FilenameInTempSubDir testName
+⍝ Returns the name of a file `filename` in a new, empty sub directory of the temp folder that is named after `testName`.
+⍝ `filename` defaults to "MarkAPL.html". Only the directory is created, not the file.
+ filename←{0<⎕NC ⍵:⍎⍵ ⋄ 'MarkAPL.html'}'filename'
+ r←FilesAndDirs.NormalizePath(FilesAndDirs.GetTempSubDir'MarkAPL_Tests/',testName),'/',filename
