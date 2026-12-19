@@ -5,8 +5,8 @@
 
  parms←MarkAPL.CreateParms
  parms.cssURL←'file://./Tests/'
- parms.screenCSS←'MyScreen.CSS,YourScreen.css'
- parms.printCSS←'MyPrint.CSS,YourPrint.css'
+ parms.screenCSS←'Myscreen.css,Yourscreen.css'
+ parms.printCSS←'Myprint.css,Yourprint.css'
 
  md←,⊂'A paragraph.'
 
