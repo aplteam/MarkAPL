@@ -1,0 +1,9 @@
+ R←Test_CSS_017(stopFlag batchFlag);⎕TRAP;expected
+⍝ MassageFilename turns a file URL with a relative path into that relative path.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ expected←MarkAPL.CorrectSlash'./Files/x.css'
+ →T.PassesIf expected≡MarkAPL.MassageFilename'file://./Files/x.css'
+
+ R←T._OK

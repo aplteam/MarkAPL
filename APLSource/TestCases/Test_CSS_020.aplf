@@ -1,0 +1,10 @@
+ R←Test_CSS_020(stopFlag batchFlag);⎕TRAP;expected;paths
+⍝ MassageFilename leaves a plain path and a URL of another scheme alone.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ paths←'C:/Foo/x.css' '/home/kai/x.css' 'Files/x.css' 'http://example.com/x.css'
+ expected←MarkAPL.CorrectSlash¨paths
+ →T.PassesIf expected≡MarkAPL.MassageFilename¨paths
+
+ R←T._OK

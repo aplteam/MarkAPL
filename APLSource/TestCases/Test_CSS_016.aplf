@@ -1,0 +1,9 @@
+ R←Test_CSS_016(stopFlag batchFlag);⎕TRAP;expected
+⍝ MassageFilename turns a file URL with the host localhost into an absolute path.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ expected←MarkAPL.CorrectSlash'/home/kai/x.css'
+ →T.PassesIf expected≡MarkAPL.MassageFilename'file://localhost/home/kai/x.css'
+
+ R←T._OK

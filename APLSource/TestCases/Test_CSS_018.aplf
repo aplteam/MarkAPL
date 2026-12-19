@@ -1,0 +1,9 @@
+ R←Test_CSS_018(stopFlag batchFlag);⎕TRAP;expected
+⍝ MassageFilename turns a file URL with a host name into a UNC path.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ expected←MarkAPL.CorrectSlash'//server/share/x.css'
+ →T.PassesIf expected≡MarkAPL.MassageFilename'file://server/share/x.css'
+
+ R←T._OK

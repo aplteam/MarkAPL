@@ -1,0 +1,10 @@
+ R←Test_CSS_014(stopFlag batchFlag);⎕TRAP;expected;paths
+⍝ MassageFilename turns all forms of a file URL with a Windows drive letter into a path.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ paths←'file:///C:/Foo/x.css' 'file://C:/Foo/x.css' 'file:/C:/Foo/x.css' 'file:///c:/Foo/x.css'
+ expected←MarkAPL.CorrectSlash¨'C:/Foo/x.css' 'C:/Foo/x.css' 'C:/Foo/x.css' 'c:/Foo/x.css'
+ →T.PassesIf expected≡MarkAPL.MassageFilename¨paths
+
+ R←T._OK

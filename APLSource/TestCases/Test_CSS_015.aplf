@@ -1,0 +1,10 @@
+ R←Test_CSS_015(stopFlag batchFlag);⎕TRAP;expected;paths
+⍝ MassageFilename keeps the leading slash of an absolute path in a file URL.
+ ⎕TRAP←(999 'C' '. ⍝ Deliberate error')(0 'N')
+ R←T._Failed
+
+ paths←'file:///home/kai/x.css' 'file:/home/kai/x.css'
+ expected←2⍴⊂MarkAPL.CorrectSlash'/home/kai/x.css'
+ →T.PassesIf expected≡MarkAPL.MassageFilename¨paths
+
+ R←T._OK
