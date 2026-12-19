@@ -685,7 +685,7 @@ For details refer to the [`MarkAPL` reference document](https://download.aplteam
 
 ## Version
 
-This document refers to version 16.2 of `MarkAPL`.
+This document refers to version 16.3 of `MarkAPL`.
 
 Last update 2026-12-14
 

@@ -1,4 +1,12 @@
 (
+ '* 16.3.0 ⋄ 2026-12-19'
+ '  * Packages updated, particularly FilesAndDirs.'
+ '  * CSS that was injected rather than linked was not found when `cssURL` was a `file:` URL with an absolute path on'
+ '    Linux or Mac OS, as the default `file:///home/…` is: the leading slash got lost. A `file:` URL with a host, like'
+ '    `file://server/share/…`, failed on all platforms. Now all forms of RFC 8089 are understood, with the scheme in any case.'
+ '  * `Help` and `Reference` now signal a FILE NAME ERROR (22) rather than a VALUE ERROR (6) when the document does not exist.'
+ '    So far a missing HTML file was noticed only when it was about to be shown in the browser.'
+ '  * `Help` showed the old HTML file rather than the newly compiled one when `outputFilename` pointed elsewhere.'
  '* 16.2.0 ⋄ 2026-12-14'
  '  * Two new table classes in the screen style sheets, for tables wider than the window, where the browser'
  '    otherwise breaks short values like `2024-04-01` at every hyphen (#57). Both leave header cells alone,'
